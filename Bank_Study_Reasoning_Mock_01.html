@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Study - SBI/IBPS Prelims Reasoning Mock Test 01</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f3f4f6; color: #111827; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  
+  /* Top Header */
+  .topbar { background: #1e3a8a; color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.12); z-index: 10; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-badge { background: #facc15; color: #1e3a8a; font-weight: 800; padding: 4px 10px; border-radius: 4px; font-size: 13px; letter-spacing: 0.5px; }
+  .test-title { font-size: 16px; font-weight: 600; }
+  .timer-box { display: flex; align-items: center; gap: 14px; }
+  .timer { background: #0f172a; color: #38bdf8; font-family: monospace; font-size: 20px; font-weight: 700; padding: 5px 14px; border-radius: 6px; border: 1px solid #334155; }
+  .timer.warning { color: #fbbf24; border-color: #f59e0b; }
+  .timer.danger { color: #f87171; border-color: #ef4444; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+  .btn-submit-top { background: #10b981; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .btn-submit-top:hover { background: #059669; }
+
+  /* Main Exam Layout */
+  .main-wrap { display: flex; flex: 1; overflow: hidden; }
+  .q-area { flex: 1; display: flex; flex-direction: column; background: #fff; border-right: 1px solid #d1d5db; overflow: hidden; }
+  .q-subheader { background: #f8fafc; padding: 8px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+  .q-num-label { font-weight: 700; font-size: 15px; color: #1e3a8a; }
+  .marks-badge { font-size: 12px; font-weight: 600; color: #374151; background: #e2e8f0; padding: 3px 10px; border-radius: 12px; }
+  .marks-badge span.pos { color: #15803d; }
+  .marks-badge span.neg { color: #b91c1c; }
+
+  .q-scroll { flex: 1; overflow-y: auto; padding: 16px 22px; }
+  .lang-block { font-size: 14.5px; line-height: 1.55; color: #1f2937; }
+  .q-prompt { margin-top: 8px; font-weight: 700; color: #0f172a; font-size: 15px; }
+  .divider { border: 0; border-top: 1px dashed #9ca3af; margin: 12px 0; }
+
+  .options-list { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .opt-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 8px; cursor: pointer; transition: all 0.12s; background: #fff; }
+  .opt-item:hover { border-color: #3b82f6; background: #eff6ff; }
+  .opt-item.selected { border-color: #1d4ed8; background: #dbeafe; font-weight: 600; }
+  .opt-radio { width: 18px; height: 18px; accent-color: #1d4ed8; cursor: pointer; }
+  .opt-letter { font-weight: 700; color: #475569; min-width: 22px; }
+  .opt-text { font-size: 14.5px; color: #111827; }
+
+  .q-footer { padding: 10px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+  .btn { padding: 8px 14px; border-radius: 6px; font-size: 13.5px; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+  .btn-review { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+  .btn-review:hover { background: #e9d5ff; }
+  .btn-clear { background: #fff; color: #374151; border-color: #cbd5e1; }
+  .btn-clear:hover { background: #f1f5f9; }
+  .btn-prev { background: #e2e8f0; color: #1e293b; }
+  .btn-prev:hover { background: #cbd5e1; }
+  .btn-next { background: #2563eb; color: #fff; }
+  .btn-next:hover { background: #1d4ed8; }
+
+  /* Right Sidebar Palette */
+  .sidebar { width: 290px; background: #f8fafc; display: flex; flex-direction: column; overflow-y: auto; padding: 14px; }
+  .profile-card { display: flex; align-items: center; gap: 10px; background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 12px; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: #1e3a8a; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 12px; font-size: 12px; }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-dot { width: 20px; height: 20px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; color: #fff; }
+  .dot-ans { background: #16a34a; }
+  .dot-notans { background: #dc2626; }
+  .dot-notvis { background: #e2e8f0; color: #334155; }
+  .dot-rev { background: #7c3aed; }
+
+  .palette-title { font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 8px; }
+  .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .pal-btn { height: 36px; border-radius: 6px; border: 1px solid #cbd5e1; background: #e2e8f0; color: #1e293b; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .pal-btn.current { outline: 2px solid #1e3a8a; outline-offset: 1px; }
+  .pal-btn.ans { background: #16a34a; color: #fff; border-color: #15803d; }
+  .pal-btn.notans { background: #dc2626; color: #fff; border-color: #b91c1c; }
+  .pal-btn.rev { background: #7c3aed; color: #fff; border-color: #6d28d9; }
+
+  /* Result View (Adda247 Style) */
+  .result-screen { display: none; flex: 1; overflow-y: auto; padding: 24px; background: #f1f5f9; }
+  .result-container { max-width: 980px; margin: 0 auto; }
+  .summary-card { background: #fff; border: 1px solid #d9e2ec; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+  .summary-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; margin-bottom: 16px; }
+  .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; text-align: center; }
+  .metric-box { padding: 14px; border-radius: 8px; }
+  .metric-val { font-size: 22px; font-weight: 800; }
+  .metric-lbl { font-size: 12px; color: #4b5563; margin-top: 4px; font-weight: 600; }
+  .review-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 14px; }
+  .badge-status { padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+  .st-correct { background: #dcfce7; color: #166534; }
+  .st-wrong { background: #fee2e2; color: #991b1b; }
+  .st-skip { background: #f1f5f9; color: #475569; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="brand-badge">BANK STUDY</span>
+    <span class="test-title">SBI / IBPS Prelims Reasoning Mock Test 01 (Bilingual)</span>
+  </div>
+  <div class="timer-box">
+    <div id="timerDisplay" class="timer">20:00</div>
+    <button id="topSubmitBtn" class="btn-submit-top" onclick="submitTest(false)">Submit Test</button>
+  </div>
+</div>
+
+<div id="examView" class="main-wrap">
+  <div class="q-area">
+    <div class="q-subheader">
+      <div id="qHeaderNum" class="q-num-label">Question No. 1 of 25</div>
+      <div class="marks-badge">Marks: <span class="pos">+1.00</span> | Negative: <span class="neg">-0.25</span></div>
+    </div>
+    <div class="q-scroll" id="qContainer"></div>
+    <div class="q-footer">
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-review" onclick="markReviewNext()">Mark for Review &amp; Next</button>
+        <button class="btn btn-clear" onclick="clearResponse()">Clear Response</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-prev" onclick="prevQuestion()">Previous</button>
+        <button class="btn btn-next" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <div class="profile-card">
+      <div class="avatar">BS</div>
+      <div>
+        <div style="font-weight:700; font-size:14px;">Bank Study</div>
+        <div style="font-size:12px; color:#64748b;">Ex Banker_PO | Prelims Mock</div>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="leg-item"><span id="cntAns" class="leg-dot dot-ans">0</span> Answered</div>
+      <div class="leg-item"><span id="cntNotAns" class="leg-dot dot-notans">0</span> Not Answered</div>
+      <div class="leg-item"><span id="cntNotVis" class="leg-dot dot-notvis">25</span> Not Visited</div>
+      <div class="leg-item"><span id="cntRev" class="leg-dot dot-rev">0</span> Marked</div>
+    </div>
+    <div class="palette-title">Reasoning Section (1 – 25)</div>
+    <div id="paletteGrid" class="palette-grid"></div>
+  </div>
+</div>
+
+<div id="resultView" class="result-screen">
+  <div class="result-container" id="resultContent"></div>
+</div>
+
+<script>
+const QUESTIONS = [{"num": 1, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight persons going for vacation in Manali on two different dates i.e. 21 and 22 in four different months- January to April of a leap year. Only one person goes on each date of each month.<br>H goes on an even numbered of date of the month which has an odd numbered of days. Two persons go between H and E who does not go in January. The number of persons go before E is twice than the number of persons go after B. A goes before G. F goes immediate before D but in different month. More than three persons go between C and D.", "q_en": "Who among the following goes on 22 January?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ व्यक्ति एक अधिवर्ष के चार अलग-अलग महीनों - जनवरी से अप्रैल में दो अलग-अलग तारीखों यानी 21 और 22 को मनाली में छुट्टी मनाने जा रहे हैं। प्रत्येक महीने की प्रत्येक तारीख को केवल एक व्यक्ति जाता है।<br>H उस महीने की सम संख्या वाली तारीख को जाता है जिसमें दिनों की संख्या विषम होती है। H और E के बीच दो व्यक्ति जाते हैं और E जनवरी में नहीं जाता है। E से पहले जाने वाले व्यक्तियों की संख्या, B के बाद जाने वाले व्यक्तियों की संख्या से दोगुनी है। A, G से पहले जाता है। F, D से ठीक पहले जाता है लेकिन अलग महीने में। C और D के बीच तीन से अधिक व्यक्ति जाते हैं।", "q_hi": "निम्नलिखित में से कौन 22 जनवरी को जाता है?", "options": ["A", "F", "D", "C", "None of these / इनमें से कोई नहीं"], "answer": 1}, {"num": 2, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight persons going for vacation in Manali on two different dates i.e. 21 and 22 in four different months- January to April of a leap year. Only one person goes on each date of each month.<br>H goes on an even numbered of date of the month which has an odd numbered of days. Two persons go between H and E who does not go in January. The number of persons go before E is twice than the number of persons go after B. A goes before G. F goes immediate before D but in different month. More than three persons go between C and D.", "q_en": "Which of the following statement is not true?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ व्यक्ति एक अधिवर्ष के चार अलग-अलग महीनों - जनवरी से अप्रैल में दो अलग-अलग तारीखों यानी 21 और 22 को मनाली में छुट्टी मनाने जा रहे हैं। प्रत्येक महीने की प्रत्येक तारीख को केवल एक व्यक्ति जाता है।<br>H उस महीने की सम संख्या वाली तारीख को जाता है जिसमें दिनों की संख्या विषम होती है। H और E के बीच दो व्यक्ति जाते हैं और E जनवरी में नहीं जाता है। E से पहले जाने वाले व्यक्तियों की संख्या, B के बाद जाने वाले व्यक्तियों की संख्या से दोगुनी है। A, G से पहले जाता है। F, D से ठीक पहले जाता है लेकिन अलग महीने में। C और D के बीच तीन से अधिक व्यक्ति जाते हैं।", "q_hi": "निम्नलिखित में से कौन-सा कथन सत्य नहीं है?", "options": ["F and A goes on the same month / F और A एक ही महीने में जाते हैं", "D goes on an odd numbered date / D विषम संख्या वाली तारीख पर जाता है", "H goes immediate after B / H, B के ठीक बाद जाता है", "Three persons go between F and G. / F और G के बीच तीन व्यक्ति जाते हैं।", "All are true / सभी सत्य हैं"], "answer": 2}, {"num": 3, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight persons going for vacation in Manali on two different dates i.e. 21 and 22 in four different months- January to April of a leap year. Only one person goes on each date of each month.<br>H goes on an even numbered of date of the month which has an odd numbered of days. Two persons go between H and E who does not go in January. The number of persons go before E is twice than the number of persons go after B. A goes before G. F goes immediate before D but in different month. More than three persons go between C and D.", "q_en": "How many persons go between F and E?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ व्यक्ति एक अधिवर्ष के चार अलग-अलग महीनों - जनवरी से अप्रैल में दो अलग-अलग तारीखों यानी 21 और 22 को मनाली में छुट्टी मनाने जा रहे हैं। प्रत्येक महीने की प्रत्येक तारीख को केवल एक व्यक्ति जाता है।<br>H उस महीने की सम संख्या वाली तारीख को जाता है जिसमें दिनों की संख्या विषम होती है। H और E के बीच दो व्यक्ति जाते हैं और E जनवरी में नहीं जाता है। E से पहले जाने वाले व्यक्तियों की संख्या, B के बाद जाने वाले व्यक्तियों की संख्या से दोगुनी है। A, G से पहले जाता है। F, D से ठीक पहले जाता है लेकिन अलग महीने में। C और D के बीच तीन से अधिक व्यक्ति जाते हैं।", "q_hi": "F और E के बीच कितने व्यक्ति जाते हैं?", "options": ["Two / दो", "Three / तीन", "Four / चार", "More than four / चार से अधिक", "None of these / इनमें से कोई नहीं"], "answer": 2}, {"num": 4, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight persons going for vacation in Manali on two different dates i.e. 21 and 22 in four different months- January to April of a leap year. Only one person goes on each date of each month.<br>H goes on an even numbered of date of the month which has an odd numbered of days. Two persons go between H and E who does not go in January. The number of persons go before E is twice than the number of persons go after B. A goes before G. F goes immediate before D but in different month. More than three persons go between C and D.", "q_en": "If all persons go for vacation in alphabetical order from January to April, then how many persons go on same date of the same month as before?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ व्यक्ति एक अधिवर्ष के चार अलग-अलग महीनों - जनवरी से अप्रैल में दो अलग-अलग तारीखों यानी 21 और 22 को मनाली में छुट्टी मनाने जा रहे हैं। प्रत्येक महीने की प्रत्येक तारीख को केवल एक व्यक्ति जाता है।<br>H उस महीने की सम संख्या वाली तारीख को जाता है जिसमें दिनों की संख्या विषम होती है। H और E के बीच दो व्यक्ति जाते हैं और E जनवरी में नहीं जाता है। E से पहले जाने वाले व्यक्तियों की संख्या, B के बाद जाने वाले व्यक्तियों की संख्या से दोगुनी है। A, G से पहले जाता है। F, D से ठीक पहले जाता है लेकिन अलग महीने में। C और D के बीच तीन से अधिक व्यक्ति जाते हैं।", "q_hi": "यदि सभी व्यक्ति जनवरी से अप्रैल तक वर्णानुक्रम में छुट्टी पर जाते हैं, तो कितने व्यक्ति उसी महीने की उसी तारीख को जाते हैं?", "options": ["One / एक", "Two / दो", "None / कोई नहीं", "Three / तीन", "Four / चार"], "answer": 0}, {"num": 5, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight persons going for vacation in Manali on two different dates i.e. 21 and 22 in four different months- January to April of a leap year. Only one person goes on each date of each month.<br>H goes on an even numbered of date of the month which has an odd numbered of days. Two persons go between H and E who does not go in January. The number of persons go before E is twice than the number of persons go after B. A goes before G. F goes immediate before D but in different month. More than three persons go between C and D.", "q_en": "Which of the following is true about D?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ व्यक्ति एक अधिवर्ष के चार अलग-अलग महीनों - जनवरी से अप्रैल में दो अलग-अलग तारीखों यानी 21 और 22 को मनाली में छुट्टी मनाने जा रहे हैं। प्रत्येक महीने की प्रत्येक तारीख को केवल एक व्यक्ति जाता है।<br>H उस महीने की सम संख्या वाली तारीख को जाता है जिसमें दिनों की संख्या विषम होती है। H और E के बीच दो व्यक्ति जाते हैं और E जनवरी में नहीं जाता है। E से पहले जाने वाले व्यक्तियों की संख्या, B के बाद जाने वाले व्यक्तियों की संख्या से दोगुनी है। A, G से पहले जाता है। F, D से ठीक पहले जाता है लेकिन अलग महीने में। C और D के बीच तीन से अधिक व्यक्ति जाते हैं।", "q_hi": "D के बारे में निम्नलिखित में से कौन-सा सत्य है?", "options": ["January-22 / जनवरी-22", "February-21 / फ़रवरी-21", "March-22 / मार्च-22", "April-21 / अप्रैल-21", "None of these / इनमें से कोई नहीं"], "answer": 1}, {"num": 6, "dir_en": "Study the information carefully and answer the question below.<br>Rohit starts walking from point A towards west direction, after walking 6m he reaches at point R. From point R he walks 8m to south and reaches at point B from there he takes a left turn and walks 7m to reach point G. From point G he walks 4m to his south to reach at point E and finally reaches at point P after walking 3m left from point E.", "q_en": "In which direction is Rohit's final point with respect to the Rohit's initial point?", "dir_hi": "निम्नलिखित जानकारी को ध्यानपूर्वक पढ़िए और नीचे दिए गए प्रश्नों के उत्तर दीजिए।<br>रोहित बिंदु A से पश्चिम दिशा की ओर चलना शुरू करता है, 6 मीटर चलने के बाद वह बिंदु R पर पहुँचता है। बिंदु R से वह दक्षिण की ओर 8 मीटर चलता है और बिंदु B पर पहुँचता है, वहाँ से वह बाएँ मुड़ता है और बिंदु G पर पहुँचने के लिए 7 मीटर चलता है। बिंदु G से वह बिंदु E पर पहुँचने के लिए अपने दक्षिण की ओर 4 मीटर चलता है और अंत में बिंदु E से 3 मीटर बाएँ चलने के बाद बिंदु P पर पहुँचता है।", "q_hi": "रोहित के प्रारंभिक बिंदु के सापेक्ष में रोहित का अंतिम बिंदु किस दिशा में है?", "options": ["North-West / उत्तर-पश्चिम", "South-East / दक्षिण-पूर्व", "North-East / उत्तर-पूर्व", "South-West / दक्षिण-पश्चिम", "South / दक्षिण"], "answer": 1}, {"num": 7, "dir_en": "Study the information carefully and answer the question below.<br>Rohit starts walking from point A towards west direction, after walking 6m he reaches at point R. From point R he walks 8m to south and reaches at point B from there he takes a left turn and walks 7m to reach point G. From point G he walks 4m to his south to reach at point E and finally reaches at point P after walking 3m left from point E.", "q_en": "What is the shortest distance between point G and point P?", "dir_hi": "निम्नलिखित जानकारी को ध्यानपूर्वक पढ़िए और नीचे दिए गए प्रश्नों के उत्तर दीजिए।<br>रोहित बिंदु A से पश्चिम दिशा की ओर चलना शुरू करता है, 6 मीटर चलने के बाद वह बिंदु R पर पहुँचता है। बिंदु R से वह दक्षिण की ओर 8 मीटर चलता है और बिंदु B पर पहुँचता है, वहाँ से वह बाएँ मुड़ता है और बिंदु G पर पहुँचने के लिए 7 मीटर चलता है। बिंदु G से वह बिंदु E पर पहुँचने के लिए अपने दक्षिण की ओर 4 मीटर चलता है और अंत में बिंदु E से 3 मीटर बाएँ चलने के बाद बिंदु P पर पहुँचता है।", "q_hi": "बिंदु G और बिंदु P के मध्य न्यूनतम दूरी कितनी है?", "options": ["25m / 25 मीटर", "√5m / √5 मीटर", "1m / 1 मीटर", "7m / 7 मीटर", "5m / 5 मीटर"], "answer": 4}, {"num": 8, "dir_en": "Study the information carefully and answer the question below.<br>Rohit starts walking from point A towards west direction, after walking 6m he reaches at point R. From point R he walks 8m to south and reaches at point B from there he takes a left turn and walks 7m to reach point G. From point G he walks 4m to his south to reach at point E and finally reaches at point P after walking 3m left from point E.", "q_en": "If point C is 8m south of A, then what will be the distance from point C to point G?", "dir_hi": "निम्नलिखित जानकारी को ध्यानपूर्वक पढ़िए और नीचे दिए गए प्रश्नों के उत्तर दीजिए।<br>रोहित बिंदु A से पश्चिम दिशा की ओर चलना शुरू करता है, 6 मीटर चलने के बाद वह बिंदु R पर पहुँचता है। बिंदु R से वह दक्षिण की ओर 8 मीटर चलता है और बिंदु B पर पहुँचता है, वहाँ से वह बाएँ मुड़ता है और बिंदु G पर पहुँचने के लिए 7 मीटर चलता है। बिंदु G से वह बिंदु E पर पहुँचने के लिए अपने दक्षिण की ओर 4 मीटर चलता है और अंत में बिंदु E से 3 मीटर बाएँ चलने के बाद बिंदु P पर पहुँचता है।", "q_hi": "यदि बिंदु C, A के दक्षिण में 8 मीटर की दूरी पर है, तो बिंदु C से बिंदु G की दूरी कितनी होगी?", "options": ["2m / 2 मीटर", "1m / 1 मीटर", "6m / 6 मीटर", "7m / 7 मीटर", "4m / 4 मीटर"], "answer": 1}, {"num": 9, "dir_en": "Study the following information carefully and answer the questions given below.<br>In a certain code language:<br>\"bird fly high sky\" is coded as \"Ms Ls Ns Ts\"<br>\"one bird see nest\" is coded as \"Ls Ds Qs Ps\"<br>\"nest high bird see\" is coded as \"Qs Ns Ls Ps\"<br>\"fly high see far\" is coded as \"Ms Ns Ps Rs\"", "q_en": "What is the code for the word \"fly\"?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें।<br>एक निश्चित कूट भाषा में:<br>\"bird fly high sky\" को \"Ms Ls Ns Ts\" के रूप में कूटबद्ध किया जाता है<br>\"one bird see nest\" को \"Ls Ds Qs Ps\" के रूप में कूटबद्ध किया जाता है<br>\"nest high bird see\" को \"Qs Ns Ls Ps\" के रूप में कूटबद्ध किया जाता है<br>\"fly high see far\" को \"Ms Ns Ps Rs\" के रूप में कूटबद्ध किया जाता है", "q_hi": "\"fly\" शब्द का कूट क्या है?", "options": ["Ms", "Ns", "Ps", "Ts", "Ls"], "answer": 0}, {"num": 10, "dir_en": "Study the following information carefully and answer the questions given below.<br>In a certain code language:<br>\"bird fly high sky\" is coded as \"Ms Ls Ns Ts\"<br>\"one bird see nest\" is coded as \"Ls Ds Qs Ps\"<br>\"nest high bird see\" is coded as \"Qs Ns Ls Ps\"<br>\"fly high see far\" is coded as \"Ms Ns Ps Rs\"", "q_en": "Which word is coded as \"Ps\"?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें।<br>एक निश्चित कूट भाषा में:<br>\"bird fly high sky\" को \"Ms Ls Ns Ts\" के रूप में कूटबद्ध किया जाता है<br>\"one bird see nest\" को \"Ls Ds Qs Ps\" के रूप में कूटबद्ध किया जाता है<br>\"nest high bird see\" को \"Qs Ns Ls Ps\" के रूप में कूटबद्ध किया जाता है<br>\"fly high see far\" को \"Ms Ns Ps Rs\" के रूप में कूटबद्ध किया जाता है", "q_hi": "कौन-सा शब्द \"Ps\" के रूप में कूटबद्ध है?", "options": ["bird", "see", "sky", "high", "one"], "answer": 1}, {"num": 11, "dir_en": "Study the following information carefully and answer the questions given below.<br>In a certain code language:<br>\"bird fly high sky\" is coded as \"Ms Ls Ns Ts\"<br>\"one bird see nest\" is coded as \"Ls Ds Qs Ps\"<br>\"nest high bird see\" is coded as \"Qs Ns Ls Ps\"<br>\"fly high see far\" is coded as \"Ms Ns Ps Rs\"", "q_en": "What is the code for the word \"high nest\"?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें।<br>एक निश्चित कूट भाषा में:<br>\"bird fly high sky\" को \"Ms Ls Ns Ts\" के रूप में कूटबद्ध किया जाता है<br>\"one bird see nest\" को \"Ls Ds Qs Ps\" के रूप में कूटबद्ध किया जाता है<br>\"nest high bird see\" को \"Qs Ns Ls Ps\" के रूप में कूटबद्ध किया जाता है<br>\"fly high see far\" को \"Ms Ns Ps Rs\" के रूप में कूटबद्ध किया जाता है", "q_hi": "\"High nest\" शब्द का कूट क्या है?", "options": ["Ls Ms", "Ms Ts", "Ts Qs", "Rs Qs", "Ns Qs"], "answer": 4}, {"num": 12, "dir_en": "Study the following information carefully and answer the questions given below.<br>In a certain code language:<br>\"bird fly high sky\" is coded as \"Ms Ls Ns Ts\"<br>\"one bird see nest\" is coded as \"Ls Ds Qs Ps\"<br>\"nest high bird see\" is coded as \"Qs Ns Ls Ps\"<br>\"fly high see far\" is coded as \"Ms Ns Ps Rs\"", "q_en": "Which of the following codes represents the word \"far one see\"?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें।<br>एक निश्चित कूट भाषा में:<br>\"bird fly high sky\" को \"Ms Ls Ns Ts\" के रूप में कूटबद्ध किया जाता है<br>\"one bird see nest\" को \"Ls Ds Qs Ps\" के रूप में कूटबद्ध किया जाता है<br>\"nest high bird see\" को \"Qs Ns Ls Ps\" के रूप में कूटबद्ध किया जाता है<br>\"fly high see far\" को \"Ms Ns Ps Rs\" के रूप में कूटबद्ध किया जाता है", "q_hi": "निम्नलिखित में से कौन-सा कूट \"far one see\" शब्द को दर्शाता है?", "options": ["Ds Ls Ts", "Qs Ls Ds", "Ps Ds Rs", "Ls Ds Rs", "Ms Ds Ls"], "answer": 2}, {"num": 13, "dir_en": "Study the following information carefully and answer the questions given below.<br>In a certain code language:<br>\"bird fly high sky\" is coded as \"Ms Ls Ns Ts\"<br>\"one bird see nest\" is coded as \"Ls Ds Qs Ps\"<br>\"nest high bird see\" is coded as \"Qs Ns Ls Ps\"<br>\"fly high see far\" is coded as \"Ms Ns Ps Rs\"", "q_en": "Which one of the following is true?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें।<br>एक निश्चित कूट भाषा में:<br>\"bird fly high sky\" को \"Ms Ls Ns Ts\" के रूप में कूटबद्ध किया जाता है<br>\"one bird see nest\" को \"Ls Ds Qs Ps\" के रूप में कूटबद्ध किया जाता है<br>\"nest high bird see\" को \"Qs Ns Ls Ps\" के रूप में कूटबद्ध किया जाता है<br>\"fly high see far\" को \"Ms Ns Ps Rs\" के रूप में कूटबद्ध किया जाता है", "q_hi": "निम्नलिखित में से कौन-सा सत्य है?", "options": ["The code for \"see\" is Rs / \"see\" का कूट Rs है", "The code for \"see\" is Ls / \"see\" का कूट Ls है", "The code for \"see\" is Ds / \"see\" का कूट Ds है", "The code for \"see\" is Ps / \"see\" का कूट Ps है", "The code for \"see\" is Qs / \"see\" का कूट Qs है"], "answer": 3}, {"num": 14, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight boxes – P, Q, R, S, T, U, V and W – are stacked one above the other, but not necessarily in the same order.<br>Box T is placed four boxes above Box S. One box is placed between Box V and Box W. Box S is placed immediately above Box V. Only two boxes are placed between Box R and Box S. Box U and Box R are placed adjacent to each other. More than two box is placed between Box U and Box Q. Box P is not placed adjacent to Box T and Box V. Box W is not placed below Box P.", "q_en": "Which of the following statements is/are true?<br>I. Box S is placed above Box U.<br>II. More than three boxes are placed between Box T and Box V.<br>III. Box V is placed adjacent to Box Q.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ बॉक्स - P, Q, R, S, T, U, V और W - को एक के ऊपर एक रखा गया है, लेकिन जरूरी नहीं कि इसी क्रम में।<br>बॉक्स T को बॉक्स S से चार बॉक्स ऊपर रखा गया है। बॉक्स V और बॉक्स W के बीच एक बॉक्स रखा गया है। बॉक्स S को बॉक्स V के ठीक ऊपर रखा गया है। बॉक्स R और बॉक्स S के बीच केवल दो बॉक्स रखे गए हैं। बॉक्स U और बॉक्स R को एक दूसरे के निकट में रखा गया है। बॉक्स U और बॉक्स Q के बीच दो से अधिक बॉक्स रखे गए हैं। बॉक्स P को बॉक्स T और बॉक्स V के निकट में नहीं रखा गया है। बॉक्स W को बॉक्स P के नीचे नहीं रखा गया है।", "q_hi": "निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं?<br>I. बॉक्स S को बॉक्स U के ऊपर रखा गया है।<br>II. बॉक्स T और बॉक्स V के बीच तीन से अधिक बॉक्स रखे गए हैं।<br>III. बॉक्स V को बॉक्स Q के निकट में रखा गया है।", "options": ["Only I / केवल I", "Only III / केवल III", "Both I and III / I और III दोनों", "Both II and III / II और III दोनों", "None of these / इनमें से कोई नहीं"], "answer": 3}, {"num": 15, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight boxes – P, Q, R, S, T, U, V and W – are stacked one above the other, but not necessarily in the same order.<br>Box T is placed four boxes above Box S. One box is placed between Box V and Box W. Box S is placed immediately above Box V. Only two boxes are placed between Box R and Box S. Box U and Box R are placed adjacent to each other. More than two box is placed between Box U and Box Q. Box P is not placed adjacent to Box T and Box V. Box W is not placed below Box P.", "q_en": "How many boxes are placed between Box R and Box P?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ बॉक्स - P, Q, R, S, T, U, V और W - को एक के ऊपर एक रखा गया है, लेकिन जरूरी नहीं कि इसी क्रम में।<br>बॉक्स T को बॉक्स S से चार बॉक्स ऊपर रखा गया है। बॉक्स V और बॉक्स W के बीच एक बॉक्स रखा गया है। बॉक्स S को बॉक्स V के ठीक ऊपर रखा गया है। बॉक्स R और बॉक्स S के बीच केवल दो बॉक्स रखे गए हैं। बॉक्स U और बॉक्स R को एक दूसरे के निकट में रखा गया है। बॉक्स U और बॉक्स Q के बीच दो से अधिक बॉक्स रखे गए हैं। बॉक्स P को बॉक्स T और बॉक्स V के निकट में नहीं रखा गया है। बॉक्स W को बॉक्स P के नीचे नहीं रखा गया है।", "q_hi": "बॉक्स R और बॉक्स P के बीच कितने बॉक्स रखे गए हैं?", "options": ["One / एक", "Five / पाँच", "Three / तीन", "Four / चार", "None / कोई नहीं"], "answer": 1}, {"num": 16, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight boxes – P, Q, R, S, T, U, V and W – are stacked one above the other, but not necessarily in the same order.<br>Box T is placed four boxes above Box S. One box is placed between Box V and Box W. Box S is placed immediately above Box V. Only two boxes are placed between Box R and Box S. Box U and Box R are placed adjacent to each other. More than two box is placed between Box U and Box Q. Box P is not placed adjacent to Box T and Box V. Box W is not placed below Box P.", "q_en": "Which box is two boxes above the box which is placed immediately above Box P?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ बॉक्स - P, Q, R, S, T, U, V और W - को एक के ऊपर एक रखा गया है, लेकिन जरूरी नहीं कि इसी क्रम में।<br>बॉक्स T को बॉक्स S से चार बॉक्स ऊपर रखा गया है। बॉक्स V और बॉक्स W के बीच एक बॉक्स रखा गया है। बॉक्स S को बॉक्स V के ठीक ऊपर रखा गया है। बॉक्स R और बॉक्स S के बीच केवल दो बॉक्स रखे गए हैं। बॉक्स U और बॉक्स R को एक दूसरे के निकट में रखा गया है। बॉक्स U और बॉक्स Q के बीच दो से अधिक बॉक्स रखे गए हैं। बॉक्स P को बॉक्स T और बॉक्स V के निकट में नहीं रखा गया है। बॉक्स W को बॉक्स P के नीचे नहीं रखा गया है।", "q_hi": "कौन-सा बॉक्स, बॉक्स P के ठीक ऊपर रखे बॉक्स से दो बॉक्स ऊपर है?", "options": ["Box R / बॉक्स R", "Box Q / बॉक्स Q", "Box U / बॉक्स U", "Box S / बॉक्स S", "Box W / बॉक्स W"], "answer": 3}, {"num": 17, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight boxes – P, Q, R, S, T, U, V and W – are stacked one above the other, but not necessarily in the same order.<br>Box T is placed four boxes above Box S. One box is placed between Box V and Box W. Box S is placed immediately above Box V. Only two boxes are placed between Box R and Box S. Box U and Box R are placed adjacent to each other. More than two box is placed between Box U and Box Q. Box P is not placed adjacent to Box T and Box V. Box W is not placed below Box P.", "q_en": "If all the boxes are rearranged in alphabetical order from top to bottom, how many boxes doesn't change their positions?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ बॉक्स - P, Q, R, S, T, U, V और W - को एक के ऊपर एक रखा गया है, लेकिन जरूरी नहीं कि इसी क्रम में।<br>बॉक्स T को बॉक्स S से चार बॉक्स ऊपर रखा गया है। बॉक्स V और बॉक्स W के बीच एक बॉक्स रखा गया है। बॉक्स S को बॉक्स V के ठीक ऊपर रखा गया है। बॉक्स R और बॉक्स S के बीच केवल दो बॉक्स रखे गए हैं। बॉक्स U और बॉक्स R को एक दूसरे के निकट में रखा गया है। बॉक्स U और बॉक्स Q के बीच दो से अधिक बॉक्स रखे गए हैं। बॉक्स P को बॉक्स T और बॉक्स V के निकट में नहीं रखा गया है। बॉक्स W को बॉक्स P के नीचे नहीं रखा गया है।", "q_hi": "यदि सभी बॉक्सों को ऊपर से नीचे तक वर्णमाला क्रम में पुनः व्यवस्थित किया जाए, तो कितने बॉक्सों का स्थान नहीं बदलेगा?", "options": ["None / कोई नहीं", "One / एक", "Two / दो", "Three / तीन", "Four / चार"], "answer": 0}, {"num": 18, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight boxes – P, Q, R, S, T, U, V and W – are stacked one above the other, but not necessarily in the same order.<br>Box T is placed four boxes above Box S. One box is placed between Box V and Box W. Box S is placed immediately above Box V. Only two boxes are placed between Box R and Box S. Box U and Box R are placed adjacent to each other. More than two box is placed between Box U and Box Q. Box P is not placed adjacent to Box T and Box V. Box W is not placed below Box P.", "q_en": "If Box Q interchanges its position with Box R, which box is placed four boxes below Box Q?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ बॉक्स - P, Q, R, S, T, U, V और W - को एक के ऊपर एक रखा गया है, लेकिन जरूरी नहीं कि इसी क्रम में।<br>बॉक्स T को बॉक्स S से चार बॉक्स ऊपर रखा गया है। बॉक्स V और बॉक्स W के बीच एक बॉक्स रखा गया है। बॉक्स S को बॉक्स V के ठीक ऊपर रखा गया है। बॉक्स R और बॉक्स S के बीच केवल दो बॉक्स रखे गए हैं। बॉक्स U और बॉक्स R को एक दूसरे के निकट में रखा गया है। बॉक्स U और बॉक्स Q के बीच दो से अधिक बॉक्स रखे गए हैं। बॉक्स P को बॉक्स T और बॉक्स V के निकट में नहीं रखा गया है। बॉक्स W को बॉक्स P के नीचे नहीं रखा गया है।", "q_hi": "यदि बॉक्स Q अपना स्थान बॉक्स R के साथ बदल ले, तो कौन-सा बॉक्स, बॉक्स Q से चार बॉक्स नीचे रखा जाएगा?", "options": ["Box U / बॉक्स U", "Box V / बॉक्स V", "Box P / बॉक्स P", "Box S / बॉक्स S", "Box W / बॉक्स W"], "answer": 1}, {"num": 19, "dir_en": "Study the following information carefully and answer the questions given below:<br>In a family of eight persons - S, T, U, V, W, X, Y and Z there is no single parent in the three-generation family. V and U are sisters. T is the grandfather of V. U is the daughter-in-law of T. X is the mother W who is the male member of the family. The gender of V and Y is same. S is the husband of W's sister-in-law. Z is the son of S. Y has no sibling.", "q_en": "How is the child of W related to X?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन कीजिए और नीचे दिए गए प्रश्नों के उत्तर दीजिए।<br>एक परिवार में आठ सदस्य- S, T, U, V, W, X, Y और Z हैं। तीन पीढ़ियों वाले इस परिवार में कोई भी एकल अभिभावक नहीं है। V और U बहनें हैं। T, Y का दादा/नाना है। U, T की पुत्रवधू है। X, W की माता है तथा W परिवार का पुरुष सदस्य है। V और Y समान लिंग के हैं। S, W की सिस्टर-इन-लॉ का पति है। Z, S का पुत्र है। Y का कोई सहोदर नहीं है।", "q_hi": "W की संतान, X से किस प्रकार संबंधित है?", "options": ["Grandson / पोता या नाती", "Daughter / पुत्री", "Granddaughter / पोती या नातिन", "Daughter-in-law / पुत्रवधू", "Grandmother / दादी या नानी"], "answer": 2}, {"num": 20, "dir_en": "Study the following information carefully and answer the questions given below:<br>In a family of eight persons - S, T, U, V, W, X, Y and Z there is no single parent in the three-generation family. V and U are sisters. T is the grandfather of V. U is the daughter-in-law of T. X is the mother W who is the male member of the family. The gender of V and Y is same. S is the husband of W's sister-in-law. Z is the son of S. Y has no sibling.", "q_en": "How many female members are there in the family?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन कीजिए और नीचे दिए गए प्रश्नों के उत्तर दीजिए।<br>एक परिवार में आठ सदस्य- S, T, U, V, W, X, Y और Z हैं। तीन पीढ़ियों वाले इस परिवार में कोई भी एकल अभिभावक नहीं है। V और U बहनें हैं। T, Y का दादा/नाना है। U, T की पुत्रवधू है। X, W की माता है तथा W परिवार का पुरुष सदस्य है। V और Y समान लिंग के हैं। S, W की सिस्टर-इन-लॉ का पति है। Z, S का पुत्र है। Y का कोई सहोदर नहीं है।", "q_hi": "परिवार में कितनी महिला सदस्य हैं?", "options": ["Six / छह", "Two / दो", "Five / पाँच", "Three / तीन", "None of these / इनमें से कोई नहीं"], "answer": 4}, {"num": 21, "dir_en": "Study the following information carefully and answer the questions given below:<br>In a family of eight persons - S, T, U, V, W, X, Y and Z there is no single parent in the three-generation family. V and U are sisters. T is the grandfather of V. U is the daughter-in-law of T. X is the mother W who is the male member of the family. The gender of V and Y is same. S is the husband of W's sister-in-law. Z is the son of S. Y has no sibling.", "q_en": "If Z is the husband of A, then how is A related to V?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन कीजिए और नीचे दिए गए प्रश्नों के उत्तर दीजिए।<br>एक परिवार में आठ सदस्य- S, T, U, V, W, X, Y और Z हैं। तीन पीढ़ियों वाले इस परिवार में कोई भी एकल अभिभावक नहीं है। V और U बहनें हैं। T, Y का दादा/नाना है। U, T की पुत्रवधू है। X, W की माता है तथा W परिवार का पुरुष सदस्य है। V और Y समान लिंग के हैं। S, W की सिस्टर-इन-लॉ का पति है। Z, S का पुत्र है। Y का कोई सहोदर नहीं है।", "q_hi": "यदि Z, A का पति है, तो A, V से किस प्रकार संबंधित है?", "options": ["Mother / माता", "Sister-in-law / सिस्टर-इन-लॉ", "Daughter / पुत्री", "Daughter-in-law / पुत्रवधू", "Grandmother / दादी या नानी"], "answer": 3}, {"num": 22, "dir_en": "Study the following information carefully and answer the questions given below.<br>Nine persons- P, Q, R, S, T, U, V, W and X are standing in a queue in bank one after another but not necessarily in the same order.<br>Only two persons stand between P and S. X stands two persons after P. Only one person stands between X and T. W stands immediately after T. As many persons stand between W and Q as between Q and V. Only one person stands between V and U. R doesn't stand after V.", "q_en": "What is the position of V?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें।<br>नौ व्यक्ति- P, Q, R, S, T, U, V, W और X एक बैंक के एक के बाद एक कतार में खड़े हैं लेकिन आवश्यक नहीं कि इसी क्रम में खड़े हों।<br>P और S के बीच केवल दो व्यक्ति खड़े हैं। X, P के दो व्यक्ति बाद खड़ा है। X और T के बीच केवल एक व्यक्ति खड़ा है। W, T के ठीक बाद खड़ा है। W और Q के बीच उतने ही व्यक्ति खड़े हैं जितने Q और V के बीच खड़े हैं। V और U के बीच केवल एक व्यक्ति खड़ा है। R, V के बाद नहीं खड़ा है।", "q_hi": "V का स्थान क्या है?", "options": ["First / पहला", "Second / दूसरा", "Fifth / पाँचवाँ", "Fourth / चौथा", "Third / तीसरा"], "answer": 2}, {"num": 23, "dir_en": "Study the following information carefully and answer the questions given below.<br>Nine persons- P, Q, R, S, T, U, V, W and X are standing in a queue in bank one after another but not necessarily in the same order.<br>Only two persons stand between P and S. X stands two persons after P. Only one person stands between X and T. W stands immediately after T. As many persons stand between W and Q as between Q and V. Only one person stands between V and U. R doesn't stand after V.", "q_en": "Four of the following five are alike in a certain way and thus form a group. Which one of the following does not belong to the group?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें।<br>नौ व्यक्ति- P, Q, R, S, T, U, V, W और X एक बैंक के एक के बाद एक कतार में खड़े हैं लेकिन आवश्यक नहीं कि इसी क्रम में खड़े हों।<br>P और S के बीच केवल दो व्यक्ति खड़े हैं। X, P के दो व्यक्ति बाद खड़ा है। X और T के बीच केवल एक व्यक्ति खड़ा है। W, T के ठीक बाद खड़ा है। W और Q के बीच उतने ही व्यक्ति खड़े हैं जितने Q और V के बीच खड़े हैं। V और U के बीच केवल एक व्यक्ति खड़ा है। R, V के बाद नहीं खड़ा है।", "q_hi": "निम्नलिखित पाँच में से चार एक निश्चित तरीके से समान हैं और इस प्रकार एक समूह बनाते हैं। निम्नलिखित में से कौन उस समूह से संबंधित नहीं है?", "options": ["S, W", "R, V", "P, T", "U, Q", "R, T"], "answer": 1}, {"num": 24, "dir_en": "Study the following information carefully and answer the questions given below.<br>Nine persons- P, Q, R, S, T, U, V, W and X are standing in a queue in bank one after another but not necessarily in the same order.<br>Only two persons stand between P and S. X stands two persons after P. Only one person stands between X and T. W stands immediately after T. As many persons stand between W and Q as between Q and V. Only one person stands between V and U. R doesn't stand after V.", "q_en": "How many persons stand between Q and R?", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें।<br>नौ व्यक्ति- P, Q, R, S, T, U, V, W और X एक बैंक के एक के बाद एक कतार में खड़े हैं लेकिन आवश्यक नहीं कि इसी क्रम में खड़े हों।<br>P और S के बीच केवल दो व्यक्ति खड़े हैं। X, P के दो व्यक्ति बाद खड़ा है। X और T के बीच केवल एक व्यक्ति खड़ा है। W, T के ठीक बाद खड़ा है। W और Q के बीच उतने ही व्यक्ति खड़े हैं जितने Q और V के बीच खड़े हैं। V और U के बीच केवल एक व्यक्ति खड़ा है। R, V के बाद नहीं खड़ा है।", "q_hi": "Q और R के बीच कितने व्यक्ति खड़े हैं?", "options": ["Five / पाँच", "One / एक", "Six / छह", "Three / तीन", "Four / चार"], "answer": 4}, {"num": 25, "dir_en": "Study the following information carefully and answer the questions given below.<br>Nine persons- P, Q, R, S, T, U, V, W and X are standing in a queue in bank one after another but not necessarily in the same order.<br>Only two persons stand between P and S. X stands two persons after P. Only one person stands between X and T. W stands immediately after T. As many persons stand between W and Q as between Q and V. Only one person stands between V and U. R doesn't stand after V.", "q_en": "Which of the following statement(s) is/are not true?<br>I. Q stands immediately before X<br>II. Only two persons stand after Q<br>III. U stands after S", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें।<br>नौ व्यक्ति- P, Q, R, S, T, U, V, W और X एक बैंक के एक के बाद एक कतार में खड़े हैं लेकिन आवश्यक नहीं कि इसी क्रम में खड़े हों।<br>P और S के बीच केवल दो व्यक्ति खड़े हैं। X, P के दो व्यक्ति बाद खड़ा है। X और T के बीच केवल एक व्यक्ति खड़ा है। W, T के ठीक बाद खड़ा है। W और Q के बीच उतने ही व्यक्ति खड़े हैं जितने Q और V के बीच खड़े हैं। V और U के बीच केवल एक व्यक्ति खड़ा है। R, V के बाद नहीं खड़ा है।", "q_hi": "निम्नलिखित में से कौन-सा/से कथन सत्य नहीं है/हैं?<br>I. Q, X के ठीक पहले खड़ा है<br>II. Q के बाद केवल दो व्यक्ति खड़े हैं<br>III. U, S के बाद खड़ा है", "options": ["Only III / केवल III", "Both I and III / I और III दोनों", "Only II / केवल II", "Only I / केवल I", "All I, II and III / I, II और III सभी"], "answer": 3}];
+const TOTAL_SECONDS = 20 * 60;
+let remainingSeconds = TOTAL_SECONDS;
+let currentIdx = 0;
+let userAnswers = new Array(QUESTIONS.length).fill(null);
+let statusArr = new Array(QUESTIONS.length).fill('notvis'); // notvis, notans, ans, rev
+let timerInterval = null;
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    remainingSeconds--;
+    const el = document.getElementById('timerDisplay');
+    el.textContent = formatTime(remainingSeconds);
+    if (remainingSeconds <= 60) el.className = 'timer danger';
+    else if (remainingSeconds <= 300) el.className = 'timer warning';
+    if (remainingSeconds <= 0) {
+      clearInterval(timerInterval);
+      submitTest(true);
+    }
+  }, 1000);
+}
+
+function renderQuestion(idx) {
+  currentIdx = idx;
+  if (statusArr[idx] === 'notvis') statusArr[idx] = 'notans';
+  const q = QUESTIONS[idx];
+  document.getElementById('qHeaderNum').textContent = `Question No. ${q.num} of ${QUESTIONS.length}`;
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  let optsHtml = '<div class="options-list">';
+  q.options.forEach((opt, i) => {
+    const checked = userAnswers[idx] === i ? 'checked' : '';
+    const selClass = userAnswers[idx] === i ? 'selected' : '';
+    optsHtml += `
+      <label class="opt-item ${selClass}" onclick="selectOption(${i})">
+        <input type="radio" class="opt-radio" name="qopt" ${checked}>
+        <span class="opt-letter">(${letters[i]})</span>
+        <span class="opt-text">${opt}</span>
+      </label>
+    `;
+  });
+  optsHtml += '</div>';
+
+  document.getElementById('qContainer').innerHTML = `
+    <div class="lang-block">
+      <div>${q.dir_en}</div>
+      <div class="q-prompt">${q.q_en}</div>
+    </div>
+    <hr class="divider">
+    <div class="lang-block">
+      <div>${q.dir_hi}</div>
+      <div class="q-prompt">${q.q_hi}</div>
+    </div>
+    ${optsHtml}
+  `;
+  document.getElementById('qContainer').scrollTop = 0;
+  updatePalette();
+}
+
+function selectOption(optIdx) {
+  userAnswers[currentIdx] = optIdx;
+  if (statusArr[currentIdx] !== 'rev') statusArr[currentIdx] = 'ans';
+  renderQuestion(currentIdx);
+}
+
+function clearResponse() {
+  userAnswers[currentIdx] = null;
+  statusArr[currentIdx] = 'notans';
+  renderQuestion(currentIdx);
+}
+
+function saveAndNext() {
+  statusArr[currentIdx] = userAnswers[currentIdx] !== null ? 'ans' : 'notans';
+  if (currentIdx < QUESTIONS.length - 1) renderQuestion(currentIdx + 1);
+  else updatePalette();
+}
+
+function markReviewNext() {
+  statusArr[currentIdx] = 'rev';
+  if (currentIdx < QUESTIONS.length - 1) renderQuestion(currentIdx + 1);
+  else updatePalette();
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) renderQuestion(currentIdx - 1);
+}
+
+function updatePalette() {
+  let ans = 0, notans = 0, notvis = 0, rev = 0;
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  statusArr.forEach((st, i) => {
+    if (st === 'ans') ans++;
+    else if (st === 'notans') notans++;
+    else if (st === 'rev') rev++;
+    else notvis++;
+
+    const btn = document.createElement('button');
+    btn.className = `pal-btn ${st} ${i === currentIdx ? 'current' : ''}`;
+    btn.textContent = i + 1;
+    btn.onclick = () => renderQuestion(i);
+    grid.appendChild(btn);
+  });
+  document.getElementById('cntAns').textContent = ans;
+  document.getElementById('cntNotAns').textContent = notans;
+  document.getElementById('cntNotVis').textContent = notvis;
+  document.getElementById('cntRev').textContent = rev;
+}
+
+function submitTest(auto) {
+  if (!auto && !confirm('Submit Reasoning Mock Test 01 and view your scorecard?')) return;
+  clearInterval(timerInterval);
+  document.getElementById('examView').style.display = 'none';
+  document.getElementById('topSubmitBtn').style.display = 'none';
+  document.getElementById('resultView').style.display = 'block';
+
+  let correct = 0, wrong = 0, skipped = 0;
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  let reviewHtml = '';
+
+  QUESTIONS.forEach((q, i) => {
+    const ua = userAnswers[i];
+    let statusBadge = '';
+    if (ua === null) {
+      skipped++;
+      statusBadge = '<span class="badge-status st-skip">Unattempted (0)</span>';
+    } else if (ua === q.answer) {
+      correct++;
+      statusBadge = '<span class="badge-status st-correct">Correct (+1.00)</span>';
+    } else {
+      wrong++;
+      statusBadge = '<span class="badge-status st-wrong">Incorrect (-0.25)</span>';
+    }
+    const yourText = ua !== null ? `(${letters[ua]}) ${q.options[ua]}` : 'Not Attempted';
+    const corrText = `(${letters[q.answer]}) ${q.options[q.answer]}`;
+    reviewHtml += `
+      <div class="review-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong>Question ${q.num}</strong>
+          ${statusBadge}
+        </div>
+        <div style="font-size:14px; color:#1f2937; margin-bottom:4px;"><strong>EN:</strong> ${q.q_en}</div>
+        <div style="font-size:14px; color:#374151; margin-bottom:10px;"><strong>HI:</strong> ${q.q_hi}</div>
+        <div style="font-size:13.5px; background:#f8fafc; padding:8px 12px; border-radius:6px; border:1px solid #e2e8f0;">
+          <div><strong>Your Answer:</strong> ${yourText}</div>
+          <div style="color:#15803d; margin-top:3px;"><strong>Correct Answer:</strong> ${corrText}</div>
+        </div>
+      </div>
+    `;
+  });
+
+  const netScore = (correct * 1.0 - wrong * 0.25).toFixed(2);
+  const attempted = correct + wrong;
+  const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(2) : '0.00';
+  const timeSpentSec = TOTAL_SECONDS - remainingSeconds;
+
+  document.getElementById('resultContent').innerHTML = `
+    <div class="summary-card">
+      <div class="summary-top">
+        <div>
+          <div style="font-size:20px; font-weight:800; color:#111827;">Overall Performance Summary</div>
+          <div style="font-size:13px; color:#6b7280; margin-top:3px;">Bank Study &nbsp;|&nbsp; Total Questions: 25 &nbsp;|&nbsp; Max Marks: 25 &nbsp;|&nbsp; Duration: 20 Mins</div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span style="background:#ef4444; color:#fff; font-size:12px; font-weight:700; padding:6px 12px; border-radius:6px;">Negative Marking: -0.25</span>
+          <button onclick="location.reload()" style="background:#1e3a8a; color:#fff; border:none; padding:7px 14px; border-radius:6px; font-weight:700; cursor:pointer;">Re-Attempt</button>
+        </div>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-box" style="background:#fef9c3;">
+          <div class="metric-val" style="color:#854d0e;">${netScore} / 25</div>
+          <div class="metric-lbl">Your Net Score</div>
+        </div>
+        <div class="metric-box" style="background:#dcfce7;">
+          <div class="metric-val" style="color:#166534;">${correct} Right / ${wrong} Wrong</div>
+          <div class="metric-lbl">Attempted: ${attempted} / 25</div>
+        </div>
+        <div class="metric-box" style="background:#dbeafe;">
+          <div class="metric-val" style="color:#1e40af;">${accuracy}%</div>
+          <div class="metric-lbl">Accuracy</div>
+        </div>
+        <div class="metric-box" style="background:#f3e8ff;">
+          <div class="metric-val" style="color:#6b21a8;">${formatTime(timeSpentSec)}</div>
+          <div class="metric-lbl">Time Spent (of 20:00)</div>
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-bottom:12px; color:#1e293b;">Question-by-Question Answer Review</h3>
+    ${reviewHtml}
+  `;
+}
+
+renderQuestion(0);
+startTimer();
+</script>
+</body>
+</html>
