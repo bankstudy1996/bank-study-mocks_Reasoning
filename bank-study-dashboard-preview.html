@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BANK STUDY | Student Dashboard Preview</title>
+<style>
+:root{--navy:#101d3a;--blue:#245eea;--pale:#eef3ff;--ink:#17233b;--muted:#68758b;--line:#e5eaf2;--bg:#f5f7fb;--green:#15966b;--amber:#d18a16}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,Segoe UI,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:17px max(20px,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:900;font-size:22px;letter-spacing:.5px}.logo span{color:#ffd45a}.preview{font-size:11px;border:1px solid #ffffff55;border-radius:20px;padding:6px 10px;color:#dce6ff}
+main{max-width:1160px;margin:auto;padding:28px 20px 60px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:850;color:var(--blue)}h1{font-size:30px;margin:7px 0}.sub{color:var(--muted);margin:0;line-height:1.6}.student{background:white;border:1px solid var(--line);border-radius:13px;padding:10px 14px;color:var(--muted);font-size:13px}
+.notice{background:#fff8e8;border:1px solid #f4dfad;color:#76500d;border-radius:12px;padding:12px 15px;font-size:13px;line-height:1.55;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tile,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.tile small{color:var(--muted);font-weight:650}.metric{font-size:28px;font-weight:850;margin:9px 0 3px}.hint{font-size:12px;color:var(--muted)}.section{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 13px}.section h2{font-size:20px;margin:0}.section p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.content{display:grid;grid-template-columns:1.4fr .9fr;gap:15px}.panel h3{margin:0 0 15px;font-size:16px}.empty{padding:25px 12px;text-align:center;color:var(--muted);border:1px dashed #d4dce9;border-radius:12px;line-height:1.6}.empty b{display:block;color:var(--ink);margin-bottom:5px}.barrow{margin:16px 0}.barlabel{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}.track{height:9px;border-radius:10px;background:#edf1f7;overflow:hidden}.fill{height:100%;border-radius:10px;background:var(--blue)}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:700}td:last-child,th:last-child{text-align:right}.tag{display:inline-block;background:var(--pale);color:#214fbd;border-radius:20px;padding:5px 8px;font-size:11px;font-weight:750}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:white;font-weight:750;cursor:pointer}.btn.secondary{background:#edf2ff;color:#204fc2}.btn:focus{outline:3px solid #9db8ff}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.content{grid-template-columns:1fr}}@media(max-width:480px){main{padding:20px 13px 45px}.grid{gap:9px}.tile,.panel{padding:14px}.metric{font-size:24px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="logo">BANK <span>STUDY</span></div><div class="preview">STUDENT DASHBOARD • DESIGN PREVIEW</div></header>
+<main>
+ <div class="welcome">
+  <div><div class="eyebrow">YOUR LEARNING SPACE</div><h1>Welcome to your dashboard</h1><p class="sub">Track your reasoning practice, review your attempts and plan your next mock test.</p></div>
+  <div class="student">Student profile: <b>Demo preview</b></div>
+ </div>
+ <div class="notice"><b>Preview only:</b> This page is a design prototype. It is not connected to real student accounts or your 11 mock tests yet. No real scores are being collected or displayed.</div>
+ <div class="grid">
+  <div class="tile"><small>MOCKS AVAILABLE</small><div class="metric">11</div><div class="hint">Reasoning practice tests</div></div>
+  <div class="tile"><small>TESTS ATTEMPTED</small><div class="metric">—</div><div class="hint">Will update after integration</div></div>
+  <div class="tile"><small>AVERAGE ACCURACY</small><div class="metric">—</div><div class="hint">Based on your attempts</div></div>
+  <div class="tile"><small>BEST SCORE</small><div class="metric">—</div><div class="hint">Your highest mock score</div></div>
+ </div>
+ <div class="section"><div><h2>My performance</h2><p>Your topic-wise progress will appear here.</p></div><span class="tag">Coming after integration</span></div>
+ <div class="content">
+  <div class="panel"><h3>Topic-wise accuracy</h3>
+   <div class="empty"><b>No performance data yet</b>After your mock-test results are connected, you will see your strengths and topics that need more practice here.</div>
+  </div>
+  <div class="panel"><h3>Study recommendations</h3>
+   <div class="barrow"><div class="barlabel"><span>Review incorrect answers</span><span>01</span></div><div class="hint">Revisit explanations after every mock.</div></div>
+   <div class="barrow"><div class="barlabel"><span>Practise weak topics</span><span>02</span></div><div class="hint">Use topic-wise quizzes to improve accuracy.</div></div>
+   <div class="barrow"><div class="barlabel"><span>Attempt another mock</span><span>03</span></div><div class="hint">Build speed with regular timed practice.</div></div>
+  </div>
+ </div>
+ <div class="section"><div><h2>My recent tests</h2><p>Your latest attempts will be listed here.</p></div></div>
+ <div class="panel tablewrap"><table><thead><tr><th>TEST</th><th>DATE</th><th>SCORE</th><th>ACCURACY</th><th>STATUS</th></tr></thead><tbody><tr><td colspan="5" style="text-align:center;color:#68758b;padding:24px">No attempts recorded in this preview.</td></tr></tbody></table></div>
+ <div class="section"><div><h2>Continue learning</h2><p>Quick links to the next development features.</p></div></div>
+ <div class="actions"><button class="btn" onclick="alert('Mock-test links will be connected after we inspect your current test files.')">Browse mock tests</button><button class="btn secondary" onclick="alert('Topic-wise practice will be added in a later phase.')">Topic-wise practice</button></div>
+</main>
+<footer>© 2026 BANK STUDY • Learn. Practice. Succeed.</footer>
+</body></html>
