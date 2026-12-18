@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Study - SBI / IBPS PO &amp; CLERK : Reasoning Section Test 06</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; width: 100%; overflow: hidden; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff; color: #1e293b; display: flex; flex-direction: column; }
+
+  /* ===== CLEAN, LIGHT, COMPACT TOP HEADER (ADDA247 STYLE) ===== */
+  .topbar {
+    background: #ffffff;
+    color: #0f172a;
+    height: 46px;
+    padding: 0 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #d1d5db;
+    flex-shrink: 0;
+    z-index: 20;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-badge {
+    background: #dc2626;
+    color: #ffffff;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 3px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+  .brand-sub { font-size: 10.5px; font-weight: 700; color: #475569; letter-spacing: 0.6px; text-transform: uppercase; }
+  .test-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 10px;
+  }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .btn-top-util {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn-top-util:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .btn-inst-top { display: none; }
+
+  /* ===== INSTRUCTION SCREENS (STEP 1 & STEP 2) ===== */
+  .inst-screen { flex: 1; display: flex; flex-direction: column; background: #ffffff; overflow: hidden; }
+  .inst-strip {
+    background: #cce5ff;
+    color: #334155;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 6px 20px;
+    border-bottom: 1px solid #b8daff;
+    flex-shrink: 0;
+  }
+  .inst-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+    font-size: 13.5px;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .meta-group { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .meta-pill {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    padding: 1px 8px;
+    border-radius: 3px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-left: 3px;
+  }
+  .inst-select {
+    padding: 3px 8px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    font-size: 13px;
+    background: #fff;
+    color: #0f172a;
+    cursor: pointer;
+    outline: none;
+  }
+  .inst-select:focus { border-color: #0284c7; }
+
+  .inst-body-wrap { flex: 1; display: flex; overflow: hidden; }
+  .inst-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 26px;
+    line-height: 1.62;
+    font-size: 14px;
+    color: #1e293b;
+    border-right: 1px solid #e2e8f0;
+  }
+  .inst-scroll h3 { text-align: center; font-size: 15.5px; margin-bottom: 12px; color: #0f172a; }
+  .inst-list { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; }
+  .legend-table { width: 100%; max-width: 680px; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+  .legend-table td { border: 1px solid #e2e8f0; padding: 7px 12px; }
+
+  /* Adda-style status badges (used in legend & palette) */
+  .pal-shape {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    user-select: none;
+    position: relative;
+  }
+  .shape-notvis {
+    background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%);
+    color: #1e293b;
+    border: 1px solid #94a3b8;
+    border-radius: 3px;
+  }
+  .shape-notans {
+    background: linear-gradient(180deg, #ef4444 0%, #c81e1e 100%);
+    color: #ffffff;
+    border: 1px solid #b91c1c;
+    clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%);
+    border-radius: 2px 2px 0 0;
+  }
+  .shape-ans {
+    background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+    color: #ffffff;
+    border: 1px solid #15803d;
+    clip-path: polygon(0 28%, 50% 0, 100% 28%, 100% 100%, 0 100%);
+    border-radius: 0 0 2px 2px;
+  }
+  .shape-rev {
+    background: linear-gradient(180deg, #7c3aed 0%, #5b21b6 100%);
+    color: #ffffff;
+    border-radius: 50%;
+    border: 1px solid #4c1d95;
+  }
+  .shape-ansrev {
+    background: linear-gradient(180deg, #7c3aed 0%, #5b21b6 100%);
+    color: #ffffff;
+    border-radius: 50%;
+    border: 1px solid #4c1d95;
+  }
+  .shape-ansrev::after {
+    content: '';
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    border: 1.5px solid #ffffff;
+  }
+  .sym-legend { width: 28px; height: 26px; }
+
+  .inst-profile-col {
+    width: 240px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f8fafc;
+    flex-shrink: 0;
+  }
+  .candidate-avatar-lg {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border: 2px solid #cbd5e1;
+  }
+  .name-input-card {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 12px;
+  }
+  .name-input-card label { display: block; font-size: 12.5px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+  .name-input {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .name-input:focus { outline: none; border-color: #0284c7; }
+
+  .inst-declaration {
+    padding: 12px 22px;
+    background: #f8fafc;
+    border-top: 1px solid #cbd5e1;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .decl-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 8px; }
+  .decl-check { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; line-height: 1.4; color: #1e293b; }
+  .decl-check input { margin-top: 2px; width: 15px; height: 15px; cursor: pointer; }
+
+  .inst-footer {
+    padding: 9px 22px;
+    background: #ffffff;
+    border-top: 1px solid #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .btn-inst {
+    padding: 7px 18px;
+    border-radius: 4px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+  }
+  .btn-inst:hover { background: #f1f5f9; }
+  .btn-begin { background: #0d9488; color: #fff; border-color: #0f766e; }
+  .btn-begin:hover:not(:disabled) { background: #0f766e; }
+  .btn-begin:disabled { background: #99f6e4; border-color: #99f6e4; color: #475569; cursor: not-allowed; }
+
+  /* ===== LIVE EXAM VIEW (WIDE, ADDA247 TWO-COLUMN SPLIT LAYOUT) ===== */
+  .main-wrap { display: none; flex: 1; overflow: hidden; background: #ffffff; position: relative; }
+  .exam-left-pane {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  /* Compact Section Bar (Reasoning tab + Time Left) */
+  .sec-bar {
+    height: 38px;
+    background: #f8fafc;
+    border-bottom: 1px solid #d1d5db;
+    padding: 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .sec-tab {
+    background: #0b6fb8;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .time-left-inline {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .timer-val {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 2px 8px;
+    border-radius: 3px;
+    min-width: 78px;
+    text-align: center;
+  }
+  .timer-val.warning { color: #b45309; background: #fef3c7; border-color: #f59e0b; }
+  .timer-val.danger { color: #b91c1c; background: #fee2e2; border-color: #ef4444; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+
+  /* Question Type / Text Size / View in Toolbar */
+  .tool-bar {
+    height: 36px;
+    background: #f1f5f9;
+    border-bottom: 1px solid #d1d5db;
+    padding: 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: #334155;
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .tool-controls { display: flex; align-items: center; gap: 12px; }
+  .tool-label { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: #334155; }
+
+  /* Question No. & Marks Strip */
+  .q-strip {
+    height: 34px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .q-num-label { font-weight: 700; font-size: 13.5px; color: #0f172a; }
+  .marks-inline { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+  .m-pos { background: #dcfce7; color: #15803d; padding: 2px 7px; border-radius: 3px; }
+  .m-neg { background: #fee2e2; color: #b91c1c; padding: 2px 7px; border-radius: 3px; }
+
+  /* SPLIT-SCREEN QUESTION BODY (Left = Directions/Passage | Right = Question + 5 Options) */
+  .q-split-wrap {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .q-passage-pane {
+    width: 50%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 14px 18px;
+    border-right: 1px solid #d1d5db;
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: #1f2937;
+  }
+  .q-options-pane {
+    width: 50%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 14px 20px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #0f172a;
+  }
+  .q-split-wrap.single-col .q-passage-pane { display: none; }
+  .q-split-wrap.single-col .q-options-pane { width: 100%; max-width: 920px; }
+
+  /* Text Size Scaling (Small / Normal / Large) */
+  .q-split-wrap.size-small .q-passage-pane,
+  .q-split-wrap.size-small .q-options-pane { font-size: 13px; line-height: 1.52; }
+  .q-split-wrap.size-small .q-prompt-text { font-size: 13.5px; }
+  .q-split-wrap.size-small .opt-text { font-size: 13px; }
+
+  .q-split-wrap.size-large .q-passage-pane,
+  .q-split-wrap.size-large .q-options-pane { font-size: 16px; line-height: 1.68; }
+  .q-split-wrap.size-large .q-prompt-text { font-size: 16.5px; }
+  .q-split-wrap.size-large .opt-text { font-size: 16px; }
+
+  .lang-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #475569;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-bottom: 4px;
+    letter-spacing: 0.4px;
+  }
+  .q-dir-text { color: #1f2937; }
+  .q-prompt-text { font-weight: 700; color: #0f172a; margin-bottom: 12px; font-size: 14.5px; }
+  .divider { border: 0; border-top: 1px dashed #cbd5e1; margin: 12px 0; }
+
+  /* Clean Frameless Adda-Style Radio Options (ZERO wasted vertical bulk!) */
+  .options-list { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+  .opt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid transparent;
+    transition: background 0.12s;
+  }
+  .opt-item:hover { background: #f1f5f9; }
+  .opt-item.selected { background: #e0f2fe; border-color: #7dd3fc; font-weight: 600; }
+  .opt-radio { width: 16px; height: 16px; margin-top: 2px; accent-color: #0b6fb8; cursor: pointer; flex-shrink: 0; }
+  .opt-text { font-size: 14.5px; color: #111827; line-height: 1.45; }
+
+  /* Compact Bottom Action Bar */
+  .q-footer {
+    height: 48px;
+    padding: 0 14px;
+    background: #ffffff;
+    border-top: 1px solid #d1d5db;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .btn-group-foot { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    transition: background 0.12s;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn-next {
+    background: #0b6fb8;
+    color: #ffffff;
+    border-color: #095a96;
+    font-weight: 700;
+    padding: 6px 18px;
+  }
+  .btn-next:hover { background: #095a96; }
+
+  /* ===== COLLAPSIBLE DIVIDER HANDLE (< / >) ===== */
+  .collapse-rail {
+    width: 14px;
+    background: #f1f5f9;
+    border-left: 1px solid #d1d5db;
+    border-right: 1px solid #d1d5db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .collapse-rail:hover { background: #e2e8f0; }
+  .collapse-arrow {
+    background: #334155;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    width: 14px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+  }
+
+  /* ===== NARROW, COLLAPSIBLE RIGHT SIDEBAR PALETTE (224px — ADDA247 STYLE) ===== */
+  .sidebar {
+    width: 224px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: width 0.18s ease;
+  }
+  .sidebar.collapsed { width: 0; display: none; }
+
+  .side-user-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+    flex-shrink: 0;
+  }
+  .avatar-sm {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #0b6fb8;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 11.5px;
+    flex-shrink: 0;
+  }
+  .side-user-name { font-size: 12.5px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .legend-compact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    padding: 10px 8px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 11px;
+    color: #334155;
+    flex-shrink: 0;
+  }
+  .leg-item { display: flex; align-items: center; gap: 5px; line-height: 1.15; }
+  .leg-item.full-row { grid-column: span 2; }
+  .leg-badge { width: 24px; height: 22px; font-size: 10.5px; flex-shrink: 0; }
+
+  .palette-header-bar {
+    background: #4ea5d9;
+    color: #ffffff;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 10px 12px;
+    background: #e9f4fb;
+  }
+  .palette-sub-lbl { font-size: 11.5px; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
+  .palette-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .pal-btn {
+    height: 30px;
+    width: 100%;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: transform 0.08s;
+  }
+  .pal-btn:hover { transform: scale(1.04); }
+  .pal-btn.current { outline: 2px solid #0f172a; outline-offset: 1px; z-index: 2; }
+
+  .side-submit-dock {
+    padding: 10px;
+    background: #e9f4fb;
+    border-top: 1px solid #cbd5e1;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .btn-submit-dock {
+    width: 100%;
+    background: #0b6fb8;
+    color: #ffffff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .btn-submit-dock:hover { background: #095a96; }
+
+  /* ===== MODAL FOR VIEW INSTRUCTIONS ===== */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-box {
+    background: #ffffff;
+    max-width: 720px;
+    width: 100%;
+    max-height: 86vh;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  }
+  .modal-head {
+    background: #0b6fb8;
+    color: #ffffff;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .modal-close {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .modal-body { padding: 16px 20px; overflow-y: auto; font-size: 13.5px; line-height: 1.6; color: #1e293b; }
+
+  /* ===== RESULT SCORECARD SCREEN ===== */
+  .result-screen { display: none; flex: 1; overflow-y: auto; background: #f8fafc; }
+  .res-header-bar { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .res-title { font-size: 20px; font-weight: 700; color: #1e293b; }
+  .res-meta { font-size: 13px; color: #64748b; margin-top: 4px; }
+  .res-actions { display: flex; gap: 10px; }
+  .btn-view-sol { background: #0b6fb8; color: #ffffff; border: 1px solid #095a96; padding: 8px 16px; border-radius: 5px; font-weight: 600; font-size: 13.5px; cursor: pointer; }
+  .btn-view-sol:hover { background: #095a96; }
+  .btn-reattempt { background: #ef4444; color: #ffffff; border: none; padding: 8px 18px; border-radius: 5px; font-weight: 600; font-size: 13.5px; cursor: pointer; }
+  .btn-reattempt:hover { background: #dc2626; }
+
+  .res-body { max-width: 1120px; margin: 20px auto; padding: 0 22px; }
+  .res-top-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 18px; margin-bottom: 24px; }
+  .perf-card, .rate-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+  .perf-heading { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 14px; }
+
+  .score-banner { background: #eafaf1; border-radius: 8px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .score-left { display: flex; align-items: center; gap: 12px; }
+  .score-ring { width: 44px; height: 44px; border-radius: 50%; border: 4px solid #10b981; display: flex; align-items: center; justify-content: center; background: #fff; color: #10b981; font-weight: 900; font-size: 19px; }
+  .score-main-num { font-size: 23px; font-weight: 800; color: #0f172a; }
+  .score-main-num span { color: #64748b; font-weight: 600; font-size: 19px; }
+  .score-sub { font-size: 12px; color: #475569; margin-top: 2px; }
+  .neg-pill { background: #ef4444; color: #ffffff; font-weight: 700; font-size: 12.5px; padding: 6px 12px; border-radius: 5px; }
+
+  .stat-cards-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .stat-tile { border-radius: 8px; padding: 12px 10px; }
+  .tile-yellow { background: #fef9e7; }
+  .tile-pink { background: #fdedec; }
+  .tile-blue { background: #ebf5fb; }
+  .tile-purple { background: #f5eef8; }
+  .tile-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; margin-bottom: 10px; background: #fff; }
+  .tile-val { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .tile-val span { color: #64748b; font-weight: 500; font-size: 13px; }
+  .tile-lbl { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .rate-card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .emoji-row { display: flex; gap: 10px; margin-top: 12px; }
+  .emoji-btn { font-size: 24px; background: #f1f5f9; border: 2px solid transparent; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; transition: transform 0.12s; }
+  .emoji-btn:hover, .emoji-btn.active { transform: scale(1.15); border-color: #0b6fb8; background: #dbeafe; }
+
+  /* ===== ADDA-STYLE INTERACTIVE SOLUTION VIEWER ===== */
+  .sol-view-wrap { display: none; flex: 1; overflow: hidden; background: #ffffff; }
+  .sol-main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .sol-topbar-strip { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 8px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
+  .sol-meta-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sol-qnum-box { border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-weight: 700; font-size: 13px; padding: 3px 10px; border-radius: 4px; }
+  .sol-pos-pill { background: #dcfce7; color: #15803d; font-weight: 700; font-size: 12.5px; padding: 3px 9px; border-radius: 4px; }
+  .sol-neg-pill { background: #fee2e2; color: #b91c1c; font-weight: 700; font-size: 12.5px; padding: 3px 9px; border-radius: 4px; }
+  .sol-time-pill { border: 1px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 4px; display: inline-flex; align-items: center; gap: 5px; }
+
+  .sol-scroll-body { flex: 1; overflow-y: auto; padding: 18px 26px; }
+  .sol-scroll-body.size-small .sol-passage,
+  .sol-scroll-body.size-small .sol-opt-label,
+  .sol-scroll-body.size-small .sol-exp-text { font-size: 13px; line-height: 1.52; }
+  .sol-scroll-body.size-small .sol-prompt { font-size: 13.5px; }
+  .sol-scroll-body.size-large .sol-passage,
+  .sol-scroll-body.size-large .sol-opt-label,
+  .sol-scroll-body.size-large .sol-exp-text { font-size: 16px; line-height: 1.68; }
+  .sol-scroll-body.size-large .sol-prompt { font-size: 16.5px; }
+  .sol-q-heading { font-size: 13.5px; font-weight: 700; color: #475569; margin-bottom: 6px; }
+  .sol-passage { font-size: 14.5px; line-height: 1.62; color: #1e293b; }
+  .sol-prompt { font-size: 15px; font-weight: 700; color: #0f172a; margin-top: 8px; }
+
+  .sol-options-stack { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .sol-opt-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 6px; background: #f8fafc; border: 1px solid #e2e8f0; gap: 12px; }
+  .sol-opt-left { display: flex; align-items: center; gap: 12px; }
+  .sol-opt-circle { width: 26px; height: 26px; border-radius: 50%; background: #ffffff; border: 1.5px solid #cbd5e1; color: #475569; font-weight: 700; font-size: 12.5px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sol-opt-label { font-size: 14.5px; color: #1e293b; font-weight: 500; }
+  .sol-opt-tag { font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+
+  .sol-opt-bar.opt-correct { background: #dcfce7; border-color: #86efac; }
+  .sol-opt-bar.opt-correct .sol-opt-circle { background: #16a34a; border-color: #16a34a; color: #ffffff; }
+  .sol-opt-bar.opt-correct .sol-opt-label { color: #15803d; font-weight: 600; }
+  .sol-opt-bar.opt-correct .sol-opt-tag { color: #15803d; }
+
+  .sol-opt-bar.opt-wrong { background: #fee2e2; border-color: #fca5a5; }
+  .sol-opt-bar.opt-wrong .sol-opt-circle { background: #dc2626; border-color: #dc2626; color: #ffffff; }
+  .sol-opt-bar.opt-wrong .sol-opt-label { color: #b91c1c; font-weight: 600; }
+  .sol-opt-bar.opt-wrong .sol-opt-tag { color: #b91c1c; }
+
+  .sol-attempt-note { margin-top: 12px; font-size: 13px; font-weight: 600; }
+  .note-unattempted { color: #ef4444; }
+  .note-wrong { color: #dc2626; }
+  .note-correct { color: #16a34a; }
+
+  .sol-explanation-card { margin-top: 16px; background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0b6fb8; border-radius: 6px; padding: 14px 16px; }
+  .sol-exp-title { font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 5px; }
+  .sol-exp-text { font-size: 13.5px; line-height: 1.6; color: #1e293b; }
+
+  .sol-footer-bar { height: 46px; padding: 0 20px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+  .btn-back-summary { background: #ffffff; color: #0b6fb8; border: 1px solid #94a3b8; padding: 5px 12px; border-radius: 4px; font-weight: 600; font-size: 13px; cursor: pointer; }
+  .btn-back-summary:hover { background: #eff6ff; }
+
+  /* Responsive fallback for mobile/narrow viewports */
+  @media (max-width: 820px) {
+    .q-split-wrap { flex-direction: column; overflow-y: auto; }
+    .q-passage-pane, .q-options-pane { width: 100%; height: auto; border-right: none; overflow-y: visible; }
+    .q-passage-pane { border-bottom: 1px solid #cbd5e1; }
+    .res-top-grid { grid-template-columns: 1fr; }
+    .stat-cards-row { grid-template-columns: repeat(2, 1fr); }
+    .test-title { font-size: 13px; }
+    .brand-sub { display: none; }
+    .sidebar { width: 190px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== TOP HEADER (CLEAN WHITE ADDA247 STYLE) ===== -->
+<div id="topBar" class="topbar">
+  <div class="brand">
+    <span class="brand-badge">BANK STUDY</span>
+    <span class="brand-sub">Reasoning</span>
+  </div>
+  <div class="test-title">SBI / IBPS PO &amp; CLERK : Reasoning Section Test 06</div>
+  <div class="top-actions">
+    <button id="fullScreenBtn" class="btn-top-util" onclick="toggleFullScreen()" title="Expand to full screen for a wider exam window">
+      &#x26F6; Full Screen
+    </button>
+    <button id="viewInstBtn" class="btn-top-util btn-inst-top" onclick="openInstModal()">
+      &#9432; View Instructions
+    </button>
+  </div>
+</div>
+
+<!-- ===== STEP 1: GENERAL INSTRUCTIONS & ASPIRANT NAME ===== -->
+<div id="instStep1" class="inst-screen">
+  <div class="inst-strip">Instructions</div>
+  <div class="inst-meta">
+    <div class="meta-group">
+      <span>Total Questions <span class="meta-pill">35</span></span>
+      <span>Maximum Marks <span class="meta-pill">35</span></span>
+      <span>Duration <span class="meta-pill">20 mins</span></span>
+    </div>
+    <div class="meta-group">
+      <label class="tool-label">Text Size:
+        <select id="instTextSize" class="inst-select" onchange="syncTextSize(this.value)">
+          <option value="small">Small</option>
+          <option value="normal" selected>Normal</option>
+          <option value="large">Large</option>
+        </select>
+      </label>
+      <label class="tool-label">View in:
+        <select id="instLangTop" class="inst-select" onchange="syncLanguage(this.value)">
+          <option value="bilingual" selected>BILINGUAL (EN + HI)</option>
+          <option value="en">ENGLISH</option>
+          <option value="hi">HINDI</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <div class="inst-body-wrap">
+    <div class="inst-scroll">
+      <h3>Please read the instructions carefully</h3>
+      <p style="font-weight:700; margin-bottom:6px;">General Instructions:</p>
+      <ol class="inst-list">
+        <li>The total duration of this Reasoning Ability sectional mock test is <strong>20 minutes</strong> for <strong>35 questions</strong>.</li>
+        <li>Click <strong>&#x26F6; Full Screen</strong> in the top-right corner anytime for the widest, distraction-free exam view (just like the real exam).</li>
+        <li>During the test, puzzle directions appear on the <strong>left half</strong> and the question with all 5 options appears on the <strong>right half</strong>. You can also collapse the right Question Palette using the <strong>&gt;</strong> arrow on the divider for extra reading space.</li>
+        <li>The Question Palette on the right side tracks your progress using the following status symbols:</li>
+      </ol>
+      <table class="legend-table">
+        <tr><td style="width:58px; text-align:center;"><span class="pal-shape shape-notvis sym-legend">1</span></td><td>You have not visited the question yet.</td></tr>
+        <tr><td style="text-align:center;"><span class="pal-shape shape-notans sym-legend">2</span></td><td>You have visited the question but have not answered it.</td></tr>
+        <tr><td style="text-align:center;"><span class="pal-shape shape-ans sym-legend">3</span></td><td>You have answered the question.</td></tr>
+        <tr><td style="text-align:center;"><span class="pal-shape shape-rev sym-legend">4</span></td><td>You have NOT answered the question, but have marked it for review.</td></tr>
+        <tr><td style="text-align:center;"><span class="pal-shape shape-ansrev sym-legend">5</span></td><td>You have answered the question AND marked it for review (considered for evaluation).</td></tr>
+      </table>
+      <p style="font-weight:700; margin:10px 0 5px;">Navigating Questions:</p>
+      <ol class="inst-list" start="5">
+        <li>Click any question number in the right-hand palette to jump directly to that question.</li>
+        <li>Click <strong>Save &amp; Next</strong> to save your answer and move forward, or <strong>Mark for Review &amp; Next</strong> to flag a question.</li>
+      </ol>
+    </div>
+    <div class="inst-profile-col">
+      <div class="candidate-avatar-lg">
+        <svg width="50" height="50" viewBox="0 0 24 24" fill="#64748b"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </div>
+      <div class="name-input-card">
+        <label for="aspirantName1">Name of the Aspirant</label>
+        <input type="text" id="aspirantName1" class="name-input" placeholder="Enter your full name" oninput="syncName(this.value)">
+        <p style="font-size:11.5px; color:#64748b; margin-top:6px;">Appears on your live panel and final performance scorecard.</p>
+      </div>
+    </div>
+  </div>
+  <div class="inst-footer">
+    <span style="font-size:12.5px; color:#64748b;">Step 1 of 2 — Original Bilingual Practice Set • BANK STUDY</span>
+    <button class="btn-inst" onclick="goToStep2()">Next &gt;</button>
+  </div>
+</div>
+
+<!-- ===== STEP 2: OTHER IMPORTANT INSTRUCTIONS & BEGIN ===== -->
+<div id="instStep2" class="inst-screen" style="display:none;">
+  <div class="inst-strip">Other Important Instructions</div>
+  <div class="inst-meta">
+    <div class="meta-group">
+      <span>Total Questions <span class="meta-pill">35</span></span>
+      <span>Maximum Marks <span class="meta-pill">35</span></span>
+      <span>Duration <span class="meta-pill">20 mins</span></span>
+    </div>
+  </div>
+  <div class="inst-scroll" style="border-right:none;">
+    <p style="font-weight:700; margin-bottom:8px;">Please read the following instructions very carefully:</p>
+    <ol class="inst-list">
+      <li>You have <strong>20 minutes</strong> to complete the sectional mock test.</li>
+      <li>The test contains a total of <strong>35 questions</strong> carrying <strong>35 marks</strong>.</li>
+      <li>There is only <strong>one correct answer</strong> to each question among the five options (A–E).</li>
+      <li>You will be awarded <strong>+1 mark</strong> for each correct answer.</li>
+      <li>There is a <strong>1/4 (0.25 mark) penalty</strong> for each wrong answer; unattempted questions carry zero penalty.</li>
+      <li>You can change your answer by clicking another option or clear it using <strong>Clear Response</strong>.</li>
+      <li>Use the right-hand Question Palette to jump freely between puzzles and miscellaneous questions.</li>
+      <li>Keep rough sheets and a pen ready before starting; avoid refreshing the tab once the timer starts.</li>
+      <li>Do not click <strong>Submit Test</strong> until you finish your attempt, as a submitted test cannot be resumed.</li>
+    </ol>
+  </div>
+  <div class="inst-declaration">
+    <div class="decl-row">
+      <div>
+        <label for="aspirantName2" style="font-weight:700; margin-right:6px;">Aspirant Name:</label>
+        <input type="text" id="aspirantName2" class="name-input" style="width:210px; display:inline-block;" placeholder="Enter your name" oninput="syncName(this.value)">
+      </div>
+      <div>
+        <label for="defaultLangSelect" style="font-weight:700; margin-right:6px;">Choose Your Default Language:</label>
+        <select id="defaultLangSelect" class="inst-select" onchange="syncLanguage(this.value)">
+          <option value="bilingual" selected>Bilingual (English + Hindi)</option>
+          <option value="en">English Only</option>
+          <option value="hi">Hindi Only</option>
+        </select>
+      </div>
+    </div>
+    <p style="color:#dc2626; font-size:12px; margin-bottom:6px;">Note: You can switch between Bilingual, English, Hindi, and Text Size anytime during the test.</p>
+    <label class="decl-check">
+      <input type="checkbox" id="declCheckbox" onchange="toggleBeginBtn()">
+      <span>I have read and understood the instructions, marking scheme (+1 / -0.25), and 20-minute time limit, and I am ready to begin this mock test.</span>
+    </label>
+  </div>
+  <div class="inst-footer">
+    <button class="btn-inst" onclick="goToStep1()">&lt; Previous</button>
+    <button id="beginTestBtn" class="btn-inst btn-begin" disabled onclick="startMockTest()">I am ready to begin</button>
+  </div>
+</div>
+
+<!-- ===== STEP 3: LIVE EXAM VIEW (WIDE SPLIT-SCREEN ADDA247 LAYOUT) ===== -->
+<div id="examView" class="main-wrap">
+  <div class="exam-left-pane">
+    <!-- Section Header + Inline Timer -->
+    <div class="sec-bar">
+      <div class="sec-tab">Reasoning &#9432;</div>
+      <div class="time-left-inline">
+        <span>Time Left:</span>
+        <span id="timerDisplay" class="timer-val">00:20:00</span>
+      </div>
+    </div>
+
+    <!-- Question Type + Text Size + View in Bar -->
+    <div class="tool-bar">
+      <span>Question Type : <strong>Multiple Choice Question</strong></span>
+      <div class="tool-controls">
+        <label class="tool-label">Text Size:
+          <select id="liveTextSizeSelect" class="inst-select" onchange="syncTextSize(this.value)">
+            <option value="small">Small</option>
+            <option value="normal" selected>Normal</option>
+            <option value="large">Large</option>
+          </select>
+        </label>
+        <label class="tool-label">View in:
+          <select id="liveLangSelect" class="inst-select" onchange="syncLanguage(this.value); renderQuestion(currentIdx);">
+            <option value="bilingual" selected>BILINGUAL</option>
+            <option value="en">ENGLISH</option>
+            <option value="hi">HINDI</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <!-- Question Number + Marks Strip -->
+    <div class="q-strip">
+      <div id="qHeaderNum" class="q-num-label">Question No. 1</div>
+      <div class="marks-inline">
+        <span class="m-pos">+1</span>
+        <span class="m-neg">-0.25</span>
+      </div>
+    </div>
+
+    <!-- TWO-COLUMN SPLIT QUESTION PANE (Left: Passage | Right: Prompt + Clean Options) -->
+    <div id="qSplitWrap" class="q-split-wrap">
+      <div id="qPassagePane" class="q-passage-pane"></div>
+      <div id="qOptionsPane" class="q-options-pane"></div>
+    </div>
+
+    <!-- Compact Footer Actions -->
+    <div class="q-footer">
+      <div class="btn-group-foot">
+        <button class="btn" onclick="markReviewNext()">Mark for Review &amp; Next</button>
+        <button class="btn" onclick="clearResponse()">Clear Response</button>
+      </div>
+      <div class="btn-group-foot">
+        <button class="btn" onclick="prevQuestion()">Previous</button>
+        <button class="btn btn-next" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collapsible Rail Arrow (< / >) -->
+  <div class="collapse-rail" onclick="toggleExamSidebar()" title="Collapse / Expand Question Palette">
+    <div id="examCollapseArrow" class="collapse-arrow">&gt;</div>
+  </div>
+
+  <!-- Narrower Right Sidebar Palette (224px) -->
+  <div id="examSidebar" class="sidebar">
+    <div class="side-user-row">
+      <div id="sidebarAvatar" class="avatar-sm">AS</div>
+      <div id="sidebarCandidateName" class="side-user-name">Aspirant</div>
+    </div>
+    <div class="legend-compact">
+      <div class="leg-item"><span id="cntAns" class="pal-shape shape-ans leg-badge">0</span> Answered</div>
+      <div class="leg-item"><span id="cntNotAns" class="pal-shape shape-notans leg-badge">0</span> Not Answered</div>
+      <div class="leg-item"><span id="cntNotVis" class="pal-shape shape-notvis leg-badge">35</span> Not Visited</div>
+      <div class="leg-item"><span id="cntRev" class="pal-shape shape-rev leg-badge">0</span> Marked for Review</div>
+      <div class="leg-item full-row"><span id="cntAnsRev" class="pal-shape shape-ansrev leg-badge">0</span> Answered &amp; Marked for Review</div>
+    </div>
+    <div class="palette-header-bar">Reasoning</div>
+    <div class="palette-scroll">
+      <div class="palette-sub-lbl">Choose a Question</div>
+      <div id="paletteGrid" class="palette-grid"></div>
+    </div>
+    <div class="side-submit-dock">
+      <button class="btn-submit-dock" onclick="submitTest(false)">Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STEP 4: OVERALL PERFORMANCE SUMMARY SCORECARD ===== -->
+<div id="resultView" class="result-screen">
+  <div id="resultContent"></div>
+</div>
+
+<!-- ===== STEP 5: ADDA-STYLE FULL QUESTION & SOLUTION VIEWER ===== -->
+<div id="solutionView" class="sol-view-wrap">
+  <div class="sol-main-col">
+    <div class="sol-topbar-strip">
+      <div id="solMetaPills" class="sol-meta-pills"></div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <label class="tool-label" style="font-size:12.5px;">Text:
+          <select id="solTextSizeSelect" class="inst-select" onchange="syncTextSize(this.value)">
+            <option value="small">Small</option>
+            <option value="normal" selected>Normal</option>
+            <option value="large">Large</option>
+          </select>
+        </label>
+        <select id="solLangSelect" class="inst-select" onchange="syncLanguage(this.value); renderSolutionQuestion(solCurrentIdx);">
+          <option value="bilingual" selected>View: Bilingual</option>
+          <option value="en">View: English</option>
+          <option value="hi">View: Hindi</option>
+        </select>
+        <button class="btn-back-summary" onclick="showSummaryScreen()">&#8592; Summary</button>
+      </div>
+    </div>
+
+    <div id="solScrollBody" class="sol-scroll-body"></div>
+
+    <div class="sol-footer-bar">
+      <button class="btn" onclick="prevSolQuestion()">&lt; Previous Question</button>
+      <span id="solFooterCounter" style="font-size:13px; font-weight:600; color:#475569;">Question 1 of 35</span>
+      <button class="btn btn-next" onclick="nextSolQuestion()">Next Question &gt;</button>
+    </div>
+  </div>
+
+  <!-- Collapsible Rail Arrow for Solutions Sidebar -->
+  <div class="collapse-rail" onclick="toggleSolSidebar()" title="Collapse / Expand Question Palette">
+    <div id="solCollapseArrow" class="collapse-arrow">&gt;</div>
+  </div>
+
+  <div id="solSidebar" class="sidebar">
+    <div class="side-user-row">
+      <div id="solSidebarAvatar" class="avatar-sm">AS</div>
+      <div id="solSidebarName" class="side-user-name">Aspirant</div>
+    </div>
+    <div class="legend-compact">
+      <div class="leg-item"><span id="solCntCorrect" class="pal-shape shape-ans leg-badge">0</span> Correct</div>
+      <div class="leg-item"><span id="solCntWrong" class="pal-shape shape-notans leg-badge">0</span> Incorrect</div>
+      <div class="leg-item full-row"><span id="solCntSkip" class="pal-shape shape-notvis leg-badge">0</span> Unattempted</div>
+    </div>
+    <div class="palette-header-bar">Solutions (1 – 35)</div>
+    <div class="palette-scroll">
+      <div class="palette-sub-lbl">Jump to Question</div>
+      <div id="solPaletteGrid" class="palette-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VIEW INSTRUCTIONS MODAL (NON-DESTRUCTIVE OVERLAY) ===== -->
+<div id="instModal" class="modal-backdrop" onclick="if(event.target===this) closeInstModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span>Test Instructions — Reasoning Section Test 06</span>
+      <button class="modal-close" onclick="closeInstModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+        <li><strong>Questions &amp; Marks:</strong> 35 Multiple Choice Questions | 35 Marks | <strong>20 Minutes</strong></li>
+        <li><strong>Marking Scheme:</strong> <strong>+1.00</strong> for correct answer, <strong>-0.25</strong> for wrong answer, <strong>0</strong> for unattempted.</li>
+        <li><strong>Wide View Tip:</strong> Click the <strong>&gt;</strong> arrow on the sidebar divider to collapse the palette for a full-width reading area, or press <strong>Full Screen</strong> (or <code>F11</code>) to hide browser tabs &amp; bookmarks.</li>
+        <li><strong>Answered &amp; Marked for Review</strong> responses <strong>are counted</strong> for evaluation.</li>
+        <li>The timer continues running while this window is open.</li><li><strong>Content Note:</strong> Original bilingual practice questions prepared exclusively for BANK STUDY.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"num": 1, "dir_en": "Study the following information carefully and answer the questions given below:<br>Seven persons – J, K, L, M, N, O and P – have different weights and are arranged in ascending order of their weights from left (lightest) to right (heaviest).<br>P is heavier than M but lighter than O. O is lighter than L, and L is lighter than K. K is lighter than N, and N is lighter than J. The number of persons heavier than K equals the number of persons lighter than O. P's weight is 47 kg, O's weight is 54 kg, L's weight is 62 kg, and K's weight is 68 kg. M is 24 kg lighter than L. K's weight equals the average of O's and J's weights. N is 7 kg lighter than J.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>सात व्यक्तियों – J, K, L, M, N, O और P – का वजन अलग-अलग है और उन्हें उनके वजन के आरोही क्रम में बायें (सबसे हल्का) से दायें (सबसे भारी) व्यवस्थित किया गया है।<br>P, M से भारी लेकिन O से हल्का है। O, L से हल्का है, और L, K से हल्का है। K, N से हल्का है, और N, J से हल्का है। K से भारी व्यक्तियों की संख्या, O से हल्के व्यक्तियों की संख्या के बराबर है। P का वजन 47 किग्रा, O का वजन 54 किग्रा, L का वजन 62 किग्रा, और K का वजन 68 किग्रा है। M, L से 24 किग्रा हल्का है। K का वजन, O और J के वजन के औसत के बराबर है। N, J से 7 किग्रा हल्का है।", "q_en": "How many persons have less weight than K?", "q_hi": "कितने व्यक्तियों का वजन K से कम है?", "options": ["Two / दो", "Three / तीन", "Four / चार", "Five / पाँच", "Six / छह"], "answer": 2, "sol": "<b>Ascending Weight Order (Left to Right):</b><br><b>M (38 kg) &lt; P (47 kg) &lt; O (54 kg) &lt; L (62 kg) &lt; K (68 kg) &lt; N (75 kg) &lt; J (82 kg)</b><br>(M = 62 − 24 = 38 kg; J = 2 × 68 − 54 = 82 kg; N = 82 − 7 = 75 kg.)<br><br><b>Four</b> persons (M, P, O, L) have less weight than K (68 kg)."}, {"num": 2, "dir_en": "Study the following information carefully and answer the questions given below:<br>Seven persons – J, K, L, M, N, O and P – have different weights and are arranged in ascending order of their weights from left (lightest) to right (heaviest).<br>P is heavier than M but lighter than O. O is lighter than L, and L is lighter than K. K is lighter than N, and N is lighter than J. The number of persons heavier than K equals the number of persons lighter than O. P's weight is 47 kg, O's weight is 54 kg, L's weight is 62 kg, and K's weight is 68 kg. M is 24 kg lighter than L. K's weight equals the average of O's and J's weights. N is 7 kg lighter than J.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>सात व्यक्तियों – J, K, L, M, N, O और P – का वजन अलग-अलग है और उन्हें उनके वजन के आरोही क्रम में बायें (सबसे हल्का) से दायें (सबसे भारी) व्यवस्थित किया गया है।<br>P, M से भारी लेकिन O से हल्का है। O, L से हल्का है, और L, K से हल्का है। K, N से हल्का है, और N, J से हल्का है। K से भारी व्यक्तियों की संख्या, O से हल्के व्यक्तियों की संख्या के बराबर है। P का वजन 47 किग्रा, O का वजन 54 किग्रा, L का वजन 62 किग्रा, और K का वजन 68 किग्रा है। M, L से 24 किग्रा हल्का है। K का वजन, O और J के वजन के औसत के बराबर है। N, J से 7 किग्रा हल्का है।", "q_en": "What is the sum of the weights of M, O and J?", "q_hi": "M, O और J के वजन का योग कितना है?", "options": ["164 kg / 164 किग्रा", "168 kg / 168 किग्रा", "172 kg / 172 किग्रा", "174 kg / 174 किग्रा", "178 kg / 178 किग्रा"], "answer": 3, "sol": "<b>Ascending Weight Order (Left to Right):</b><br><b>M (38 kg) &lt; P (47 kg) &lt; O (54 kg) &lt; L (62 kg) &lt; K (68 kg) &lt; N (75 kg) &lt; J (82 kg)</b><br>(M = 62 − 24 = 38 kg; J = 2 × 68 − 54 = 82 kg; N = 82 − 7 = 75 kg.)<br><br>M = 38 kg, O = 54 kg, J = 82 kg. Sum = 38 + 54 + 82 = <b>174 kg</b>."}, {"num": 3, "dir_en": "Study the following information carefully and answer the questions given below:<br>Seven persons – J, K, L, M, N, O and P – have different weights and are arranged in ascending order of their weights from left (lightest) to right (heaviest).<br>P is heavier than M but lighter than O. O is lighter than L, and L is lighter than K. K is lighter than N, and N is lighter than J. The number of persons heavier than K equals the number of persons lighter than O. P's weight is 47 kg, O's weight is 54 kg, L's weight is 62 kg, and K's weight is 68 kg. M is 24 kg lighter than L. K's weight equals the average of O's and J's weights. N is 7 kg lighter than J.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>सात व्यक्तियों – J, K, L, M, N, O और P – का वजन अलग-अलग है और उन्हें उनके वजन के आरोही क्रम में बायें (सबसे हल्का) से दायें (सबसे भारी) व्यवस्थित किया गया है।<br>P, M से भारी लेकिन O से हल्का है। O, L से हल्का है, और L, K से हल्का है। K, N से हल्का है, और N, J से हल्का है। K से भारी व्यक्तियों की संख्या, O से हल्के व्यक्तियों की संख्या के बराबर है। P का वजन 47 किग्रा, O का वजन 54 किग्रा, L का वजन 62 किग्रा, और K का वजन 68 किग्रा है। M, L से 24 किग्रा हल्का है। K का वजन, O और J के वजन के औसत के बराबर है। N, J से 7 किग्रा हल्का है।", "q_en": "If X's weight is 15 kg less than N's weight, then what will be the difference between the weights of X and P?", "q_hi": "यदि X का वजन N के वजन से 15 किग्रा कम है, तो X और P के वजन के बीच का अंतर क्या होगा?", "options": ["11 kg / 11 किग्रा", "13 kg / 13 किग्रा", "15 kg / 15 किग्रा", "17 kg / 17 किग्रा", "19 kg / 19 किग्रा"], "answer": 1, "sol": "<b>Ascending Weight Order (Left to Right):</b><br><b>M (38 kg) &lt; P (47 kg) &lt; O (54 kg) &lt; L (62 kg) &lt; K (68 kg) &lt; N (75 kg) &lt; J (82 kg)</b><br>(M = 62 − 24 = 38 kg; J = 2 × 68 − 54 = 82 kg; N = 82 − 7 = 75 kg.)<br><br>N = 75 kg, so X = 75 − 15 = 60 kg. P = 47 kg.<br>Difference = 60 − 47 = <b>13 kg</b>."}, {"num": 4, "dir_en": "Study the following information carefully and answer the questions given below:<br>Rohan starts from House X to reach House Y. He walks 5 km towards East and meets Anu. From there, he turns left and walks 8 km to meet Dev. He then turns right and walks 6 km to meet Kabir. After meeting Kabir, he turns right and walks 3 km, then turns left and walks 4 km to meet Ria. From Ria's point, he turns right and walks 7 km to reach House Y.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>रोहन, घर Y तक पहुँचने के लिए घर X से चलना शुरू करता है। वह पूर्व की ओर 5 किमी चलकर अनु से मिलता है। वहाँ से वह बायें मुड़ता है और 8 किमी चलकर देव से मिलता है। फिर वह दायें मुड़ता है और 6 किमी चलकर कबीर से मिलता है। कबीर से मिलने के बाद वह दायें मुड़कर 3 किमी चलता है, फिर बायें मुड़ता है और 4 किमी चलकर रिया से मिलता है। रिया के बिंदु से वह दायें मुड़ता है और 7 किमी चलकर घर Y पहुँचता है।", "q_en": "What is the shortest distance between House X and the point where Rohan meets Kabir?", "q_hi": "घर X और उस बिंदु जहाँ रोहन कबीर से मिलता है, के बीच न्यूनतम दूरी कितनी है?", "options": ["√169 km / √169 किमी", "√175 km / √175 किमी", "√185 km / √185 किमी", "√193 km / √193 किमी", "14 km / 14 किमी"], "answer": 2, "sol": "<b>Coordinate Path (House X = (0, 0), East = +x, North = +y):</b><br>• Anu = (5, 0) | Dev = (5, 8) | Kabir = (11, 8) | Turn = (11, 5) | Ria = (15, 5) | House Y = (15, −2).<br><br>From X(0, 0) to Kabir(11, 8): √(11² + 8²) = √(121 + 64) = <b>√185 km</b>."}, {"num": 5, "dir_en": "Study the following information carefully and answer the questions given below:<br>Rohan starts from House X to reach House Y. He walks 5 km towards East and meets Anu. From there, he turns left and walks 8 km to meet Dev. He then turns right and walks 6 km to meet Kabir. After meeting Kabir, he turns right and walks 3 km, then turns left and walks 4 km to meet Ria. From Ria's point, he turns right and walks 7 km to reach House Y.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>रोहन, घर Y तक पहुँचने के लिए घर X से चलना शुरू करता है। वह पूर्व की ओर 5 किमी चलकर अनु से मिलता है। वहाँ से वह बायें मुड़ता है और 8 किमी चलकर देव से मिलता है। फिर वह दायें मुड़ता है और 6 किमी चलकर कबीर से मिलता है। कबीर से मिलने के बाद वह दायें मुड़कर 3 किमी चलता है, फिर बायें मुड़ता है और 4 किमी चलकर रिया से मिलता है। रिया के बिंदु से वह दायें मुड़ता है और 7 किमी चलकर घर Y पहुँचता है।", "q_en": "In which direction is House Y with respect to House X?", "q_hi": "घर X के सापेक्ष घर Y किस दिशा में है?", "options": ["North-East / उत्तर-पूर्व", "North-West / उत्तर-पश्चिम", "South-West / दक्षिण-पश्चिम", "South-East / दक्षिण-पूर्व", "South / दक्षिण"], "answer": 3, "sol": "<b>Coordinate Path (House X = (0, 0), East = +x, North = +y):</b><br>• Anu = (5, 0) | Dev = (5, 8) | Kabir = (11, 8) | Turn = (11, 5) | Ria = (15, 5) | House Y = (15, −2).<br><br>From X(0, 0) to Y(15, −2): Δx = +15 km (East), Δy = −2 km (South). Hence, <b>South-East</b>."}, {"num": 6, "dir_en": "Study the following information carefully and answer the questions given below:<br>Rohan starts from House X to reach House Y. He walks 5 km towards East and meets Anu. From there, he turns left and walks 8 km to meet Dev. He then turns right and walks 6 km to meet Kabir. After meeting Kabir, he turns right and walks 3 km, then turns left and walks 4 km to meet Ria. From Ria's point, he turns right and walks 7 km to reach House Y.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>रोहन, घर Y तक पहुँचने के लिए घर X से चलना शुरू करता है। वह पूर्व की ओर 5 किमी चलकर अनु से मिलता है। वहाँ से वह बायें मुड़ता है और 8 किमी चलकर देव से मिलता है। फिर वह दायें मुड़ता है और 6 किमी चलकर कबीर से मिलता है। कबीर से मिलने के बाद वह दायें मुड़कर 3 किमी चलता है, फिर बायें मुड़ता है और 4 किमी चलकर रिया से मिलता है। रिया के बिंदु से वह दायें मुड़ता है और 7 किमी चलकर घर Y पहुँचता है।", "q_en": "What is the total distance Rohan covers to reach House Y?", "q_hi": "घर Y तक पहुँचने के लिए रोहन कुल कितनी दूरी तय करता है?", "options": ["30 km / 30 किमी", "31 km / 31 किमी", "32 km / 32 किमी", "33 km / 33 किमी", "35 km / 35 किमी"], "answer": 3, "sol": "<b>Coordinate Path (House X = (0, 0), East = +x, North = +y):</b><br>• Anu = (5, 0) | Dev = (5, 8) | Kabir = (11, 8) | Turn = (11, 5) | Ria = (15, 5) | House Y = (15, −2).<br><br>Total distance = 5 + 8 + 6 + 3 + 4 + 7 = <b>33 km</b>."}, {"num": 7, "dir_en": "Study the following information carefully and answer the questions given below:<br>Six persons – P, Q, R, S, T and U – sit at the six corners of a hexagonal table, not necessarily in the same order. Some of them face towards the centre (inside) while some face away from the centre (outside).<br>P faces towards the centre. R sits second to the left of P. U sits immediately to the right of P. S sits opposite to P. U sits second to the left of Q. T sits second to the left of R. S and R face the same direction. The immediate neighbours of R face opposite directions. T faces the same direction as U, but opposite to S.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>छह व्यक्ति – P, Q, R, S, T और U – एक षट्कोणीय मेज के छह कोनों पर बैठे हैं, लेकिन आवश्यक नहीं कि इसी क्रम में हों। उनमें से कुछ केंद्र की ओर (अंदर) उन्मुख हैं जबकि कुछ केंद्र से बाहर की ओर उन्मुख हैं।<br>P केंद्र की ओर उन्मुख है। R, P के बायें से दूसरे स्थान पर बैठा है। U, P के ठीक दायें बैठा है। S, P के विपरीत बैठा है। U, Q के बायें से दूसरे स्थान पर बैठा है। T, R के बायें से दूसरे स्थान पर बैठा है। S और R समान दिशा की ओर उन्मुख हैं। R के निकटतम पड़ोसी विपरीत दिशाओं की ओर उन्मुख हैं। T, U के समान दिशा की ओर लेकिन S के विपरीत दिशा की ओर उन्मुख है।", "q_en": "Who among the following sits second to the left of Q?", "q_hi": "निम्नलिखित में से कौन Q के बायें से दूसरे स्थान पर बैठा है?", "options": ["P", "U", "R", "S", "T"], "answer": 1, "sol": "<b>Final Hexagonal Arrangement (Clockwise):</b><br><b>P (Inside) – Q (Outside) – R (Inside) – S (Inside) – T (Outside) – U (Outside)</b><br>(Opposite pairs: P–S, Q–T, R–U.)<br><br>Q faces outside (away from centre), so Q's left moves anti-clockwise: 1st P, 2nd <b>U</b>."}, {"num": 8, "dir_en": "Study the following information carefully and answer the questions given below:<br>Six persons – P, Q, R, S, T and U – sit at the six corners of a hexagonal table, not necessarily in the same order. Some of them face towards the centre (inside) while some face away from the centre (outside).<br>P faces towards the centre. R sits second to the left of P. U sits immediately to the right of P. S sits opposite to P. U sits second to the left of Q. T sits second to the left of R. S and R face the same direction. The immediate neighbours of R face opposite directions. T faces the same direction as U, but opposite to S.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>छह व्यक्ति – P, Q, R, S, T और U – एक षट्कोणीय मेज के छह कोनों पर बैठे हैं, लेकिन आवश्यक नहीं कि इसी क्रम में हों। उनमें से कुछ केंद्र की ओर (अंदर) उन्मुख हैं जबकि कुछ केंद्र से बाहर की ओर उन्मुख हैं।<br>P केंद्र की ओर उन्मुख है। R, P के बायें से दूसरे स्थान पर बैठा है। U, P के ठीक दायें बैठा है। S, P के विपरीत बैठा है। U, Q के बायें से दूसरे स्थान पर बैठा है। T, R के बायें से दूसरे स्थान पर बैठा है। S और R समान दिशा की ओर उन्मुख हैं। R के निकटतम पड़ोसी विपरीत दिशाओं की ओर उन्मुख हैं। T, U के समान दिशा की ओर लेकिन S के विपरीत दिशा की ओर उन्मुख है।", "q_en": "What is the position of R with respect to T?", "q_hi": "T के सापेक्ष R का स्थान क्या है?", "options": ["Second to the left / बायें से दूसरा", "Immediate left / ठीक बायें", "Second to the right / दायें से दूसरा", "Third to the right / दायें से तीसरा", "Immediate right / ठीक दायें"], "answer": 0, "sol": "<b>Final Hexagonal Arrangement (Clockwise):</b><br><b>P (Inside) – Q (Outside) – R (Inside) – S (Inside) – T (Outside) – U (Outside)</b><br>(Opposite pairs: P–S, Q–T, R–U.)<br><br>T faces outside, so T's left moves anti-clockwise: 1st S, 2nd <b>R</b>. Hence, <b>Second to the left</b>."}, {"num": 9, "dir_en": "Study the following information carefully and answer the questions given below:<br>Six persons – P, Q, R, S, T and U – sit at the six corners of a hexagonal table, not necessarily in the same order. Some of them face towards the centre (inside) while some face away from the centre (outside).<br>P faces towards the centre. R sits second to the left of P. U sits immediately to the right of P. S sits opposite to P. U sits second to the left of Q. T sits second to the left of R. S and R face the same direction. The immediate neighbours of R face opposite directions. T faces the same direction as U, but opposite to S.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>छह व्यक्ति – P, Q, R, S, T और U – एक षट्कोणीय मेज के छह कोनों पर बैठे हैं, लेकिन आवश्यक नहीं कि इसी क्रम में हों। उनमें से कुछ केंद्र की ओर (अंदर) उन्मुख हैं जबकि कुछ केंद्र से बाहर की ओर उन्मुख हैं।<br>P केंद्र की ओर उन्मुख है। R, P के बायें से दूसरे स्थान पर बैठा है। U, P के ठीक दायें बैठा है। S, P के विपरीत बैठा है। U, Q के बायें से दूसरे स्थान पर बैठा है। T, R के बायें से दूसरे स्थान पर बैठा है। S और R समान दिशा की ओर उन्मुख हैं। R के निकटतम पड़ोसी विपरीत दिशाओं की ओर उन्मुख हैं। T, U के समान दिशा की ओर लेकिन S के विपरीत दिशा की ओर उन्मुख है।", "q_en": "Who among the following sits opposite to R?", "q_hi": "निम्नलिखित में से कौन R के विपरीत बैठा है?", "options": ["P", "Q", "S", "U", "T"], "answer": 3, "sol": "<b>Final Hexagonal Arrangement (Clockwise):</b><br><b>P (Inside) – Q (Outside) – R (Inside) – S (Inside) – T (Outside) – U (Outside)</b><br>(Opposite pairs: P–S, Q–T, R–U.)<br><br><b>U</b> sits opposite to R."}, {"num": 10, "dir_en": "Study the following information carefully and answer the questions given below:<br>Six persons – P, Q, R, S, T and U – sit at the six corners of a hexagonal table, not necessarily in the same order. Some of them face towards the centre (inside) while some face away from the centre (outside).<br>P faces towards the centre. R sits second to the left of P. U sits immediately to the right of P. S sits opposite to P. U sits second to the left of Q. T sits second to the left of R. S and R face the same direction. The immediate neighbours of R face opposite directions. T faces the same direction as U, but opposite to S.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>छह व्यक्ति – P, Q, R, S, T और U – एक षट्कोणीय मेज के छह कोनों पर बैठे हैं, लेकिन आवश्यक नहीं कि इसी क्रम में हों। उनमें से कुछ केंद्र की ओर (अंदर) उन्मुख हैं जबकि कुछ केंद्र से बाहर की ओर उन्मुख हैं।<br>P केंद्र की ओर उन्मुख है। R, P के बायें से दूसरे स्थान पर बैठा है। U, P के ठीक दायें बैठा है। S, P के विपरीत बैठा है। U, Q के बायें से दूसरे स्थान पर बैठा है। T, R के बायें से दूसरे स्थान पर बैठा है। S और R समान दिशा की ओर उन्मुख हैं। R के निकटतम पड़ोसी विपरीत दिशाओं की ओर उन्मुख हैं। T, U के समान दिशा की ओर लेकिन S के विपरीत दिशा की ओर उन्मुख है।", "q_en": "Which of the following statements is true about T?", "q_hi": "T के बारे में निम्नलिखित में से कौन-सा कथन सत्य है?", "options": ["T sits immediately to the left of U / T, U के ठीक बायें बैठा है", "T sits immediately to the right of U / T, U के ठीक दायें बैठा है", "T sits second to the right of S / T, S के दायें से दूसरा बैठा है", "T faces towards the centre / T केंद्र की ओर उन्मुख है", "None is true / कोई सत्य नहीं है"], "answer": 0, "sol": "<b>Final Hexagonal Arrangement (Clockwise):</b><br><b>P (Inside) – Q (Outside) – R (Inside) – S (Inside) – T (Outside) – U (Outside)</b><br>(Opposite pairs: P–S, Q–T, R–U.)<br><br>U faces outside, so moving left (anti-clockwise) from U lands immediately on <b>T</b>. Hence, <b>T sits immediately to the left of U</b>."}, {"num": 11, "dir_en": "Study the following information carefully and answer the questions given below:<br>Six persons – P, Q, R, S, T and U – sit at the six corners of a hexagonal table, not necessarily in the same order. Some of them face towards the centre (inside) while some face away from the centre (outside).<br>P faces towards the centre. R sits second to the left of P. U sits immediately to the right of P. S sits opposite to P. U sits second to the left of Q. T sits second to the left of R. S and R face the same direction. The immediate neighbours of R face opposite directions. T faces the same direction as U, but opposite to S.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>छह व्यक्ति – P, Q, R, S, T और U – एक षट्कोणीय मेज के छह कोनों पर बैठे हैं, लेकिन आवश्यक नहीं कि इसी क्रम में हों। उनमें से कुछ केंद्र की ओर (अंदर) उन्मुख हैं जबकि कुछ केंद्र से बाहर की ओर उन्मुख हैं।<br>P केंद्र की ओर उन्मुख है। R, P के बायें से दूसरे स्थान पर बैठा है। U, P के ठीक दायें बैठा है। S, P के विपरीत बैठा है। U, Q के बायें से दूसरे स्थान पर बैठा है। T, R के बायें से दूसरे स्थान पर बैठा है। S और R समान दिशा की ओर उन्मुख हैं। R के निकटतम पड़ोसी विपरीत दिशाओं की ओर उन्मुख हैं। T, U के समान दिशा की ओर लेकिन S के विपरीत दिशा की ओर उन्मुख है।", "q_en": "Who among the following sits second to the left of T?", "q_hi": "निम्नलिखित में से कौन T के बायें से दूसरे स्थान पर बैठा है?", "options": ["P", "Q", "S", "U", "R"], "answer": 4, "sol": "<b>Final Hexagonal Arrangement (Clockwise):</b><br><b>P (Inside) – Q (Outside) – R (Inside) – S (Inside) – T (Outside) – U (Outside)</b><br>(Opposite pairs: P–S, Q–T, R–U.)<br><br>T faces outside (left = anti-clockwise): 1st S, 2nd <b>R</b>."}, {"num": 12, "dir_en": "In the question below, three statements are given followed by two conclusions numbered I and II. Take the statements to be true even if they appear to contradict commonly known facts, and decide which conclusion(s) logically follow(s).<br><br><b>Statements:</b><br>No ship is ferry.<br>Some ferries are boats.<br>All boats are yachts.<br><br><b>Conclusions:</b><br>I. Some yachts are not ships.<br>II. Some boats are ships.", "dir_hi": "नीचे दिए गए प्रश्न में तीन कथन और उसके बाद I और II से अंकित दो निष्कर्ष दिए गए हैं। सर्वज्ञात तथ्यों से भिन्न प्रतीत होने पर भी कथनों को सत्य मानिए और निर्णय लीजिए कि कौन-सा/से निष्कर्ष तार्किक रूप से अनुसरण करता/करते है/हैं।<br><br><b>कथन:</b><br>कोई जहाज फेरी नहीं है।<br>कुछ फेरी नाव हैं।<br>सभी नाव यॉट हैं।<br><br><b>निष्कर्ष:</b><br>I. कुछ यॉट जहाज नहीं हैं।<br>II. कुछ नाव जहाज हैं।", "q_en": "Which of the given conclusions logically follows?", "q_hi": "दिए गए निष्कर्षों में से कौन-सा तार्किक रूप से अनुसरण करता है?", "options": ["Only conclusion I follows / केवल निष्कर्ष I अनुसरण करता है", "Only conclusion II follows / केवल निष्कर्ष II अनुसरण करता है", "Either conclusion I or II follows / या तो निष्कर्ष I या II अनुसरण करता है", "Neither conclusion I nor II follows / न तो निष्कर्ष I और न ही II अनुसरण करता है", "Both conclusions I and II follow / निष्कर्ष I और II दोनों अनुसरण करते हैं"], "answer": 0, "sol": "Some ferries are boats and all boats are yachts, so some yachts are definitely ferries. Because no ship is a ferry, those yachts can never be ships (<b>I follows</b>). There is no definite positive link between boats and ships (II does not follow). Hence, <b>Only conclusion I follows</b>."}, {"num": 13, "dir_en": "In the question below, three statements are given followed by two conclusions numbered I and II. Take the statements to be true even if they appear to contradict commonly known facts, and decide which conclusion(s) logically follow(s).<br><br><b>Statements:</b><br>Only a few poems are essays.<br>Some essays are novels.<br>No novel is drama.<br><br><b>Conclusions:</b><br>I. No poem being drama is a possibility.<br>II. Some essays are not dramas.", "dir_hi": "नीचे दिए गए प्रश्न में तीन कथन और उसके बाद I और II से अंकित दो निष्कर्ष दिए गए हैं। सर्वज्ञात तथ्यों से भिन्न प्रतीत होने पर भी कथनों को सत्य मानिए और निर्णय लीजिए कि कौन-सा/से निष्कर्ष तार्किक रूप से अनुसरण करता/करते है/हैं।<br><br><b>कथन:</b><br>केवल कुछ कविताएँ निबंध हैं।<br>कुछ निबंध उपन्यास हैं।<br>कोई उपन्यास नाटक नहीं है।<br><br><b>निष्कर्ष:</b><br>I. किसी कविता के नाटक न होने की संभावना है।<br>II. कुछ निबंध नाटक नहीं हैं।", "q_en": "Which of the given conclusions logically follows?", "q_hi": "दिए गए निष्कर्षों में से कौन-सा तार्किक रूप से अनुसरण करता है?", "options": ["Only conclusion I follows / केवल निष्कर्ष I अनुसरण करता है", "Only conclusion II follows / केवल निष्कर्ष II अनुसरण करता है", "Either conclusion I or II follows / या तो निष्कर्ष I या II अनुसरण करता है", "Neither conclusion I nor II follows / न तो निष्कर्ष I और न ही II अनुसरण करता है", "Both conclusions I and II follow / निष्कर्ष I और II दोनों अनुसरण करते हैं"], "answer": 4, "sol": "There is no definite positive link between 'poem' and 'drama', so 'No poem being drama' is a valid possibility (<b>I follows</b>). Because some essays are novels and no novel is drama, those essays are definitely not dramas (<b>II follows</b>). Hence, <b>Both I and II follow</b>."}, {"num": 14, "dir_en": "In the question below, three statements are given followed by two conclusions numbered I and II. Take the statements to be true even if they appear to contradict commonly known facts, and decide which conclusion(s) logically follow(s).<br><br><b>Statements:</b><br>Only a few lamps are bulbs.<br>Some bulbs are tubes.<br>No tube is wire.<br><br><b>Conclusions:</b><br>I. All lamps can be bulbs.<br>II. Some lamps are tubes.", "dir_hi": "नीचे दिए गए प्रश्न में तीन कथन और उसके बाद I और II से अंकित दो निष्कर्ष दिए गए हैं। सर्वज्ञात तथ्यों से भिन्न प्रतीत होने पर भी कथनों को सत्य मानिए और निर्णय लीजिए कि कौन-सा/से निष्कर्ष तार्किक रूप से अनुसरण करता/करते है/हैं।<br><br><b>कथन:</b><br>केवल कुछ लैंप बल्ब हैं।<br>कुछ बल्ब ट्यूब हैं।<br>कोई ट्यूब तार नहीं है।<br><br><b>निष्कर्ष:</b><br>I. सभी लैंप बल्ब हो सकते हैं।<br>II. कुछ लैंप ट्यूब हैं।", "q_en": "Which of the given conclusions logically follows?", "q_hi": "दिए गए निष्कर्षों में से कौन-सा तार्किक रूप से अनुसरण करता है?", "options": ["Only conclusion I follows / केवल निष्कर्ष I अनुसरण करता है", "Only conclusion II follows / केवल निष्कर्ष II अनुसरण करता है", "Either conclusion I or II follows / या तो निष्कर्ष I या II अनुसरण करता है", "Neither conclusion I nor II follows / न तो निष्कर्ष I और न ही II अनुसरण करता है", "Both conclusions I and II follow / निष्कर्ष I और II दोनों अनुसरण करते हैं"], "answer": 3, "sol": "'Only a few lamps are bulbs' means some lamps are definitely not bulbs, so all lamps can never be bulbs (I fails). There is no definite connection between 'lamps' and 'tubes' (II fails). Hence, <b>Neither conclusion I nor II follows</b>."}, {"num": 15, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight persons – J, K, L, M, N, P, Q and R – sit in a single linear row facing North, not necessarily in the same order.<br>P sits third to the left of Q. Q sits immediately to the left of K. K sits immediately to the left of L, who sits at one of the extreme ends. N sits second to the right of P. Neither M nor R sits adjacent to N. More than two persons sit between J and L. R does not sit at any extreme end.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ व्यक्ति – J, K, L, M, N, P, Q और R – एक रैखिक पंक्ति में उत्तर दिशा की ओर उन्मुख होकर बैठे हैं, लेकिन आवश्यक नहीं कि इसी क्रम में हों।<br>P, Q के बायें से तीसरे स्थान पर बैठा है। Q, K के ठीक बायें बैठा है। K, L के ठीक बायें बैठा है, जो किसी एक अंतिम छोर पर बैठा है। N, P के दायें से दूसरे स्थान पर बैठा है। न तो M और न ही R, N के निकटस्थ बैठा है। J और L के बीच दो से अधिक व्यक्ति बैठे हैं। R किसी भी अंतिम छोर पर नहीं बैठा है।", "q_en": "Who sits exactly between R and J?", "q_hi": "R और J के ठीक बीच में कौन बैठा है?", "options": ["P", "M", "N", "Q", "K"], "answer": 0, "sol": "<b>Final Linear Row (Left to Right, all facing North):</b><br><b>M – R – P – J – N – Q – K – L</b><br><br><b>P</b> sits exactly between R and J."}, {"num": 16, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight persons – J, K, L, M, N, P, Q and R – sit in a single linear row facing North, not necessarily in the same order.<br>P sits third to the left of Q. Q sits immediately to the left of K. K sits immediately to the left of L, who sits at one of the extreme ends. N sits second to the right of P. Neither M nor R sits adjacent to N. More than two persons sit between J and L. R does not sit at any extreme end.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ व्यक्ति – J, K, L, M, N, P, Q और R – एक रैखिक पंक्ति में उत्तर दिशा की ओर उन्मुख होकर बैठे हैं, लेकिन आवश्यक नहीं कि इसी क्रम में हों।<br>P, Q के बायें से तीसरे स्थान पर बैठा है। Q, K के ठीक बायें बैठा है। K, L के ठीक बायें बैठा है, जो किसी एक अंतिम छोर पर बैठा है। N, P के दायें से दूसरे स्थान पर बैठा है। न तो M और न ही R, N के निकटस्थ बैठा है। J और L के बीच दो से अधिक व्यक्ति बैठे हैं। R किसी भी अंतिम छोर पर नहीं बैठा है।", "q_en": "Which of the following statements is true regarding K?", "q_hi": "K के संबंध में निम्नलिखित में से कौन-सा कथन सत्य है?", "options": ["K sits at one of the extreme ends / K किसी एक अंतिम छोर पर बैठा है", "K sits immediately to the left of L / K, L के ठीक बायें बैठा है", "K sits adjacent to P / K, P के निकटस्थ बैठा है", "K sits immediately to the left of Q / K, Q के ठीक बायें बैठा है", "None is true / कोई सत्य नहीं है"], "answer": 1, "sol": "<b>Final Linear Row (Left to Right, all facing North):</b><br><b>M – R – P – J – N – Q – K – L</b><br><br>L sits at the extreme right end, and <b>K sits immediately to the left of L</b>."}, {"num": 17, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight persons – J, K, L, M, N, P, Q and R – sit in a single linear row facing North, not necessarily in the same order.<br>P sits third to the left of Q. Q sits immediately to the left of K. K sits immediately to the left of L, who sits at one of the extreme ends. N sits second to the right of P. Neither M nor R sits adjacent to N. More than two persons sit between J and L. R does not sit at any extreme end.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ व्यक्ति – J, K, L, M, N, P, Q और R – एक रैखिक पंक्ति में उत्तर दिशा की ओर उन्मुख होकर बैठे हैं, लेकिन आवश्यक नहीं कि इसी क्रम में हों।<br>P, Q के बायें से तीसरे स्थान पर बैठा है। Q, K के ठीक बायें बैठा है। K, L के ठीक बायें बैठा है, जो किसी एक अंतिम छोर पर बैठा है। N, P के दायें से दूसरे स्थान पर बैठा है। न तो M और न ही R, N के निकटस्थ बैठा है। J और L के बीच दो से अधिक व्यक्ति बैठे हैं। R किसी भी अंतिम छोर पर नहीं बैठा है।", "q_en": "Who sits immediately to the right of J?", "q_hi": "J के ठीक दायें कौन बैठा है?", "options": ["N", "P", "R", "Q", "M"], "answer": 0, "sol": "<b>Final Linear Row (Left to Right, all facing North):</b><br><b>M – R – P – J – N – Q – K – L</b><br><br><b>N</b> sits immediately to the right of J."}, {"num": 18, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight persons – J, K, L, M, N, P, Q and R – sit in a single linear row facing North, not necessarily in the same order.<br>P sits third to the left of Q. Q sits immediately to the left of K. K sits immediately to the left of L, who sits at one of the extreme ends. N sits second to the right of P. Neither M nor R sits adjacent to N. More than two persons sit between J and L. R does not sit at any extreme end.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ व्यक्ति – J, K, L, M, N, P, Q और R – एक रैखिक पंक्ति में उत्तर दिशा की ओर उन्मुख होकर बैठे हैं, लेकिन आवश्यक नहीं कि इसी क्रम में हों।<br>P, Q के बायें से तीसरे स्थान पर बैठा है। Q, K के ठीक बायें बैठा है। K, L के ठीक बायें बैठा है, जो किसी एक अंतिम छोर पर बैठा है। N, P के दायें से दूसरे स्थान पर बैठा है। न तो M और न ही R, N के निकटस्थ बैठा है। J और L के बीच दो से अधिक व्यक्ति बैठे हैं। R किसी भी अंतिम छोर पर नहीं बैठा है।", "q_en": "How many persons sit between M and Q?", "q_hi": "M और Q के बीच कितने व्यक्ति बैठे हैं?", "options": ["Two / दो", "Three / तीन", "Four / चार", "Five / पाँच", "One / एक"], "answer": 2, "sol": "<b>Final Linear Row (Left to Right, all facing North):</b><br><b>M – R – P – J – N – Q – K – L</b><br><br>Between M (1st) and Q (6th), <b>four</b> persons (R, P, J, N) sit."}, {"num": 19, "dir_en": "Study the following alphanumeric series carefully and answer the questions given below:<br><b style='font-size:1.05em; letter-spacing:1.2px;'>8 B K @ 4 M $ E 7 # R 2 % U 9 &amp; T 6 ! A 5 * W 3 ^ O 1 ?</b>", "dir_hi": "निम्नलिखित अक्षरांकीय श्रृंखला का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br><b style='font-size:1.05em; letter-spacing:1.2px;'>8 B K @ 4 M $ E 7 # R 2 % U 9 &amp; T 6 ! A 5 * W 3 ^ O 1 ?</b>", "q_en": "Which of the following elements is sixth to the left of the fifth symbol from the right end?", "q_hi": "निम्नलिखित में से कौन-सा तत्व दायें छोर से पाँचवें प्रतीक के बायें से छठा है?", "options": ["7", "R", "9", "%", "#"], "answer": 4, "sol": "Series (28 elements): 8 B K @ 4 M $ E 7 # R 2 % U 9 &amp; T 6 ! A 5 * W 3 ^ O 1 ?<br><br>Symbols from right: ? (1), ^ (2), * (3), ! (4), <b>&amp; (5)</b> [pos 16].<br>6th to the left of pos 16 is pos 10: 9 (1), U (2), % (3), 2 (4), R (5), <b># (6)</b>."}, {"num": 20, "dir_en": "Study the following alphanumeric series carefully and answer the questions given below:<br><b style='font-size:1.05em; letter-spacing:1.2px;'>8 B K @ 4 M $ E 7 # R 2 % U 9 &amp; T 6 ! A 5 * W 3 ^ O 1 ?</b>", "dir_hi": "निम्नलिखित अक्षरांकीय श्रृंखला का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br><b style='font-size:1.05em; letter-spacing:1.2px;'>8 B K @ 4 M $ E 7 # R 2 % U 9 &amp; T 6 ! A 5 * W 3 ^ O 1 ?</b>", "q_en": "What is the sum of all the numbers given in the series?", "q_hi": "श्रृंखला में दी गई सभी संख्याओं का योग कितना है?", "options": ["42", "44", "45", "47", "48"], "answer": 2, "sol": "Series (28 elements): 8 B K @ 4 M $ E 7 # R 2 % U 9 &amp; T 6 ! A 5 * W 3 ^ O 1 ?<br><br>Numbers in series: 8, 4, 7, 2, 9, 6, 5, 3, 1.<br>Sum = 8 + 4 + 7 + 2 + 9 + 6 + 5 + 3 + 1 = <b>45</b>."}, {"num": 21, "dir_en": "Study the following alphanumeric series carefully and answer the questions given below:<br><b style='font-size:1.05em; letter-spacing:1.2px;'>8 B K @ 4 M $ E 7 # R 2 % U 9 &amp; T 6 ! A 5 * W 3 ^ O 1 ?</b>", "dir_hi": "निम्नलिखित अक्षरांकीय श्रृंखला का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br><b style='font-size:1.05em; letter-spacing:1.2px;'>8 B K @ 4 M $ E 7 # R 2 % U 9 &amp; T 6 ! A 5 * W 3 ^ O 1 ?</b>", "q_en": "How many even numbers are between the first letter from the left end and the second vowel from the right end?", "q_hi": "बायें छोर से पहले अक्षर और दायें छोर से दूसरे स्वर के बीच कितनी सम संख्याएँ हैं?", "options": ["One / एक", "Two / दो", "Three / तीन", "Four / चार", "None / कोई नहीं"], "answer": 2, "sol": "Series (28 elements): 8 B K @ 4 M $ E 7 # R 2 % U 9 &amp; T 6 ! A 5 * W 3 ^ O 1 ?<br><br>1st letter from left = <b>B</b> (pos 2). Vowels from right: O (1), <b>A (2)</b> [pos 20].<br>Even numbers between B and A: <b>4, 2, 6</b> → Total = <b>3</b>."}, {"num": 22, "dir_en": "Study the following alphanumeric series carefully and answer the questions given below:<br><b style='font-size:1.05em; letter-spacing:1.2px;'>8 B K @ 4 M $ E 7 # R 2 % U 9 &amp; T 6 ! A 5 * W 3 ^ O 1 ?</b>", "dir_hi": "निम्नलिखित अक्षरांकीय श्रृंखला का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br><b style='font-size:1.05em; letter-spacing:1.2px;'>8 B K @ 4 M $ E 7 # R 2 % U 9 &amp; T 6 ! A 5 * W 3 ^ O 1 ?</b>", "q_en": "Based on the given arrangement, which group should come next in the following sequence?<br><b>8KB, &nbsp; ME$, &nbsp; R%2, &nbsp; &amp;6T, &nbsp; ?</b>", "q_hi": "दी गई व्यवस्था के आधार पर, निम्नलिखित अनुक्रम में अगला समूह कौन-सा होना चाहिए?<br><b>8KB, &nbsp; ME$, &nbsp; R%2, &nbsp; &amp;6T, &nbsp; ?</b>", "options": ["5*W", "A5W", "W5*", "5W*", "!*W"], "answer": 3, "sol": "Series (28 elements): 8 B K @ 4 M $ E 7 # R 2 % U 9 &amp; T 6 ! A 5 * W 3 ^ O 1 ?<br><br>Each group takes positions <b>(i, i+2, i+1)</b> with starting index <b>i</b> increasing by <b>+5</b>:<br>• i = 1: 8(1), K(3), B(2) → 8KB<br>• i = 6: M(6), E(8), $(7) → ME$<br>• i = 11: R(11), %(13), 2(12) → R%2<br>• i = 16: &amp;(16), 6(18), T(17) → &amp;6T<br>• i = 21: 5(21), W(23), *(22) → <b>5W*</b>."}, {"num": 23, "dir_en": "Read the following question carefully and select the correct option.", "dir_hi": "निम्नलिखित प्रश्न को ध्यानपूर्वक पढ़ें और सही विकल्प चुनें।", "q_en": "In the word <b>\"ALGORITHM\"</b>, if each vowel is replaced by its next letter and each consonant is replaced by its previous letter in the English alphabet, then which letter will be <b>fifth from the left end</b>?", "q_hi": "शब्द <b>\"ALGORITHM\"</b> में यदि प्रत्येक स्वर को अंग्रेजी वर्णमाला के उसके अगले अक्षर से और प्रत्येक व्यंजन को उसके पिछले अक्षर से बदल दिया जाए, तो <b>बायें छोर से पाँचवाँ अक्षर</b> कौन-सा होगा?", "options": ["P", "Q", "R", "S", "J"], "answer": 1, "sol": "Original: A L G O <b>R</b> I T H M<br>Rule (Vowel +1, Consonant −1): B K F P <b>Q</b> J S G L<br>The 5th letter from the left end is <b>Q</b> (R − 1 = Q)."}, {"num": 24, "dir_en": "Study the following information carefully and answer the questions given below:<br>Seven persons – P, Q, R, S, T, U and V – work in a company at seven different designations: Director, Vice President (VP), General Manager (GM), Assistant General Manager (AGM), Manager, Officer and Trainee (in decreasing order of seniority, where Director is the senior-most and Trainee is the junior-most). Each person likes a different colour: Red, Blue, Green, Yellow, Pink, Black and White (not necessarily in the same order).<br>Only two persons are designated junior to S. Q, who likes Red, is either immediately senior or immediately junior to S. The one who likes Green is immediately senior to the one who likes Red. More than two designations are between the ones who like Blue and Green. Only one designation is between the ones who like White and Yellow, and the one who likes Yellow is senior to the one who likes Green. Pink is junior to White. V is immediately junior to the one who likes Pink. P is immediately senior to T and does not like Black. U is senior to T, who does not like Blue. R does not like White, and V does not like Black.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>सात व्यक्ति – P, Q, R, S, T, U और V – एक कंपनी में सात अलग-अलग पदों पर कार्य करते हैं: निदेशक (Director), उपाध्यक्ष (VP), महाप्रबंधक (GM), सहायक महाप्रबंधक (AGM), प्रबंधक (Manager), अधिकारी (Officer) और प्रशिक्षु (Trainee) (वरिष्ठता के घटते क्रम में, जहाँ निदेशक सबसे वरिष्ठ और प्रशिक्षु सबसे कनिष्ठ पद है)। प्रत्येक व्यक्ति को एक अलग रंग पसंद है: लाल (Red), नीला (Blue), हरा (Green), पीला (Yellow), गुलाबी (Pink), काला (Black) और सफेद (White) (आवश्यक नहीं कि इसी क्रम में हों)।<br>S से केवल दो व्यक्ति कनिष्ठ पद पर हैं। Q, जिसे लाल रंग पसंद है, S से या तो ठीक वरिष्ठ या ठीक कनिष्ठ है। हरा रंग पसंद करने वाला व्यक्ति, लाल रंग पसंद करने वाले व्यक्ति से ठीक वरिष्ठ है। नीला और हरा रंग पसंद करने वालों के बीच दो से अधिक पद हैं। सफेद और पीला रंग पसंद करने वालों के बीच केवल एक पद है, और पीला रंग पसंद करने वाला, हरा रंग पसंद करने वाले से वरिष्ठ है। गुलाबी रंग पसंद करने वाला, सफेद रंग पसंद करने वाले से कनिष्ठ है। V, गुलाबी रंग पसंद करने वाले व्यक्ति से ठीक कनिष्ठ है। P, T से ठीक वरिष्ठ है और उसे काला रंग पसंद नहीं है। U, T से वरिष्ठ है, और T को नीला रंग पसंद नहीं है। R को सफेद रंग पसंद नहीं है, और V को काला रंग पसंद नहीं है।", "q_en": "Who among the following is designated as Director?", "q_hi": "निम्नलिखित में से किसे निदेशक (Director) के रूप में नियुक्त किया गया है?", "options": ["P", "U", "T", "V", "S"], "answer": 1, "sol": "<b>Final Designation &amp; Colour Table (Senior-most to Junior-most):</b><br>7. Director – <b>U</b> (Blue) | 6. VP – <b>P</b> (White) | 5. GM – <b>T</b> (Pink) | 4. AGM – <b>V</b> (Yellow) | 3. Manager – <b>S</b> (Green) | 2. Officer – <b>Q</b> (Red) | 1. Trainee – <b>R</b> (Black).<br><br><b>U</b> is designated as Director."}, {"num": 25, "dir_en": "Study the following information carefully and answer the questions given below:<br>Seven persons – P, Q, R, S, T, U and V – work in a company at seven different designations: Director, Vice President (VP), General Manager (GM), Assistant General Manager (AGM), Manager, Officer and Trainee (in decreasing order of seniority, where Director is the senior-most and Trainee is the junior-most). Each person likes a different colour: Red, Blue, Green, Yellow, Pink, Black and White (not necessarily in the same order).<br>Only two persons are designated junior to S. Q, who likes Red, is either immediately senior or immediately junior to S. The one who likes Green is immediately senior to the one who likes Red. More than two designations are between the ones who like Blue and Green. Only one designation is between the ones who like White and Yellow, and the one who likes Yellow is senior to the one who likes Green. Pink is junior to White. V is immediately junior to the one who likes Pink. P is immediately senior to T and does not like Black. U is senior to T, who does not like Blue. R does not like White, and V does not like Black.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>सात व्यक्ति – P, Q, R, S, T, U और V – एक कंपनी में सात अलग-अलग पदों पर कार्य करते हैं: निदेशक (Director), उपाध्यक्ष (VP), महाप्रबंधक (GM), सहायक महाप्रबंधक (AGM), प्रबंधक (Manager), अधिकारी (Officer) और प्रशिक्षु (Trainee) (वरिष्ठता के घटते क्रम में, जहाँ निदेशक सबसे वरिष्ठ और प्रशिक्षु सबसे कनिष्ठ पद है)। प्रत्येक व्यक्ति को एक अलग रंग पसंद है: लाल (Red), नीला (Blue), हरा (Green), पीला (Yellow), गुलाबी (Pink), काला (Black) और सफेद (White) (आवश्यक नहीं कि इसी क्रम में हों)।<br>S से केवल दो व्यक्ति कनिष्ठ पद पर हैं। Q, जिसे लाल रंग पसंद है, S से या तो ठीक वरिष्ठ या ठीक कनिष्ठ है। हरा रंग पसंद करने वाला व्यक्ति, लाल रंग पसंद करने वाले व्यक्ति से ठीक वरिष्ठ है। नीला और हरा रंग पसंद करने वालों के बीच दो से अधिक पद हैं। सफेद और पीला रंग पसंद करने वालों के बीच केवल एक पद है, और पीला रंग पसंद करने वाला, हरा रंग पसंद करने वाले से वरिष्ठ है। गुलाबी रंग पसंद करने वाला, सफेद रंग पसंद करने वाले से कनिष्ठ है। V, गुलाबी रंग पसंद करने वाले व्यक्ति से ठीक कनिष्ठ है। P, T से ठीक वरिष्ठ है और उसे काला रंग पसंद नहीं है। U, T से वरिष्ठ है, और T को नीला रंग पसंद नहीं है। R को सफेद रंग पसंद नहीं है, और V को काला रंग पसंद नहीं है।", "q_en": "How many persons are designated junior to the one who likes Yellow?", "q_hi": "पीला रंग पसंद करने वाले व्यक्ति से कितने व्यक्ति कनिष्ठ पद पर हैं?", "options": ["One / एक", "Two / दो", "Three / तीन", "Four / चार", "Five / पाँच"], "answer": 2, "sol": "<b>Final Designation &amp; Colour Table (Senior-most to Junior-most):</b><br>7. Director – <b>U</b> (Blue) | 6. VP – <b>P</b> (White) | 5. GM – <b>T</b> (Pink) | 4. AGM – <b>V</b> (Yellow) | 3. Manager – <b>S</b> (Green) | 2. Officer – <b>Q</b> (Red) | 1. Trainee – <b>R</b> (Black).<br><br>V likes Yellow (AGM). <b>Three</b> persons (S, Q, R) are designated junior to V."}, {"num": 26, "dir_en": "Study the following information carefully and answer the questions given below:<br>Seven persons – P, Q, R, S, T, U and V – work in a company at seven different designations: Director, Vice President (VP), General Manager (GM), Assistant General Manager (AGM), Manager, Officer and Trainee (in decreasing order of seniority, where Director is the senior-most and Trainee is the junior-most). Each person likes a different colour: Red, Blue, Green, Yellow, Pink, Black and White (not necessarily in the same order).<br>Only two persons are designated junior to S. Q, who likes Red, is either immediately senior or immediately junior to S. The one who likes Green is immediately senior to the one who likes Red. More than two designations are between the ones who like Blue and Green. Only one designation is between the ones who like White and Yellow, and the one who likes Yellow is senior to the one who likes Green. Pink is junior to White. V is immediately junior to the one who likes Pink. P is immediately senior to T and does not like Black. U is senior to T, who does not like Blue. R does not like White, and V does not like Black.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>सात व्यक्ति – P, Q, R, S, T, U और V – एक कंपनी में सात अलग-अलग पदों पर कार्य करते हैं: निदेशक (Director), उपाध्यक्ष (VP), महाप्रबंधक (GM), सहायक महाप्रबंधक (AGM), प्रबंधक (Manager), अधिकारी (Officer) और प्रशिक्षु (Trainee) (वरिष्ठता के घटते क्रम में, जहाँ निदेशक सबसे वरिष्ठ और प्रशिक्षु सबसे कनिष्ठ पद है)। प्रत्येक व्यक्ति को एक अलग रंग पसंद है: लाल (Red), नीला (Blue), हरा (Green), पीला (Yellow), गुलाबी (Pink), काला (Black) और सफेद (White) (आवश्यक नहीं कि इसी क्रम में हों)।<br>S से केवल दो व्यक्ति कनिष्ठ पद पर हैं। Q, जिसे लाल रंग पसंद है, S से या तो ठीक वरिष्ठ या ठीक कनिष्ठ है। हरा रंग पसंद करने वाला व्यक्ति, लाल रंग पसंद करने वाले व्यक्ति से ठीक वरिष्ठ है। नीला और हरा रंग पसंद करने वालों के बीच दो से अधिक पद हैं। सफेद और पीला रंग पसंद करने वालों के बीच केवल एक पद है, और पीला रंग पसंद करने वाला, हरा रंग पसंद करने वाले से वरिष्ठ है। गुलाबी रंग पसंद करने वाला, सफेद रंग पसंद करने वाले से कनिष्ठ है। V, गुलाबी रंग पसंद करने वाले व्यक्ति से ठीक कनिष्ठ है। P, T से ठीक वरिष्ठ है और उसे काला रंग पसंद नहीं है। U, T से वरिष्ठ है, और T को नीला रंग पसंद नहीं है। R को सफेद रंग पसंद नहीं है, और V को काला रंग पसंद नहीं है।", "q_en": "Which of the following statements is/are definitely true?<br>I. T is designated as GM.<br>II. An odd number of designations are between P and S.<br>III. V is immediately junior to T.", "q_hi": "निम्नलिखित में से कौन-सा/से कथन निश्चित रूप से सत्य है/हैं?<br>I. T को GM के रूप में नियुक्त किया गया है।<br>II. P और S के बीच विषम संख्या में पद हैं।<br>III. V, T से ठीक कनिष्ठ है।", "options": ["Only I / केवल I", "Only II / केवल II", "Both I and II / I और II दोनों", "Both I and III / I और III दोनों", "All I, II and III / I, II और III सभी"], "answer": 3, "sol": "<b>Final Designation &amp; Colour Table (Senior-most to Junior-most):</b><br>7. Director – <b>U</b> (Blue) | 6. VP – <b>P</b> (White) | 5. GM – <b>T</b> (Pink) | 4. AGM – <b>V</b> (Yellow) | 3. Manager – <b>S</b> (Green) | 2. Officer – <b>Q</b> (Red) | 1. Trainee – <b>R</b> (Black).<br><br>I is true (T is GM). II is false (2 designations, T and V, are between P and S — even). III is true (V is AGM, just junior to T). Hence, <b>Both I and III</b>."}, {"num": 27, "dir_en": "Study the following information carefully and answer the questions given below:<br>Seven persons – P, Q, R, S, T, U and V – work in a company at seven different designations: Director, Vice President (VP), General Manager (GM), Assistant General Manager (AGM), Manager, Officer and Trainee (in decreasing order of seniority, where Director is the senior-most and Trainee is the junior-most). Each person likes a different colour: Red, Blue, Green, Yellow, Pink, Black and White (not necessarily in the same order).<br>Only two persons are designated junior to S. Q, who likes Red, is either immediately senior or immediately junior to S. The one who likes Green is immediately senior to the one who likes Red. More than two designations are between the ones who like Blue and Green. Only one designation is between the ones who like White and Yellow, and the one who likes Yellow is senior to the one who likes Green. Pink is junior to White. V is immediately junior to the one who likes Pink. P is immediately senior to T and does not like Black. U is senior to T, who does not like Blue. R does not like White, and V does not like Black.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>सात व्यक्ति – P, Q, R, S, T, U और V – एक कंपनी में सात अलग-अलग पदों पर कार्य करते हैं: निदेशक (Director), उपाध्यक्ष (VP), महाप्रबंधक (GM), सहायक महाप्रबंधक (AGM), प्रबंधक (Manager), अधिकारी (Officer) और प्रशिक्षु (Trainee) (वरिष्ठता के घटते क्रम में, जहाँ निदेशक सबसे वरिष्ठ और प्रशिक्षु सबसे कनिष्ठ पद है)। प्रत्येक व्यक्ति को एक अलग रंग पसंद है: लाल (Red), नीला (Blue), हरा (Green), पीला (Yellow), गुलाबी (Pink), काला (Black) और सफेद (White) (आवश्यक नहीं कि इसी क्रम में हों)।<br>S से केवल दो व्यक्ति कनिष्ठ पद पर हैं। Q, जिसे लाल रंग पसंद है, S से या तो ठीक वरिष्ठ या ठीक कनिष्ठ है। हरा रंग पसंद करने वाला व्यक्ति, लाल रंग पसंद करने वाले व्यक्ति से ठीक वरिष्ठ है। नीला और हरा रंग पसंद करने वालों के बीच दो से अधिक पद हैं। सफेद और पीला रंग पसंद करने वालों के बीच केवल एक पद है, और पीला रंग पसंद करने वाला, हरा रंग पसंद करने वाले से वरिष्ठ है। गुलाबी रंग पसंद करने वाला, सफेद रंग पसंद करने वाले से कनिष्ठ है। V, गुलाबी रंग पसंद करने वाले व्यक्ति से ठीक कनिष्ठ है। P, T से ठीक वरिष्ठ है और उसे काला रंग पसंद नहीं है। U, T से वरिष्ठ है, और T को नीला रंग पसंद नहीं है। R को सफेद रंग पसंद नहीं है, और V को काला रंग पसंद नहीं है।", "q_en": "Which of the following combinations is/are true?", "q_hi": "निम्नलिखित में से कौन-सा/से संयोजन सत्य है/हैं?", "options": ["Officer – Red (Q) / अधिकारी – लाल (Q)", "Trainee – White / प्रशिक्षु – सफेद", "VP – Black / उपाध्यक्ष – काला", "Manager – Green (S) / प्रबंधक – हरा (S)", "Both (A) and (D) / (A) और (D) दोनों"], "answer": 4, "sol": "<b>Final Designation &amp; Colour Table (Senior-most to Junior-most):</b><br>7. Director – <b>U</b> (Blue) | 6. VP – <b>P</b> (White) | 5. GM – <b>T</b> (Pink) | 4. AGM – <b>V</b> (Yellow) | 3. Manager – <b>S</b> (Green) | 2. Officer – <b>Q</b> (Red) | 1. Trainee – <b>R</b> (Black).<br><br>Q is Officer and likes Red (A is true). S is Manager and likes Green (D is true). Hence, <b>Both (A) and (D)</b>."}, {"num": 28, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight persons – R, S, T, U, V, W, X and Y – live in three different cities: Chennai, Bhopal and Indore. Each person lives in only one city. At least two persons and at most three persons live in each city.<br>R lives in Chennai. U lives in the same city as R, but not with X. S and T live in the same city, but not in Chennai. V lives in Indore, and W does not live in Indore. V and X live in the same city. W lives in the same city as S, but not with Y. T does not live in the same city as V. Y does not live in the same city as X.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ व्यक्ति – R, S, T, U, V, W, X और Y – तीन अलग-अलग शहरों: चेन्नई, भोपाल और इंदौर में रहते हैं। प्रत्येक व्यक्ति केवल एक शहर में रहता है। प्रत्येक शहर में कम से कम दो और अधिकतम तीन व्यक्ति रहते हैं।<br>R चेन्नई में रहता है। U, R के समान शहर में रहता है, लेकिन X के साथ नहीं। S और T समान शहर में रहते हैं, लेकिन चेन्नई में नहीं। V इंदौर में रहता है, और W इंदौर में नहीं रहता है। V और X समान शहर में रहते हैं। W, S के समान शहर में रहता है, लेकिन Y के साथ नहीं। T, V के समान शहर में नहीं रहता है। Y, X के समान शहर में नहीं रहता है।", "q_en": "Who among the following live in Indore?", "q_hi": "निम्नलिखित में से कौन इंदौर में रहते हैं?", "options": ["V and X / V और X", "R and U / R और U", "S and T / S और T", "T and W / T और W", "U and Y / U और Y"], "answer": 0, "sol": "<b>Final City Grouping (3 – 3 – 2 Distribution):</b><br>• <b>Chennai (3):</b> R, U, Y<br>• <b>Bhopal (3):</b> S, T, W<br>• <b>Indore (2):</b> V, X<br><br><b>V and X</b> live in Indore."}, {"num": 29, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight persons – R, S, T, U, V, W, X and Y – live in three different cities: Chennai, Bhopal and Indore. Each person lives in only one city. At least two persons and at most three persons live in each city.<br>R lives in Chennai. U lives in the same city as R, but not with X. S and T live in the same city, but not in Chennai. V lives in Indore, and W does not live in Indore. V and X live in the same city. W lives in the same city as S, but not with Y. T does not live in the same city as V. Y does not live in the same city as X.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ व्यक्ति – R, S, T, U, V, W, X और Y – तीन अलग-अलग शहरों: चेन्नई, भोपाल और इंदौर में रहते हैं। प्रत्येक व्यक्ति केवल एक शहर में रहता है। प्रत्येक शहर में कम से कम दो और अधिकतम तीन व्यक्ति रहते हैं।<br>R चेन्नई में रहता है। U, R के समान शहर में रहता है, लेकिन X के साथ नहीं। S और T समान शहर में रहते हैं, लेकिन चेन्नई में नहीं। V इंदौर में रहता है, और W इंदौर में नहीं रहता है। V और X समान शहर में रहते हैं। W, S के समान शहर में रहता है, लेकिन Y के साथ नहीं। T, V के समान शहर में नहीं रहता है। Y, X के समान शहर में नहीं रहता है।", "q_en": "Which of the following combinations is NOT correct?", "q_hi": "निम्नलिखित में से कौन-सा संयोजन सही नहीं है?", "options": ["R – Chennai / R – चेन्नई", "U – Chennai / U – चेन्नई", "S – Bhopal / S – भोपाल", "V – Indore / V – इंदौर", "Y – Bhopal / Y – भोपाल"], "answer": 4, "sol": "<b>Final City Grouping (3 – 3 – 2 Distribution):</b><br>• <b>Chennai (3):</b> R, U, Y<br>• <b>Bhopal (3):</b> S, T, W<br>• <b>Indore (2):</b> V, X<br><br><b>Y lives in Chennai</b> (not Bhopal). Hence, 'Y – Bhopal' is NOT correct."}, {"num": 30, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight persons – R, S, T, U, V, W, X and Y – live in three different cities: Chennai, Bhopal and Indore. Each person lives in only one city. At least two persons and at most three persons live in each city.<br>R lives in Chennai. U lives in the same city as R, but not with X. S and T live in the same city, but not in Chennai. V lives in Indore, and W does not live in Indore. V and X live in the same city. W lives in the same city as S, but not with Y. T does not live in the same city as V. Y does not live in the same city as X.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ व्यक्ति – R, S, T, U, V, W, X और Y – तीन अलग-अलग शहरों: चेन्नई, भोपाल और इंदौर में रहते हैं। प्रत्येक व्यक्ति केवल एक शहर में रहता है। प्रत्येक शहर में कम से कम दो और अधिकतम तीन व्यक्ति रहते हैं।<br>R चेन्नई में रहता है। U, R के समान शहर में रहता है, लेकिन X के साथ नहीं। S और T समान शहर में रहते हैं, लेकिन चेन्नई में नहीं। V इंदौर में रहता है, और W इंदौर में नहीं रहता है। V और X समान शहर में रहते हैं। W, S के समान शहर में रहता है, लेकिन Y के साथ नहीं। T, V के समान शहर में नहीं रहता है। Y, X के समान शहर में नहीं रहता है।", "q_en": "In which city does W live?", "q_hi": "W किस शहर में रहता है?", "options": ["Chennai / चेन्नई", "Bhopal / भोपाल", "Indore / इंदौर", "Either Chennai or Bhopal / या तो चेन्नई या भोपाल", "Cannot be determined / निर्धारित नहीं किया जा सकता"], "answer": 1, "sol": "<b>Final City Grouping (3 – 3 – 2 Distribution):</b><br>• <b>Chennai (3):</b> R, U, Y<br>• <b>Bhopal (3):</b> S, T, W<br>• <b>Indore (2):</b> V, X<br><br>W lives in <b>Bhopal</b> (along with S and T)."}, {"num": 31, "dir_en": "Study the following information carefully and answer the questions given below:<br>Eight persons – R, S, T, U, V, W, X and Y – live in three different cities: Chennai, Bhopal and Indore. Each person lives in only one city. At least two persons and at most three persons live in each city.<br>R lives in Chennai. U lives in the same city as R, but not with X. S and T live in the same city, but not in Chennai. V lives in Indore, and W does not live in Indore. V and X live in the same city. W lives in the same city as S, but not with Y. T does not live in the same city as V. Y does not live in the same city as X.", "dir_hi": "निम्नलिखित जानकारी का ध्यानपूर्वक अध्ययन करें और नीचे दिए गए प्रश्नों के उत्तर दें:<br>आठ व्यक्ति – R, S, T, U, V, W, X और Y – तीन अलग-अलग शहरों: चेन्नई, भोपाल और इंदौर में रहते हैं। प्रत्येक व्यक्ति केवल एक शहर में रहता है। प्रत्येक शहर में कम से कम दो और अधिकतम तीन व्यक्ति रहते हैं।<br>R चेन्नई में रहता है। U, R के समान शहर में रहता है, लेकिन X के साथ नहीं। S और T समान शहर में रहते हैं, लेकिन चेन्नई में नहीं। V इंदौर में रहता है, और W इंदौर में नहीं रहता है। V और X समान शहर में रहते हैं। W, S के समान शहर में रहता है, लेकिन Y के साथ नहीं। T, V के समान शहर में नहीं रहता है। Y, X के समान शहर में नहीं रहता है।", "q_en": "Which of the following statements is true?", "q_hi": "निम्नलिखित में से कौन-सा कथन सत्य है?", "options": ["S and X live in Indore / S और X इंदौर में रहते हैं", "Three persons live in Indore / इंदौर में तीन व्यक्ति रहते हैं", "T lives in Chennai / T चेन्नई में रहता है", "None is true / कोई सत्य नहीं है", "R and Y live in the same city as U / R और Y, U के समान शहर में रहते हैं"], "answer": 4, "sol": "<b>Final City Grouping (3 – 3 – 2 Distribution):</b><br>• <b>Chennai (3):</b> R, U, Y<br>• <b>Bhopal (3):</b> S, T, W<br>• <b>Indore (2):</b> V, X<br><br>R, U, and Y all live in Chennai. Hence, <b>'R and Y live in the same city as U'</b> is true."}, {"num": 32, "dir_en": "In the question below, assuming the given statements to be true, find which of the two conclusions I and II is/are definitely true and choose the correct option.<br><br><b>Statements:</b> &nbsp; D &lt; E &le; F ; &nbsp; F &gt; G &ge; H ; &nbsp; J = F &lt; K<br><b>Conclusions:</b><br>I. E &lt; K<br>II. J &gt; H", "dir_hi": "नीचे दिए गए प्रश्न में, दिए गए कथनों को सत्य मानते हुए ज्ञात कीजिए कि दोनों निष्कर्षों I और II में से कौन-सा/से निश्चित रूप से सत्य है/हैं और सही विकल्प चुनिए।<br><br><b>कथन:</b> &nbsp; D &lt; E &le; F ; &nbsp; F &gt; G &ge; H ; &nbsp; J = F &lt; K<br><b>निष्कर्ष:</b><br>I. E &lt; K<br>II. J &gt; H", "q_en": "Which of the given conclusions is/are definitely true?", "q_hi": "दिए गए निष्कर्षों में से कौन-सा/से निश्चित रूप से सत्य है/हैं?", "options": ["Only conclusion I is true / केवल निष्कर्ष I सत्य है", "Only conclusion II is true / केवल निष्कर्ष II सत्य है", "Either conclusion I or II is true / या तो निष्कर्ष I या II सत्य है", "Neither conclusion I nor II is true / न तो निष्कर्ष I और न ही II सत्य है", "Both conclusions I and II are true / निष्कर्ष I और II दोनों सत्य हैं"], "answer": 4, "sol": "Linking via F:<br>• E &le; F &lt; K ⇒ <b>E &lt; K</b> (Conclusion I is true).<br>• J = F &gt; G &ge; H ⇒ <b>J &gt; H</b> (Conclusion II is true).<br>Hence, <b>Both I and II are true</b>."}, {"num": 33, "dir_en": "In the question below, assuming the given statements to be true, find which of the two conclusions I and II is/are definitely true and choose the correct option.<br><br><b>Statements:</b> &nbsp; M &ge; N &gt; O = P &le; Q ; &nbsp; R &ge; O<br><b>Conclusions:</b><br>I. R &gt; P<br>II. R = P", "dir_hi": "नीचे दिए गए प्रश्न में, दिए गए कथनों को सत्य मानते हुए ज्ञात कीजिए कि दोनों निष्कर्षों I और II में से कौन-सा/से निश्चित रूप से सत्य है/हैं और सही विकल्प चुनिए।<br><br><b>कथन:</b> &nbsp; M &ge; N &gt; O = P &le; Q ; &nbsp; R &ge; O<br><b>निष्कर्ष:</b><br>I. R &gt; P<br>II. R = P", "q_en": "Which of the given conclusions is/are definitely true?", "q_hi": "दिए गए निष्कर्षों में से कौन-सा/से निश्चित रूप से सत्य है/हैं?", "options": ["Only conclusion I is true / केवल निष्कर्ष I सत्य है", "Only conclusion II is true / केवल निष्कर्ष II सत्य है", "Either conclusion I or II is true / या तो निष्कर्ष I या II सत्य है", "Neither conclusion I nor II is true / न तो निष्कर्ष I और न ही II सत्य है", "Both conclusions I and II are true / निष्कर्ष I और II दोनों सत्य हैं"], "answer": 2, "sol": "Combining R &ge; O and O = P gives <b>R &ge; P</b>. Individually neither R &gt; P nor R = P is guaranteed, but together they form a complementary pair. Hence, <b>Either conclusion I or II is true</b>."}, {"num": 34, "dir_en": "In the question below, assuming the given statements to be true, find which of the two conclusions I and II is/are definitely true and choose the correct option.<br><br><b>Statements:</b> &nbsp; A &gt; B &ge; C &lt; D = E ; &nbsp; F &le; C<br><b>Conclusions:</b><br>I. B &lt; E<br>II. A &gt; F", "dir_hi": "नीचे दिए गए प्रश्न में, दिए गए कथनों को सत्य मानते हुए ज्ञात कीजिए कि दोनों निष्कर्षों I और II में से कौन-सा/से निश्चित रूप से सत्य है/हैं और सही विकल्प चुनिए।<br><br><b>कथन:</b> &nbsp; A &gt; B &ge; C &lt; D = E ; &nbsp; F &le; C<br><b>निष्कर्ष:</b><br>I. B &lt; E<br>II. A &gt; F", "q_en": "Which of the given conclusions is/are definitely true?", "q_hi": "दिए गए निष्कर्षों में से कौन-सा/से निश्चित रूप से सत्य है/हैं?", "options": ["Only conclusion I is true / केवल निष्कर्ष I सत्य है", "Only conclusion II is true / केवल निष्कर्ष II सत्य है", "Either conclusion I or II is true / या तो निष्कर्ष I या II सत्य है", "Neither conclusion I nor II is true / न तो निष्कर्ष I और न ही II सत्य है", "Both conclusions I and II are true / निष्कर्ष I और II दोनों सत्य हैं"], "answer": 1, "sol": "Between B and E (B &ge; C &lt; D = E), opposite signs appear, so I is false. From A &gt; B &ge; C &ge; F, we get <b>A &gt; F</b> (II is true). Hence, <b>Only conclusion II is true</b>."}, {"num": 35, "dir_en": "Read the following question carefully and select the correct option.", "dir_hi": "निम्नलिखित प्रश्न को ध्यानपूर्वक पढ़ें और सही विकल्प चुनें।", "q_en": "In the given 10-digit number <b>\"8462371869\"</b>, subtract 1 from each digit greater than 5 and add 1 to each digit less than 5. What is the <b>product of all the even digits</b> in the newly formed number?", "q_hi": "दी गई 10-अंकीय संख्या <b>\"8462371869\"</b> में 5 से बड़े प्रत्येक अंक में से 1 घटाएँ और 5 से छोटे प्रत्येक अंक में 1 जोड़ें। इस प्रकार बनी नई संख्या में <b>सभी सम अंकों का गुणनफल</b> क्या होगा?", "options": ["256", "324", "384", "432", "512"], "answer": 2, "sol": "Original number: 8 4 6 2 3 7 1 8 6 9<br>Apply rule (&gt;5: −1, &lt;5: +1): 7 5 5 3 <b>4 6 2</b> 7 5 <b>8</b> → <b>7553462758</b>.<br>Even digits in the new number: <b>4, 6, 2, 8</b>.<br>Product = 4 × 6 × 2 × 8 = <b>384</b>."}];
+
+const TOTAL_SECONDS = 20 * 60;
+let remainingSeconds = TOTAL_SECONDS;
+let currentIdx = 0;
+let solCurrentIdx = 0;
+let userAnswers = new Array(QUESTIONS.length).fill(null);
+let statusArr = new Array(QUESTIONS.length).fill('notvis');
+let qTimeSpent = new Array(QUESTIONS.length).fill(0);
+let timerInterval = null;
+let aspirantName = 'Aspirant';
+let selectedLang = 'bilingual';
+let selectedTextSize = 'normal';
+
+function syncName(val) {
+  const clean = val.trim();
+  aspirantName = clean.length > 0 ? clean : 'Aspirant';
+  document.getElementById('aspirantName1').value = val;
+  document.getElementById('aspirantName2').value = val;
+}
+
+function syncLanguage(val) {
+  selectedLang = val;
+  document.getElementById('instLangTop').value = val;
+  document.getElementById('defaultLangSelect').value = val;
+  document.getElementById('liveLangSelect').value = val;
+  document.getElementById('solLangSelect').value = val;
+}
+
+function syncTextSize(val) {
+  selectedTextSize = val;
+  document.getElementById('instTextSize').value = val;
+  document.getElementById('liveTextSizeSelect').value = val;
+  document.getElementById('solTextSizeSelect').value = val;
+
+  const qSplit = document.getElementById('qSplitWrap');
+  qSplit.classList.remove('size-small', 'size-large');
+  if (val === 'small') qSplit.classList.add('size-small');
+  else if (val === 'large') qSplit.classList.add('size-large');
+
+  const solBody = document.getElementById('solScrollBody');
+  solBody.classList.remove('size-small', 'size-large');
+  if (val === 'small') solBody.classList.add('size-small');
+  else if (val === 'large') solBody.classList.add('size-large');
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById('fullScreenBtn');
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().then(() => {
+      btn.innerHTML = '&#x2715; Exit Full';
+    }).catch(() => {});
+  } else {
+    document.exitFullscreen().then(() => {
+      btn.innerHTML = '&#x26F6; Full Screen';
+    }).catch(() => {});
+  }
+}
+
+document.addEventListener('fullscreenchange', () => {
+  const btn = document.getElementById('fullScreenBtn');
+  btn.innerHTML = document.fullscreenElement ? '&#x2715; Exit Full' : '&#x26F6; Full Screen';
+});
+
+function toggleExamSidebar() {
+  const sb = document.getElementById('examSidebar');
+  const arrow = document.getElementById('examCollapseArrow');
+  sb.classList.toggle('collapsed');
+  arrow.innerHTML = sb.classList.contains('collapsed') ? '&lt;' : '&gt;';
+}
+
+function toggleSolSidebar() {
+  const sb = document.getElementById('solSidebar');
+  const arrow = document.getElementById('solCollapseArrow');
+  sb.classList.toggle('collapsed');
+  arrow.innerHTML = sb.classList.contains('collapsed') ? '&lt;' : '&gt;';
+}
+
+function openInstModal() { document.getElementById('instModal').style.display = 'flex'; }
+function closeInstModal() { document.getElementById('instModal').style.display = 'none'; }
+
+function goToStep2() {
+  document.getElementById('instStep1').style.display = 'none';
+  document.getElementById('instStep2').style.display = 'flex';
+}
+
+function goToStep1() {
+  document.getElementById('instStep2').style.display = 'none';
+  document.getElementById('instStep1').style.display = 'flex';
+}
+
+function toggleBeginBtn() {
+  document.getElementById('beginTestBtn').disabled = !document.getElementById('declCheckbox').checked;
+}
+
+function getInitials(name) {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return name.slice(0, 2).toUpperCase();
+}
+
+function formatOptionByLang(optStr, lang) {
+  if (!optStr.includes(' / ')) return optStr;
+  const parts = optStr.split(' / ');
+  if (lang === 'en') return parts[0];
+  if (lang === 'hi') return parts[1] || parts[0];
+  return optStr;
+}
+
+function startMockTest() {
+  document.getElementById('instStep1').style.display = 'none';
+  document.getElementById('instStep2').style.display = 'none';
+  document.getElementById('viewInstBtn').style.display = 'inline-flex';
+  document.getElementById('examView').style.display = 'flex';
+
+  document.getElementById('sidebarCandidateName').textContent = aspirantName;
+  document.getElementById('sidebarAvatar').textContent = getInitials(aspirantName);
+
+  renderQuestion(0);
+  startTimer();
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function formatHMS(sec) {
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    remainingSeconds--;
+    qTimeSpent[currentIdx]++;
+    const el = document.getElementById('timerDisplay');
+    el.textContent = formatHMS(remainingSeconds);
+    if (remainingSeconds <= 60) el.className = 'timer-val danger';
+    else if (remainingSeconds <= 300) el.className = 'timer-val warning';
+    if (remainingSeconds <= 0) {
+      clearInterval(timerInterval);
+      submitTest(true);
+    }
+  }, 1000);
+}
+
+function isStandaloneShortDirection(q) {
+  // Questions like Q35 only contain "Direction (35): Read the following question carefully..."
+  const plain = q.dir_en.replace(/<[^>]*>/g, '').trim();
+  return plain.length < 110;
+}
+
+function renderQuestion(idx) {
+  currentIdx = idx;
+  if (statusArr[idx] === 'notvis') statusArr[idx] = 'notans';
+  const q = QUESTIONS[idx];
+  document.getElementById('qHeaderNum').textContent = `Question No. ${q.num}`;
+
+  const qSplitWrap = document.getElementById('qSplitWrap');
+  const passagePane = document.getElementById('qPassagePane');
+  const optionsPane = document.getElementById('qOptionsPane');
+
+  // Build frameless Adda-style options
+  let optsHtml = '<div class="options-list">';
+  q.options.forEach((opt, i) => {
+    const checked = userAnswers[idx] === i ? 'checked' : '';
+    const selClass = userAnswers[idx] === i ? 'selected' : '';
+    const dispOpt = formatOptionByLang(opt, selectedLang);
+    optsHtml += `
+      <label class="opt-item ${selClass}">
+        <input type="radio" class="opt-radio" name="qopt" ${checked} onchange="selectOption(${i})">
+        <span class="opt-text">${dispOpt}</span>
+      </label>
+    `;
+  });
+  optsHtml += '</div>';
+
+  // Left passage & right prompt content based on language + single-col detection
+  const standalone = isStandaloneShortDirection(q);
+  if (standalone) {
+    qSplitWrap.classList.add('single-col');
+    let promptBlock = '';
+    if (selectedLang === 'en') {
+      promptBlock = `<div class="q-prompt-text">${q.q_en}</div>`;
+    } else if (selectedLang === 'hi') {
+      promptBlock = `<div class="q-prompt-text">${q.q_hi}</div>`;
+    } else {
+      promptBlock = `
+        <span class="lang-tag">English</span>
+        <div class="q-prompt-text">${q.q_en}</div>
+        <hr class="divider">
+        <span class="lang-tag">Hindi</span>
+        <div class="q-prompt-text">${q.q_hi}</div>
+      `;
+    }
+    passagePane.innerHTML = '';
+    optionsPane.innerHTML = promptBlock + optsHtml;
+  } else {
+    qSplitWrap.classList.remove('single-col');
+    let leftHtml = '';
+    let rightPrompt = '';
+    if (selectedLang === 'en') {
+      leftHtml = `<div class="q-dir-text">${q.dir_en}</div>`;
+      rightPrompt = `<div class="q-prompt-text">${q.q_en}</div>`;
+    } else if (selectedLang === 'hi') {
+      leftHtml = `<div class="q-dir-text">${q.dir_hi}</div>`;
+      rightPrompt = `<div class="q-prompt-text">${q.q_hi}</div>`;
+    } else {
+      leftHtml = `
+        <span class="lang-tag">English</span>
+        <div class="q-dir-text">${q.dir_en}</div>
+        <hr class="divider">
+        <span class="lang-tag">Hindi</span>
+        <div class="q-dir-text">${q.dir_hi}</div>
+      `;
+      rightPrompt = `
+        <div class="q-prompt-text">${q.q_en}</div>
+        <div class="q-prompt-text" style="color:#334155; font-weight:600; margin-top:-6px;">${q.q_hi}</div>
+      `;
+    }
+    passagePane.innerHTML = leftHtml;
+    optionsPane.innerHTML = rightPrompt + optsHtml;
+  }
+
+  passagePane.scrollTop = 0;
+  optionsPane.scrollTop = 0;
+  updatePalette();
+}
+
+function selectOption(optIdx) {
+  userAnswers[currentIdx] = optIdx;
+  if (statusArr[currentIdx] === 'rev' || statusArr[currentIdx] === 'ansrev') {
+    statusArr[currentIdx] = 'ansrev';
+  } else {
+    statusArr[currentIdx] = 'ans';
+  }
+  renderQuestion(currentIdx);
+}
+
+function clearResponse() {
+  userAnswers[currentIdx] = null;
+  statusArr[currentIdx] = 'notans';
+  renderQuestion(currentIdx);
+}
+
+function saveAndNext() {
+  statusArr[currentIdx] = userAnswers[currentIdx] !== null ? 'ans' : 'notans';
+  if (currentIdx < QUESTIONS.length - 1) renderQuestion(currentIdx + 1);
+  else updatePalette();
+}
+
+function markReviewNext() {
+  statusArr[currentIdx] = userAnswers[currentIdx] !== null ? 'ansrev' : 'rev';
+  if (currentIdx < QUESTIONS.length - 1) renderQuestion(currentIdx + 1);
+  else updatePalette();
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) renderQuestion(currentIdx - 1);
+}
+
+function updatePalette() {
+  let ans = 0, notans = 0, notvis = 0, rev = 0, ansrev = 0;
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  statusArr.forEach((st, i) => {
+    if (st === 'ans') ans++;
+    else if (st === 'notans') notans++;
+    else if (st === 'rev') rev++;
+    else if (st === 'ansrev') ansrev++;
+    else notvis++;
+
+    const btn = document.createElement('button');
+    btn.className = `pal-btn pal-shape shape-${st} ${i === currentIdx ? 'current' : ''}`;
+    btn.textContent = i + 1;
+    btn.onclick = () => renderQuestion(i);
+    grid.appendChild(btn);
+  });
+  document.getElementById('cntAns').textContent = ans;
+  document.getElementById('cntNotAns').textContent = notans;
+  document.getElementById('cntNotVis').textContent = notvis;
+  document.getElementById('cntRev').textContent = rev;
+  document.getElementById('cntAnsRev').textContent = ansrev;
+}
+
+function setRating(btn, label) {
+  document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('rateFeedback').textContent = `Thanks, ${aspirantName}! You rated this test: ${label}`;
+}
+
+function openSolutionsViewer(startIdx = 0) {
+  document.getElementById('resultView').style.display = 'none';
+  document.getElementById('solutionView').style.display = 'flex';
+  document.getElementById('solSidebarName').textContent = aspirantName;
+  document.getElementById('solSidebarAvatar').textContent = getInitials(aspirantName);
+  renderSolutionQuestion(startIdx);
+}
+
+function showSummaryScreen() {
+  document.getElementById('solutionView').style.display = 'none';
+  document.getElementById('resultView').style.display = 'block';
+}
+
+function prevSolQuestion() {
+  if (solCurrentIdx > 0) renderSolutionQuestion(solCurrentIdx - 1);
+}
+
+function nextSolQuestion() {
+  if (solCurrentIdx < QUESTIONS.length - 1) renderSolutionQuestion(solCurrentIdx + 1);
+}
+
+function renderSolutionQuestion(idx) {
+  solCurrentIdx = idx;
+  const q = QUESTIONS[idx];
+  const ua = userAnswers[idx];
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+
+  const youTimeStr = formatTime(qTimeSpent[idx]);
+  document.getElementById('solMetaPills').innerHTML = `
+    <span class="sol-qnum-box">${q.num}</span>
+    <span class="sol-pos-pill">+ 1</span>
+    <span class="sol-neg-pill">- 0.25</span>
+    <span class="sol-time-pill">&#9201; You: ${youTimeStr}</span>
+  `;
+
+  let qContentHtml = '';
+  if (selectedLang === 'en') {
+    qContentHtml = `<div class="sol-passage">${q.dir_en}</div><div class="sol-prompt">${q.q_en}</div>`;
+  } else if (selectedLang === 'hi') {
+    qContentHtml = `<div class="sol-passage">${q.dir_hi}</div><div class="sol-prompt">${q.q_hi}</div>`;
+  } else {
+    qContentHtml = `
+      <div class="sol-passage">${q.dir_en}</div>
+      <div class="sol-prompt">${q.q_en}</div>
+      <hr class="divider">
+      <div class="sol-passage">${q.dir_hi}</div>
+      <div class="sol-prompt">${q.q_hi}</div>
+    `;
+  }
+
+  let optsStackHtml = '<div class="sol-options-stack">';
+  q.options.forEach((opt, i) => {
+    const isCorrect = (i === q.answer);
+    const isUserPick = (ua === i);
+    let barClass = '';
+    let rightTag = '';
+
+    if (isCorrect && isUserPick) {
+      barClass = 'opt-correct';
+      rightTag = `<span class="sol-opt-tag">Your &amp; Correct Answer &#9989;</span>`;
+    } else if (isCorrect) {
+      barClass = 'opt-correct';
+      rightTag = `<span class="sol-opt-tag">Correct Answer &#9989;</span>`;
+    } else if (isUserPick) {
+      barClass = 'opt-wrong';
+      rightTag = `<span class="sol-opt-tag">Your Answer &#10060;</span>`;
+    }
+
+    const dispOpt = formatOptionByLang(opt, selectedLang);
+    optsStackHtml += `
+      <div class="sol-opt-bar ${barClass}">
+        <div class="sol-opt-left">
+          <span class="sol-opt-circle">${letters[i]}</span>
+          <span class="sol-opt-label">${dispOpt}</span>
+        </div>
+        ${rightTag}
+      </div>
+    `;
+  });
+  optsStackHtml += '</div>';
+
+  let attemptNoteHtml = '';
+  if (ua === null) {
+    attemptNoteHtml = `<div class="sol-attempt-note note-unattempted">*You have not attempted this question</div>`;
+  } else if (ua === q.answer) {
+    attemptNoteHtml = `<div class="sol-attempt-note note-correct">*You answered this question correctly (+1.00)</div>`;
+  } else {
+    attemptNoteHtml = `<div class="sol-attempt-note note-wrong">*Your answer is incorrect (-0.25)</div>`;
+  }
+
+  const expHtml = q.sol ? `
+    <div class="sol-explanation-card">
+      <div class="sol-exp-title">Solution &amp; Explanation:</div>
+      <div class="sol-exp-text">${q.sol}</div>
+    </div>
+  ` : '';
+
+  document.getElementById('solScrollBody').innerHTML = `
+    <div class="sol-q-heading">Question:</div>
+    ${qContentHtml}
+    ${optsStackHtml}
+    ${attemptNoteHtml}
+    ${expHtml}
+  `;
+  document.getElementById('solScrollBody').scrollTop = 0;
+  document.getElementById('solFooterCounter').textContent = `Question ${q.num} of ${QUESTIONS.length}`;
+
+  let cCnt = 0, wCnt = 0, sCnt = 0;
+  const palGrid = document.getElementById('solPaletteGrid');
+  palGrid.innerHTML = '';
+  QUESTIONS.forEach((item, i) => {
+    const ans = userAnswers[i];
+    let stClass = 'notvis';
+    if (ans === null) {
+      sCnt++;
+    } else if (ans === item.answer) {
+      cCnt++;
+      stClass = 'ans';
+    } else {
+      wCnt++;
+      stClass = 'notans';
+    }
+    const btn = document.createElement('button');
+    btn.className = `pal-btn pal-shape shape-${stClass} ${i === idx ? 'current' : ''}`;
+    btn.textContent = i + 1;
+    btn.onclick = () => renderSolutionQuestion(i);
+    palGrid.appendChild(btn);
+  });
+  document.getElementById('solCntCorrect').textContent = cCnt;
+  document.getElementById('solCntWrong').textContent = wCnt;
+  document.getElementById('solCntSkip').textContent = sCnt;
+}
+
+function submitTest(auto) {
+  if (!auto && !confirm('Submit Reasoning Section Test 06 and view your Overall Performance Summary?')) return;
+  clearInterval(timerInterval);
+  closeInstModal();
+  document.getElementById('viewInstBtn').style.display = 'none';
+  document.getElementById('examView').style.display = 'none';
+  document.getElementById('resultView').style.display = 'block';
+
+  let correct = 0, wrong = 0, skipped = 0;
+  QUESTIONS.forEach((q, i) => {
+    const ua = userAnswers[i];
+    if (ua === null) skipped++;
+    else if (ua === q.answer) correct++;
+    else wrong++;
+  });
+
+  const netScore = (correct * 1.0 - wrong * 0.25).toFixed(2);
+  const negDeducted = (wrong * 0.25).toFixed(2);
+  const attempted = correct + wrong;
+  const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(2) : '0.00';
+  const timeSpentSec = TOTAL_SECONDS - remainingSeconds;
+
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+
+  document.getElementById('resultContent').innerHTML = `
+    <div class="res-header-bar">
+      <div>
+        <div class="res-title">SBI / IBPS PO &amp; CLERK : Reasoning Section Test 06</div>
+        <div class="res-meta">Candidate: <strong>${aspirantName}</strong> &nbsp;|&nbsp; Attempted on ${dateStr} | ${timeStr} &nbsp;|&nbsp; Total Questions : 35 &nbsp;|&nbsp; Marks : 35 &nbsp;|&nbsp; Time : 20 mins</div>
+      </div>
+      <div class="res-actions">
+        <button class="btn-view-sol" onclick="openSolutionsViewer(0)">View Solutions &rarr;</button>
+        <button class="btn-reattempt" onclick="location.reload()">Re-Attempt</button>
+      </div>
+    </div>
+
+    <div class="res-body">
+      <div class="res-top-grid">
+        <div class="perf-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+            <div class="perf-heading" style="margin-bottom:0;">Overall Performance Summary</div>
+            <button class="btn-view-sol" style="padding:6px 14px; font-size:13px;" onclick="openSolutionsViewer(0)">Open Question-by-Question Solutions</button>
+          </div>
+          <div class="score-banner">
+            <div class="score-left">
+              <div class="score-ring">&#10003;</div>
+              <div>
+                <div class="score-main-num">${netScore} <span>| 35</span></div>
+                <div class="score-sub">Your Score (${aspirantName})</div>
+              </div>
+            </div>
+            <div class="neg-pill">Negative Marks: ${negDeducted}</div>
+          </div>
+
+          <div class="stat-cards-row">
+            <div class="stat-tile tile-yellow">
+              <div class="tile-icon" style="color:#d97706; border:2px solid #fbbf24;">&#9733;</div>
+              <div class="tile-val">${correct} <span>/ ${wrong}</span></div>
+              <div class="tile-lbl">Correct / Wrong</div>
+            </div>
+            <div class="stat-tile tile-pink">
+              <div class="tile-icon" style="color:#e11d48; border:2px solid #fda4af;">#</div>
+              <div class="tile-val">${attempted} <span>| 35</span></div>
+              <div class="tile-lbl">Attempted</div>
+            </div>
+            <div class="stat-tile tile-blue">
+              <div class="tile-icon" style="color:#2563eb; border:2px solid #93c5fd;">%</div>
+              <div class="tile-val">${accuracy} <span>| 100</span></div>
+              <div class="tile-lbl">Accuracy</div>
+            </div>
+            <div class="stat-tile tile-purple">
+              <div class="tile-icon" style="color:#7c3aed; border:2px solid #d8b4fe;">&#9201;</div>
+              <div class="tile-val">${formatHMS(timeSpentSec)} <span>| 00:20:00</span></div>
+              <div class="tile-lbl">Time Spent</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rate-card">
+          <svg width="92" height="82" viewBox="0 0 120 100" fill="none">
+            <rect x="34" y="10" width="52" height="78" rx="8" fill="#1e293b"/>
+            <rect x="39" y="17" width="42" height="62" rx="4" fill="#f8fafc"/>
+            <polygon points="60,26 64,35 74,36 67,43 69,52 60,47 51,52 53,43 46,36 56,35" fill="#e2e8f0"/>
+            <polygon points="88,44 93,54 104,56 96,64 98,75 88,69 78,75 80,64 72,56 83,54" fill="#facc15"/>
+          </svg>
+          <div style="font-size:16px; font-weight:700; color:#0f172a; margin-top:6px;">Rate this test</div>
+          <div style="font-size:12px; color:#64748b; margin-top:4px;">How was your experience with this test?</div>
+          <div class="emoji-row">
+            <button class="emoji-btn" title="Very Hard" onclick="setRating(this, 'Very Hard')">&#128543;</button>
+            <button class="emoji-btn" title="Challenging" onclick="setRating(this, 'Challenging')">&#128558;</button>
+            <button class="emoji-btn" title="Moderate" onclick="setRating(this, 'Moderate')">&#128528;</button>
+            <button class="emoji-btn" title="Good" onclick="setRating(this, 'Good')">&#128578;</button>
+            <button class="emoji-btn" title="Exam Level!" onclick="setRating(this, 'Exam Level!')">&#128516;</button>
+          </div>
+          <div id="rateFeedback" style="font-size:12px; color:#15803d; font-weight:600; margin-top:8px;"></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+</script>
+</body>
+</html>
