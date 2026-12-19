@@ -59,11 +59,61 @@
   .timer-pill.danger { background: #7f1d1d; border-color: #f87171; color: #fecaca; }
 
   .container { max-width: 1120px; margin: 22px auto 48px; padding: 0 16px; }
+
+  /* Instructions Screen */
+  .inst-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+  }
+  .inst-banner {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #fff;
+    padding: 24px 26px;
+  }
+  .inst-banner h1 { font-size: 24px; margin-bottom: 6px; }
+  .inst-banner p { color: #dbeafe; font-size: 14px; }
+  .inst-body { padding: 24px 26px; }
+  .meta-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 680px) { .meta-row { grid-template-columns: 1fr; } }
+  .meta-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .meta-box .lbl { font-size: 11.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+  .meta-box .val { font-size: 17px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+  .inst-list { padding-left: 20px; margin-bottom: 20px; color: #1e293b; font-size: 14.5px; }
+  .inst-list li { margin-bottom: 8px; }
+  .agree-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .agree-box input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); }
+
+  /* Exam Screen */
+  #examScreen { display: none; }
   .hero {
     background: linear-gradient(135deg, #0f172a, #1e3a8a);
     color: #fff;
     border-radius: 14px;
-    padding: 22px 24px;
+    padding: 20px 24px;
     margin-bottom: 20px;
     display: flex;
     flex-wrap: wrap;
@@ -71,19 +121,20 @@
     align-items: center;
     gap: 16px;
   }
-  .hero h1 { font-size: 22px; margin-bottom: 4px; }
+  .hero h1 { font-size: 21px; margin-bottom: 4px; }
   .hero p { color: #dbeafe; font-size: 14px; }
   .controls { display: flex; flex-wrap: wrap; gap: 8px; }
   .btn {
     border: none;
     border-radius: 8px;
-    padding: 9px 14px;
+    padding: 10px 16px;
     font-weight: 700;
-    font-size: 13.5px;
+    font-size: 14px;
     cursor: pointer;
     transition: transform 0.05s ease, opacity 0.15s ease;
   }
-  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
   .btn-primary { background: #facc15; color: #0f172a; }
   .btn-secondary { background: #e2e8f0; color: #0f172a; }
   .btn-success { background: #16a34a; color: #fff; }
@@ -201,119 +252,188 @@
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div>
-        <h1>Practice Set 82 — Parallel Row Seating Arrangement</h1>
-        <p>Challenge: Arrange all 12 persons and answer 3 questions within <strong>3.5 minutes (210s)</strong> before the YouTube step-by-step explanation.</p>
+    <!-- STEP 1: INSTRUCTIONS GATE -->
+    <section id="instScreen" class="inst-card">
+      <div class="inst-banner">
+        <h1>Instructions — Practice Set 82 (Parallel Row Seating)</h1>
+        <p>Read the rules below first. The 3.5-minute countdown starts only after you click <strong>I am ready to begin</strong>.</p>
       </div>
-      <div class="controls">
-        <button class="btn btn-primary" id="langBtn" onclick="toggleLang()">हिन्दी / English</button>
-        <button class="btn btn-ghost" onclick="resetQuiz()">Reset Timer</button>
+      <div class="inst-body">
+        <div class="meta-row">
+          <div class="meta-box">
+            <div class="lbl">Questions</div>
+            <div class="val">3 MCQs (1 Puzzle)</div>
+          </div>
+          <div class="meta-box">
+            <div class="lbl">Time Limit</div>
+            <div class="val">03:30 (3.5 Minutes)</div>
+          </div>
+          <div class="meta-box">
+            <div class="lbl">Difficulty</div>
+            <div class="val">Moderate (Prelims)</div>
+          </div>
+        </div>
+
+        <ol class="inst-list">
+          <li><strong>Row 1 (6 persons)</strong> faces <strong>South</strong>; <strong>Row 2 (6 persons)</strong> faces <strong>North</strong>, directly facing each other.</li>
+          <li>Keep a rough sheet and pen ready. Use the <strong>हिन्दी / English</strong> toggle anytime during the attempt.</li>
+          <li>The timer begins immediately when you click <strong>I am ready to begin</strong> and auto-submits at <strong>00:00</strong>.</li>
+          <li>After submitting, you will see your score, the arranged seating diagram, and step-by-step question explanations.</li>
+        </ol>
+
+        <label class="agree-box">
+          <input type="checkbox" id="readyCheck" onchange="syncReadyBtn()">
+          <span>I have read the instructions and am ready to attempt Practice Set 82 within 3.5 minutes.</span>
+        </label>
+
+        <div class="controls">
+          <button type="button" id="beginBtn" class="btn btn-success" disabled onclick="startQuiz()">I am ready to begin</button>
+          <button type="button" class="btn btn-primary" onclick="toggleLang()">हिन्दी / English Preview</button>
+        </div>
       </div>
     </section>
 
-    <div class="grid">
-      <section class="card">
-        <div class="card-head">
-          <h2 id="puzzleHeading">Puzzle Directions (SET-82/500)</h2>
-          <span class="badge">Moderate &bull; 3.5 Min</span>
+    <!-- STEP 2: ACTIVE QUIZ -->
+    <section id="examScreen">
+      <div class="hero">
+        <div>
+          <h1>Practice Set 82 — Parallel Row Seating Arrangement</h1>
+          <p>Challenge: Arrange all 12 persons and answer 3 questions within <strong>3.5 minutes (210s)</strong> before the YouTube explanation.</p>
         </div>
-        <div id="puzzleEn" class="puzzle-text">
-          <p>Twelve persons <strong>A, B, C, D, E, F, P, Q, R, S, T, and U</strong> are sitting equidistant from each other in two parallel rows such that six persons each in both rows. <strong>A, B, C, D, E, and F</strong> sit in <strong>Row 1</strong> and all face <strong>South</strong>; <strong>P, Q, R, S, T, and U</strong> sit in <strong>Row 2</strong> and all face <strong>North</strong>. Persons in Row 1 face those in Row 2.</p>
-          <p>Only two persons sit between E and D, who does not face the immediate neighbor of P. T does not sit near Q but sits opposite to the immediate neighbor of B. Only one person sits between F and the one who faces S. T does not face the immediate neighbor of C. Only two persons sit to the right of F, who sits third to the right of the person who faces the immediate neighbor of P. Only two persons sit between Q and P. Only one person sits between the one who faces Q and the one who faces R. Only one person sits between the one who faces R and C. The number of persons sitting between C and A is the same as between S and P. No one sits between A and B.</p>
+        <div class="controls">
+          <button class="btn btn-primary" onclick="toggleLang()">हिन्दी / English</button>
+          <button class="btn btn-ghost" onclick="backToInstructions()">Instructions</button>
+          <button class="btn btn-ghost" onclick="resetQuiz()">Reset Timer</button>
         </div>
-        <div id="puzzleHi" class="puzzle-text" style="display:none;">
-          <p>बारह व्यक्ति <strong>A, B, C, D, E, F, P, Q, R, S, T और U</strong> दो समानांतर पंक्तियों में एक-दूसरे से समान दूरी पर बैठे हैं। <strong>A, B, C, D, E और F</strong> <strong>पंक्ति 1</strong> में दक्षिण दिशा की ओर उन्मुख होकर बैठे हैं; <strong>P, Q, R, S, T और U</strong> <strong>पंक्ति 2</strong> में उत्तर दिशा की ओर उन्मुख होकर बैठे हैं।</p>
-          <p>E और D के बीच केवल दो व्यक्ति बैठे हैं तथा D, P के निकटतम पड़ोसी की ओर उन्मुख नहीं है। T, Q के निकट नहीं बैठा है, लेकिन B के निकटतम पड़ोसी के विपरीत बैठा है। F और S की ओर उन्मुख व्यक्ति के बीच केवल एक व्यक्ति बैठा है। T, C के निकटतम पड़ोसी की ओर उन्मुख नहीं है। F के दाईं ओर केवल दो व्यक्ति बैठे हैं तथा F, P के निकटतम पड़ोसी की ओर उन्मुख व्यक्ति के दाईं ओर तीसरे स्थान पर बैठा है। Q और P के बीच केवल दो व्यक्ति बैठे हैं। Q और R की ओर उन्मुख व्यक्तियों के बीच केवल एक व्यक्ति बैठा है। R की ओर उन्मुख व्यक्ति और C के बीच केवल एक व्यक्ति बैठा है। C और A के बीच बैठे व्यक्तियों की संख्या, S और P के बीच बैठे व्यक्तियों की संख्या के बराबर है। A और B के बीच कोई नहीं बैठा है।</p>
-        </div>
-      </section>
+      </div>
 
-      <section class="card">
-        <div class="card-head">
-          <h2>Answer Questions (3)</h2>
-          <span class="badge" id="answeredCount">0 / 3 Answered</span>
-        </div>
+      <div class="grid">
+        <section class="card">
+          <div class="card-head">
+            <h2>Puzzle Directions (SET-82/500)</h2>
+            <span class="badge">Moderate &bull; 3.5 Min</span>
+          </div>
+          <div id="puzzleEn" class="puzzle-text">
+            <p>Twelve persons <strong>A, B, C, D, E, F, P, Q, R, S, T, and U</strong> are sitting equidistant from each other in two parallel rows such that six persons each in both rows. <strong>A, B, C, D, E, and F</strong> sit in <strong>Row 1</strong> and all face <strong>South</strong>; <strong>P, Q, R, S, T, and U</strong> sit in <strong>Row 2</strong> and all face <strong>North</strong>. Persons in Row 1 face those in Row 2.</p>
+            <p>Only two persons sit between E and D, who does not face the immediate neighbor of P. T does not sit near Q but sits opposite to the immediate neighbor of B. Only one person sits between F and the one who faces S. T does not face the immediate neighbor of C. Only two persons sit to the right of F, who sits third to the right of the person who faces the immediate neighbor of P. Only two persons sit between Q and P. Only one person sits between the one who faces Q and the one who faces R. Only one person sits between the one who faces R and C. The number of persons sitting between C and A is the same as between S and P. No one sits between A and B.</p>
+          </div>
+          <div id="puzzleHi" class="puzzle-text" style="display:none;">
+            <p>बारह व्यक्ति <strong>A, B, C, D, E, F, P, Q, R, S, T और U</strong> दो समानांतर पंक्तियों में एक-दूसरे से समान दूरी पर बैठे हैं। <strong>A, B, C, D, E और F</strong> <strong>पंक्ति 1</strong> में दक्षिण दिशा की ओर उन्मुख होकर बैठे हैं; <strong>P, Q, R, S, T और U</strong> <strong>पंक्ति 2</strong> में उत्तर दिशा की ओर उन्मुख होकर बैठे हैं।</p>
+            <p>E और D के बीच केवल दो व्यक्ति बैठे हैं तथा D, P के निकटतम पड़ोसी की ओर उन्मुख नहीं है। T, Q के निकट नहीं बैठा है, लेकिन B के निकटतम पड़ोसी के विपरीत बैठा है। F और S की ओर उन्मुख व्यक्ति के बीच केवल एक व्यक्ति बैठा है। T, C के निकटतम पड़ोसी की ओर उन्मुख नहीं है। F के दाईं ओर केवल दो व्यक्ति बैठे हैं तथा F, P के निकटतम पड़ोसी की ओर उन्मुख व्यक्ति के दाईं ओर तीसरे स्थान पर बैठा है। Q और P के बीच केवल दो व्यक्ति बैठे हैं। Q और R की ओर उन्मुख व्यक्तियों के बीच केवल एक व्यक्ति बैठा है। R की ओर उन्मुख व्यक्ति और C के बीच केवल एक व्यक्ति बैठा है। C और A के बीच बैठे व्यक्तियों की संख्या, S और P के बीच बैठे व्यक्तियों की संख्या के बराबर है। A और B के बीच कोई नहीं बैठा है।</p>
+          </div>
+        </section>
 
-        <form id="quizForm" onsubmit="event.preventDefault(); submitQuiz();">
-          <div class="q-block" data-q="q1">
-            <div class="q-title" id="q1Title">Q1. Who sits opposite to the person who sits second to the right of U?</div>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="q1" value="A"> A</label>
-              <label class="opt"><input type="radio" name="q1" value="B"> B</label>
-              <label class="opt"><input type="radio" name="q1" value="C"> C</label>
-              <label class="opt"><input type="radio" name="q1" value="E"> E</label>
+        <section class="card">
+          <div class="card-head">
+            <h2>Answer Questions (3)</h2>
+            <span class="badge" id="answeredCount">0 / 3 Answered</span>
+          </div>
+
+          <form id="quizForm" onsubmit="event.preventDefault(); submitQuiz();">
+            <div class="q-block" data-q="q1">
+              <div class="q-title" id="q1Title">Q1. Who sits opposite to the person who sits second to the right of U?</div>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="q1" value="A"> A</label>
+                <label class="opt"><input type="radio" name="q1" value="B"> B</label>
+                <label class="opt"><input type="radio" name="q1" value="C"> C</label>
+                <label class="opt"><input type="radio" name="q1" value="E"> E</label>
+              </div>
+            </div>
+
+            <div class="q-block" data-q="q2">
+              <div class="q-title" id="q2Title">Q2. How many persons sit between E and the person who faces Q?</div>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="q2" value="0"> None / कोई नहीं</label>
+                <label class="opt"><input type="radio" name="q2" value="1"> One / एक</label>
+                <label class="opt"><input type="radio" name="q2" value="2"> Two / दो</label>
+                <label class="opt"><input type="radio" name="q2" value="3"> Three / तीन</label>
+              </div>
+            </div>
+
+            <div class="q-block" data-q="q3">
+              <div class="q-title" id="q3Title">Q3. Four of the following five are alike in a certain way; which one does NOT belong to that group?</div>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="q3" value="D"> D</label>
+                <label class="opt"><input type="radio" name="q3" value="A"> A</label>
+                <label class="opt"><input type="radio" name="q3" value="S"> S</label>
+                <label class="opt"><input type="radio" name="q3" value="R"> R</label>
+              </div>
+            </div>
+
+            <div class="controls">
+              <button type="submit" class="btn btn-success">Submit &amp; View Solution</button>
+              <button type="button" class="btn btn-secondary" onclick="clearAnswers()">Clear</button>
+            </div>
+          </form>
+
+          <div id="resultBox" class="result-box">
+            <div class="score-line" id="scoreLine"></div>
+            <div class="row-lbl">Row 1 — Facing South (Left &rarr; Right)</div>
+            <div class="sol-grid">
+              <div class="cell">D &darr;</div><div class="cell">C &darr;</div><div class="cell">F &darr;</div>
+              <div class="cell">E &darr;</div><div class="cell">B &darr;</div><div class="cell">A &darr;</div>
+            </div>
+            <div class="row-lbl">Row 2 — Facing North (Left &rarr; Right)</div>
+            <div class="sol-grid">
+              <div class="cell">S &uarr;</div><div class="cell">Q &uarr;</div><div class="cell">U &uarr;</div>
+              <div class="cell">R &uarr;</div><div class="cell">P &uarr;</div><div class="cell">T &uarr;</div>
+            </div>
+            <ul class="exp-list">
+              <li><strong>Q1 &rarr; B:</strong> U is 3rd from left in Row 2 (North); 2nd to U&apos;s right is P (5th), opposite to B in Row 1.</li>
+              <li><strong>Q2 &rarr; One (F):</strong> Q (2nd in Row 2) faces C (2nd in Row 1); E is 4th in Row 1, leaving F between them.</li>
+              <li><strong>Q3 &rarr; R:</strong> D, A, S, and T sit at the extreme ends of the rows, whereas R sits in the middle.</li>
+            </ul>
+            <div class="share-row">
+              <input id="shareUrl" type="text" readonly value="https://bankstudy1996.github.io/bank-study-mocks_Reasoning/set-82-parallel-row-quiz.html">
+              <button type="button" class="btn btn-primary" onclick="copyUrl()">Copy YouTube Link</button>
             </div>
           </div>
-
-          <div class="q-block" data-q="q2">
-            <div class="q-title" id="q2Title">Q2. How many persons sit between E and the person who faces Q?</div>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="q2" value="0"> None / कोई नहीं</label>
-              <label class="opt"><input type="radio" name="q2" value="1"> One / एक</label>
-              <label class="opt"><input type="radio" name="q2" value="2"> Two / दो</label>
-              <label class="opt"><input type="radio" name="q2" value="3"> Three / तीन</label>
-            </div>
-          </div>
-
-          <div class="q-block" data-q="q3">
-            <div class="q-title" id="q3Title">Q3. Four of the following five are alike in a certain way; which one does NOT belong to that group?</div>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="q3" value="D"> D</label>
-              <label class="opt"><input type="radio" name="q3" value="A"> A</label>
-              <label class="opt"><input type="radio" name="q3" value="S"> S</label>
-              <label class="opt"><input type="radio" name="q3" value="R"> R</label>
-            </div>
-          </div>
-
-          <div class="controls">
-            <button type="submit" class="btn btn-success">Submit &amp; View Solution</button>
-            <button type="button" class="btn btn-secondary" onclick="clearAnswers()">Clear</button>
-          </div>
-        </form>
-
-        <div id="resultBox" class="result-box">
-          <div class="score-line" id="scoreLine"></div>
-          <div class="row-lbl">Row 1 — Facing South (Left &rarr; Right)</div>
-          <div class="sol-grid">
-            <div class="cell">D &darr;</div><div class="cell">C &darr;</div><div class="cell">F &darr;</div>
-            <div class="cell">E &darr;</div><div class="cell">B &darr;</div><div class="cell">A &darr;</div>
-          </div>
-          <div class="row-lbl">Row 2 — Facing North (Left &rarr; Right)</div>
-          <div class="sol-grid">
-            <div class="cell">S &uarr;</div><div class="cell">Q &uarr;</div><div class="cell">U &uarr;</div>
-            <div class="cell">R &uarr;</div><div class="cell">P &uarr;</div><div class="cell">T &uarr;</div>
-          </div>
-          <ul class="exp-list">
-            <li><strong>Q1 &rarr; B:</strong> U is 3rd from left in Row 2 (North); 2nd to U&apos;s right is P (5th), opposite to B in Row 1.</li>
-            <li><strong>Q2 &rarr; One (F):</strong> Q (2nd in Row 2) faces C (2nd in Row 1); E is 4th in Row 1, leaving F between them.</li>
-            <li><strong>Q3 &rarr; R:</strong> D, A, S, and T sit at the extreme ends of the rows, whereas R sits in the middle.</li>
-          </ul>
-          <div class="share-row">
-            <input id="shareUrl" type="text" readonly value="https://bankstudy1996.github.io/bank-study-mocks_Reasoning/set-82-parallel-row-quiz.html">
-            <button type="button" class="btn btn-primary" onclick="copyUrl()">Copy YouTube Link</button>
-          </div>
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </section>
   </main>
 
   <script>
     const TOTAL = 210; // 3.5 minutes
     let left = TOTAL;
+    let started = false;
     let submitted = false;
     let langHi = false;
+    let timerId = null;
     const KEY = { q1: "B", q2: "1", q3: "R" };
-
     const timerEl = document.getElementById("timer");
-    const interval = setInterval(() => {
-      if (submitted) return;
-      left = Math.max(0, left - 1);
-      const m = String(Math.floor(left / 60)).padStart(2, "0");
-      const s = String(left % 60).padStart(2, "0");
-      timerEl.textContent = `${m}:${s}`;
-      if (left <= 30) timerEl.classList.add("danger");
-      if (left === 0) submitQuiz(true);
-    }, 1000);
+
+    function syncReadyBtn() {
+      document.getElementById("beginBtn").disabled = !document.getElementById("readyCheck").checked;
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (!started || submitted) return;
+        left = Math.max(0, left - 1);
+        const m = String(Math.floor(left / 60)).padStart(2, "0");
+        const s = String(left % 60).padStart(2, "0");
+        timerEl.textContent = `${m}:${s}`;
+        if (left <= 30) timerEl.classList.add("danger");
+        if (left === 0) submitQuiz(true);
+      }, 1000);
+    }
+
+    function startQuiz() {
+      started = true;
+      submitted = false;
+      document.getElementById("instScreen").style.display = "none";
+      document.getElementById("examScreen").style.display = "block";
+      startTimer();
+    }
+
+    function backToInstructions() {
+      started = false;
+      clearInterval(timerId);
+      document.getElementById("examScreen").style.display = "none";
+      document.getElementById("instScreen").style.display = "block";
+    }
 
     document.getElementById("quizForm").addEventListener("change", () => {
       let c = 0;
@@ -340,6 +460,8 @@
 
     function submitQuiz(auto = false) {
       submitted = true;
+      started = false;
+      clearInterval(timerId);
       let score = 0;
       ["q1", "q2", "q3"].forEach(k => {
         const block = document.querySelector(`.q-block[data-q="${k}"]`);
@@ -371,8 +493,10 @@
     function resetQuiz() {
       clearAnswers();
       left = TOTAL;
+      started = true;
       timerEl.classList.remove("danger");
       timerEl.textContent = "03:30";
+      startTimer();
     }
 
     function copyUrl() {
