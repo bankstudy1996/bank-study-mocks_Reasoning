@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Set 83 Quiz — Stack Arrangement | BANK STUDY</title>
   <style>
     :root {
@@ -18,46 +18,70 @@
       --border: #334155;
     }
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      line-height: 1.55;
     }
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 18px;
-      background: rgba(11, 18, 32, 0.95);
+      z-index: 30;
+      background: rgba(11, 18, 32, 0.97);
       border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
     }
-    .brand { font-weight: 700; font-size: 1rem; color: var(--accent); }
-    .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 6px;
+      align-items: center;
+    }
     .timer {
       font-variant-numeric: tabular-nums;
       font-weight: 700;
-      padding: 6px 12px;
+      font-size: 0.88rem;
+      padding: 6px 10px;
       border-radius: 8px;
       background: #172554;
       border: 1px solid var(--accent-2);
       color: #e0f2fe;
+      text-align: center;
     }
-    .timer.warn { background: #450a0a; border-color: var(--bad); color: #fecaca; }
+    .timer.warn {
+      background: #450a0a;
+      border-color: var(--bad);
+      color: #fecaca;
+    }
     button {
       cursor: pointer;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 7px 12px;
+      padding: 7px 10px;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.82rem;
+      white-space: nowrap;
     }
     button.primary {
       background: var(--accent);
@@ -65,64 +89,96 @@
       font-weight: 700;
       border-color: var(--accent);
     }
-    .wrap { max-width: 920px; margin: 20px auto; padding: 0 16px 40px; }
+    .wrap {
+      max-width: 920px;
+      margin: 12px auto 32px;
+      padding: 0 12px;
+    }
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
-    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; }
-    .lang-block { display: none; }
+    .meta {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+    .lang-block { display: none; font-size: 0.94rem; }
     .lang-block.active { display: block; }
+    .lang-block p { margin: 0; }
     .q-card {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
     }
-    .q-title { font-weight: 600; margin-bottom: 10px; }
+    .q-card:last-child { margin-bottom: 0; }
+    .q-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
     .opts { display: grid; gap: 8px; }
     .opt {
       display: flex;
       gap: 10px;
       align-items: center;
-      padding: 9px 12px;
+      min-height: 44px;
+      padding: 8px 11px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--card);
+      font-size: 0.92rem;
       cursor: pointer;
     }
-    .opt input { margin: 0; accent-color: var(--accent); }
-    .opt.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.14); }
-    .opt.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.14); }
+    .opt input {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+    .opt.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.16); }
+    .opt.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.16); }
     .result-box {
       display: none;
-      padding: 16px;
+      padding: 14px;
       border-radius: 12px;
       background: #052e16;
       border: 1px solid var(--ok);
-      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+    @media (min-width: 640px) {
+      .topbar-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .controls { display: flex; gap: 8px; }
+      .panel { padding: 18px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">BANK STUDY • SET-83/500 (Stack Arrangement)</div>
-    <div class="controls">
-      <button type="button" id="langBtn">हिंदी / English</button>
-      <div class="timer" id="timer">03:00</div>
-      <button type="button" class="primary" id="submitBtn">Submit Quiz</button>
-      <button type="button" id="resetBtn">Reset</button>
+    <div class="topbar-inner">
+      <div class="brand">BANK STUDY • SET-83/500</div>
+      <div class="controls">
+        <button type="button" id="langBtn">HI / EN</button>
+        <div class="timer" id="timer">03:00</div>
+        <button type="button" class="primary" id="submitBtn">Submit</button>
+        <button type="button" id="resetBtn">Reset</button>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="panel">
-      <div class="meta">Time Limit: 3 Minutes • 3 Easy Questions • 5 Options Each</div>
-
+      <div class="meta">3 Min Timer • 3 Easy Qs • 5 Options</div>
       <div class="lang-block active" id="enBlock">
         <p>
           Five books — H, I, J, K and L are placed one above another in a stack, but not necessarily in the same order.
@@ -134,7 +190,6 @@
           The sum of the number of pages in Book L and Book J is equal to the number of pages in Book H.
         </p>
       </div>
-
       <div class="lang-block" id="hiBlock">
         <p>
           पाँच पुस्तकें — H, I, J, K और L एक स्टैक में एक के ऊपर एक करके रखी गई हैं, लेकिन जरूरी नहीं कि इसी क्रम में रखी गई हों।
@@ -263,7 +318,7 @@
       resultBox.innerHTML = `
         <strong>${auto ? "Time Up! Auto-Submitted" : "Quiz Submitted"}</strong><br />
         Score: <strong>${score} / ${QUESTIONS.length}</strong><br />
-        Final Stack (Top → Bottom): L (37), I (23), H (93), K (35), J (56)
+        Order (Top → Bottom): L (37), I (23), H (93), K (35), J (56)
       `;
     }
 
@@ -275,7 +330,6 @@
     });
 
     document.getElementById("submitBtn").addEventListener("click", () => submitQuiz(false));
-
     document.getElementById("resetBtn").addEventListener("click", () => {
       submitted = false;
       secondsLeft = 180;
