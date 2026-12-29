@@ -28,6 +28,110 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
       line-height: 1.55;
     }
+
+    /* Stopper / Intro Screen */
+    .stopper {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+      background: radial-gradient(circle at top, #1e293b 0%, #0b1220 75%);
+    }
+    .stopper-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .stopper-card h1 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+    }
+    .stopper-sub {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .info-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .info-box strong { display: block; font-size: 0.98rem; color: var(--accent-2); }
+    .info-box span { font-size: 0.75rem; color: var(--muted); }
+    .lang-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .lang-picker {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .lang-choice {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-choice.active {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+    }
+    .rules {
+      margin: 0 0 18px;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+    }
+    .rules li { margin-bottom: 6px; }
+    .start-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Quiz Screen */
+    .quiz-shell { display: none; }
+    .quiz-shell.active { display: block; }
     .topbar {
       position: sticky;
       top: 0;
@@ -53,7 +157,7 @@
     }
     .controls {
       display: grid;
-      grid-template-columns: 1fr auto auto auto;
+      grid-template-columns: auto 1fr auto auto;
       gap: 6px;
       align-items: center;
     }
@@ -73,7 +177,7 @@
       border-color: var(--bad);
       color: #fecaca;
     }
-    button {
+    button.tool-btn {
       cursor: pointer;
       border: 1px solid var(--border);
       background: var(--card);
@@ -83,7 +187,7 @@
       font-size: 0.82rem;
       white-space: nowrap;
     }
-    button.primary {
+    button.tool-btn.primary {
       background: var(--accent);
       color: #0f172a;
       font-weight: 700;
@@ -117,11 +221,7 @@
       margin-bottom: 12px;
     }
     .q-card:last-child { margin-bottom: 0; }
-    .q-title {
-      font-weight: 600;
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-    }
+    .q-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 10px; }
     .opts { display: grid; gap: 8px; }
     .opt {
       display: flex;
@@ -164,48 +264,82 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">BANK STUDY • SET-83/500</div>
-      <div class="controls">
-        <button type="button" id="langBtn">HI / EN</button>
-        <div class="timer" id="timer">03:00</div>
-        <button type="button" class="primary" id="submitBtn">Submit</button>
-        <button type="button" id="resetBtn">Reset</button>
+  <!-- Stopper / Pre-Test Screen -->
+  <section class="stopper" id="stopperScreen">
+    <div class="stopper-card">
+      <div class="badge">BANK STUDY • SET-83/500</div>
+      <h1>Stack Arrangement Based Puzzle</h1>
+      <p class="stopper-sub" id="stopperSub">
+        Choose your language and read the instructions before starting.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box"><strong>03:00</strong><span>Time Limit</span></div>
+        <div class="info-box"><strong>3 Qs</strong><span>Easy Level</span></div>
+        <div class="info-box"><strong>5 Opts</strong><span>A to E</span></div>
       </div>
+
+      <span class="lang-label" id="langLabel">Select Language / भाषा चुनें</span>
+      <div class="lang-picker">
+        <button type="button" class="lang-choice" id="pickHi">हिंदी</button>
+        <button type="button" class="lang-choice active" id="pickEn">English</button>
+      </div>
+
+      <ul class="rules" id="rulesList">
+        <li>Timer starts only after you click <strong>I am ready to begin</strong>.</li>
+        <li>At 00:00, the quiz auto-submits.</li>
+        <li>Keep a pen and rough sheet ready for the 5-book stack.</li>
+      </ul>
+
+      <button type="button" class="start-btn" id="readyBtn">I am ready to begin</button>
     </div>
-  </header>
+  </section>
 
-  <main class="wrap">
-    <section class="panel">
-      <div class="meta">3 Min Timer • 3 Easy Qs • 5 Options</div>
-      <div class="lang-block active" id="enBlock">
-        <p>
-          Five books — H, I, J, K and L are placed one above another in a stack, but not necessarily in the same order.
-          Each book contains a different number of pages: 23, 35, 37, 56 and 93.
-          Book L contains an odd number of pages and is placed two books above Book H which is placed immediately above the book which contains 35 pages.
-          The number of books placed above Book L is one less than the number of books placed below Book K.
-          Book I is placed above Book H and contains prime number of pages.
-          Book L doesn't contain 93 pages.
-          The sum of the number of pages in Book L and Book J is equal to the number of pages in Book H.
-        </p>
+  <!-- Active Quiz Shell -->
+  <div class="quiz-shell" id="quizShell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">BANK STUDY • SET-83/500</div>
+        <div class="controls">
+          <button type="button" class="tool-btn" id="backIntroBtn">Intro</button>
+          <div class="timer" id="timer">03:00</div>
+          <button type="button" class="tool-btn primary" id="submitBtn">Submit</button>
+          <button type="button" class="tool-btn" id="resetBtn">Reset</button>
+        </div>
       </div>
-      <div class="lang-block" id="hiBlock">
-        <p>
-          पाँच पुस्तकें — H, I, J, K और L एक स्टैक में एक के ऊपर एक करके रखी गई हैं, लेकिन जरूरी नहीं कि इसी क्रम में रखी गई हों।
-          प्रत्येक पुस्तक में पृष्ठों की अलग-अलग संख्या जैसे 23, 35, 37, 56 और 93 है।
-          पुस्तक L में विषम संख्या में पृष्ठ हैं और इसे पुस्तक H से दो पुस्तक ऊपर रखा गया है तथा पुस्तक H को उस पुस्तक के ठीक ऊपर रखा गया है जिसमें 35 पृष्ठ हैं।
-          पुस्तक L के ऊपर रखी गई पुस्तकों की संख्या, पुस्तक K के नीचे रखी गई पुस्तकों की संख्या से एक कम है।
-          पुस्तक I को पुस्तक H के ऊपर रखा गया है और इसमें अभाज्य संख्या में पृष्ठ हैं।
-          पुस्तक L में 93 पृष्ठ नहीं हैं।
-          पुस्तक L और पुस्तक J के पृष्ठों की संख्या का योग, पुस्तक H के पृष्ठों की संख्या के बराबर है।
-        </p>
-      </div>
-    </section>
+    </header>
 
-    <form id="quizForm" class="panel"></form>
-    <div class="result-box" id="resultBox"></div>
-  </main>
+    <main class="wrap">
+      <section class="panel">
+        <div class="meta">3 Min Timer • 3 Easy Qs • 5 Options</div>
+        <div class="lang-block active" id="enBlock">
+          <p>
+            Five books — H, I, J, K and L are placed one above another in a stack, but not necessarily in the same order.
+            Each book contains a different number of pages: 23, 35, 37, 56 and 93.
+            Book L contains an odd number of pages and is placed two books above Book H which is placed immediately above the book which contains 35 pages.
+            The number of books placed above Book L is one less than the number of books placed below Book K.
+            Book I is placed above Book H and contains prime number of pages.
+            Book L doesn't contain 93 pages.
+            The sum of the number of pages in Book L and Book J is equal to the number of pages in Book H.
+          </p>
+        </div>
+        <div class="lang-block" id="hiBlock">
+          <p>
+            पाँच पुस्तकें — H, I, J, K और L एक स्टैक में एक के ऊपर एक करके रखी गई हैं, लेकिन जरूरी नहीं कि इसी क्रम में रखी गई हों।
+            प्रत्येक पुस्तक में पृष्ठों की अलग-अलग संख्या जैसे 23, 35, 37, 56 और 93 है।
+            पुस्तक L में विषम संख्या में पृष्ठ हैं और इसे पुस्तक H से दो पुस्तक ऊपर रखा गया है तथा पुस्तक H को उस पुस्तक के ठीक ऊपर रखा गया है जिसमें 35 पृष्ठ हैं।
+            पुस्तक L के ऊपर रखी गई पुस्तकों की संख्या, पुस्तक K के नीचे रखी गई पुस्तकों की संख्या से एक कम है।
+            पुस्तक I को पुस्तक H के ऊपर रखा गया है और इसमें अभाज्य संख्या में पृष्ठ हैं।
+            पुस्तक L में 93 पृष्ठ नहीं हैं।
+            पुस्तक L और पुस्तक J के पृष्ठों की संख्या का योग, पुस्तक H के पृष्ठों की संख्या के बराबर है।
+          </p>
+        </div>
+      </section>
+
+      <form id="quizForm" class="panel"></form>
+      <div class="result-box" id="resultBox"></div>
+    </main>
+  </div>
 
   <script>
     const QUESTIONS = [
@@ -237,9 +371,39 @@
     let submitted = false;
     let timerId = null;
 
+    const stopperScreen = document.getElementById("stopperScreen");
+    const quizShell = document.getElementById("quizShell");
+    const pickHi = document.getElementById("pickHi");
+    const pickEn = document.getElementById("pickEn");
+    const readyBtn = document.getElementById("readyBtn");
+    const stopperSub = document.getElementById("stopperSub");
+    const rulesList = document.getElementById("rulesList");
     const form = document.getElementById("quizForm");
     const timerEl = document.getElementById("timer");
     const resultBox = document.getElementById("resultBox");
+
+    function applyLanguageUI() {
+      const isHi = lang === "hi";
+      pickHi.classList.toggle("active", isHi);
+      pickEn.classList.toggle("active", !isHi);
+      document.getElementById("enBlock").classList.toggle("active", !isHi);
+      document.getElementById("hiBlock").classList.toggle("active", isHi);
+
+      stopperSub.textContent = isHi
+        ? "शुरू करने से पहले अपनी भाषा चुनें और निर्देश पढ़ें।"
+        : "Choose your language and read the instructions before starting.";
+
+      rulesList.innerHTML = isHi
+        ? `<li><strong>I am ready to begin</strong> दबाने के बाद ही 3 मिनट का टाइमर शुरू होगा।</li>
+           <li>समय समाप्त होने पर टेस्ट अपने आप सबमिट हो जाएगा।</li>
+           <li>5 पुस्तकों के स्टैक के लिए पेन और रफ़ शीट तैयार रखें।</li>`
+        : `<li>Timer starts only after you click <strong>I am ready to begin</strong>.</li>
+           <li>At 00:00, the quiz auto-submits.</li>
+           <li>Keep a pen and rough sheet ready for the 5-book stack.</li>`;
+
+      readyBtn.textContent = isHi ? "I am ready to begin (शुरू करें)" : "I am ready to begin";
+      renderQuestions();
+    }
 
     function renderQuestions() {
       const saved = {};
@@ -322,26 +486,39 @@
       `;
     }
 
-    document.getElementById("langBtn").addEventListener("click", () => {
-      lang = lang === "en" ? "hi" : "en";
-      document.getElementById("enBlock").classList.toggle("active", lang === "en");
-      document.getElementById("hiBlock").classList.toggle("active", lang === "hi");
-      renderQuestions();
-    });
-
-    document.getElementById("submitBtn").addEventListener("click", () => submitQuiz(false));
-    document.getElementById("resetBtn").addEventListener("click", () => {
+    function resetQuiz() {
       submitted = false;
       secondsLeft = 180;
       resultBox.style.display = "none";
       updateTimerDisplay();
       renderQuestions();
+    }
+
+    pickHi.addEventListener("click", () => { lang = "hi"; applyLanguageUI(); });
+    pickEn.addEventListener("click", () => { lang = "en"; applyLanguageUI(); });
+
+    readyBtn.addEventListener("click", () => {
+      stopperScreen.style.display = "none";
+      quizShell.classList.add("active");
+      updateTimerDisplay();
+      renderQuestions();
+      if (!submitted) startTimer();
+    });
+
+    document.getElementById("backIntroBtn").addEventListener("click", () => {
+      clearInterval(timerId);
+      quizShell.classList.remove("active");
+      stopperScreen.style.display = "flex";
+    });
+
+    document.getElementById("submitBtn").addEventListener("click", () => submitQuiz(false));
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      resetQuiz();
       startTimer();
     });
 
     updateTimerDisplay();
-    renderQuestions();
-    startTimer();
+    applyLanguageUI();
   </script>
 </body>
 </html>
