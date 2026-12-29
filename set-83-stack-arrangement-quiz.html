@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Set 83 Quiz — Stack Arrangement | BANK STUDY</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(11, 18, 32, 0.95);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; font-size: 1rem; color: var(--accent); }
+    .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #172554;
+      border: 1px solid var(--accent-2);
+      color: #e0f2fe;
+    }
+    .timer.warn { background: #450a0a; border-color: var(--bad); color: #fecaca; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      border-color: var(--accent);
+    }
+    .wrap { max-width: 920px; margin: 20px auto; padding: 0 16px 40px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; }
+    .lang-block { display: none; }
+    .lang-block.active { display: block; }
+    .q-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .q-title { font-weight: 600; margin-bottom: 10px; }
+    .opts { display: grid; gap: 8px; }
+    .opt {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+    }
+    .opt input { margin: 0; accent-color: var(--accent); }
+    .opt.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.14); }
+    .opt.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.14); }
+    .result-box {
+      display: none;
+      padding: 16px;
+      border-radius: 12px;
+      background: #052e16;
+      border: 1px solid var(--ok);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">BANK STUDY • SET-83/500 (Stack Arrangement)</div>
+    <div class="controls">
+      <button type="button" id="langBtn">हिंदी / English</button>
+      <div class="timer" id="timer">03:00</div>
+      <button type="button" class="primary" id="submitBtn">Submit Quiz</button>
+      <button type="button" id="resetBtn">Reset</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="meta">Time Limit: 3 Minutes • 3 Easy Questions • 5 Options Each</div>
+
+      <div class="lang-block active" id="enBlock">
+        <p>
+          Five books — H, I, J, K and L are placed one above another in a stack, but not necessarily in the same order.
+          Each book contains a different number of pages: 23, 35, 37, 56 and 93.
+          Book L contains an odd number of pages and is placed two books above Book H which is placed immediately above the book which contains 35 pages.
+          The number of books placed above Book L is one less than the number of books placed below Book K.
+          Book I is placed above Book H and contains prime number of pages.
+          Book L doesn't contain 93 pages.
+          The sum of the number of pages in Book L and Book J is equal to the number of pages in Book H.
+        </p>
+      </div>
+
+      <div class="lang-block" id="hiBlock">
+        <p>
+          पाँच पुस्तकें — H, I, J, K और L एक स्टैक में एक के ऊपर एक करके रखी गई हैं, लेकिन जरूरी नहीं कि इसी क्रम में रखी गई हों।
+          प्रत्येक पुस्तक में पृष्ठों की अलग-अलग संख्या जैसे 23, 35, 37, 56 और 93 है।
+          पुस्तक L में विषम संख्या में पृष्ठ हैं और इसे पुस्तक H से दो पुस्तक ऊपर रखा गया है तथा पुस्तक H को उस पुस्तक के ठीक ऊपर रखा गया है जिसमें 35 पृष्ठ हैं।
+          पुस्तक L के ऊपर रखी गई पुस्तकों की संख्या, पुस्तक K के नीचे रखी गई पुस्तकों की संख्या से एक कम है।
+          पुस्तक I को पुस्तक H के ऊपर रखा गया है और इसमें अभाज्य संख्या में पृष्ठ हैं।
+          पुस्तक L में 93 पृष्ठ नहीं हैं।
+          पुस्तक L और पुस्तक J के पृष्ठों की संख्या का योग, पुस्तक H के पृष्ठों की संख्या के बराबर है।
+        </p>
+      </div>
+    </section>
+
+    <form id="quizForm" class="panel"></form>
+    <div class="result-box" id="resultBox"></div>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: "q1",
+        en: "1. Which book is placed at the very top of the stack?",
+        hi: "1. स्टैक में सबसे ऊपर कौन-सी पुस्तक रखी गई है?",
+        options: ["Book H", "Book I", "Book J", "Book K", "Book L"],
+        answer: "Book L"
+      },
+      {
+        id: "q2",
+        en: "2. How many pages does Book I contain?",
+        hi: "2. पुस्तक I में कितने पृष्ठ हैं?",
+        options: ["35", "37", "56", "23", "93"],
+        answer: "23"
+      },
+      {
+        id: "q3",
+        en: "3. Which book is placed immediately below Book H?",
+        hi: "3. पुस्तक H के ठीक नीचे कौन-सी पुस्तक रखी गई है?",
+        options: ["Book L", "Book I", "Book J", "Book K", "Cannot be determined"],
+        answer: "Book K"
+      }
+    ];
+
+    let lang = "en";
+    let secondsLeft = 180;
+    let submitted = false;
+    let timerId = null;
+
+    const form = document.getElementById("quizForm");
+    const timerEl = document.getElementById("timer");
+    const resultBox = document.getElementById("resultBox");
+
+    function renderQuestions() {
+      const saved = {};
+      QUESTIONS.forEach(q => {
+        const checked = form.querySelector(`input[name="${q.id}"]:checked`);
+        if (checked) saved[q.id] = checked.value;
+      });
+
+      form.innerHTML = QUESTIONS.map(q => `
+        <div class="q-card" data-qid="${q.id}">
+          <div class="q-title">${lang === "en" ? q.en : q.hi}</div>
+          <div class="opts">
+            ${q.options.map((opt, idx) => {
+              const letter = String.fromCharCode(65 + idx);
+              const checkedAttr = saved[q.id] === opt ? "checked" : "";
+              return `
+                <label class="opt" data-val="${opt}">
+                  <input type="radio" name="${q.id}" value="${opt}" ${checkedAttr} ${submitted ? "disabled" : ""} />
+                  <span><strong>${letter}.</strong> ${opt}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      if (submitted) paintAnswers();
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const s = String(secondsLeft % 60).padStart(2, "0");
+      timerEl.textContent = `${m}:${s}`;
+      timerEl.classList.toggle("warn", secondsLeft <= 30);
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (submitted) return clearInterval(timerId);
+        if (secondsLeft > 0) {
+          secondsLeft -= 1;
+          updateTimerDisplay();
+        } else {
+          submitQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function paintAnswers() {
+      QUESTIONS.forEach(q => {
+        const card = form.querySelector(`[data-qid="${q.id}"]`);
+        const selected = form.querySelector(`input[name="${q.id}"]:checked`)?.value;
+        card.querySelectorAll(".opt").forEach(label => {
+          const val = label.dataset.val;
+          label.classList.remove("correct", "wrong");
+          if (val === q.answer) label.classList.add("correct");
+          else if (val === selected) label.classList.add("wrong");
+        });
+      });
+    }
+
+    function submitQuiz(auto = false) {
+      if (submitted) return;
+      submitted = true;
+      clearInterval(timerId);
+
+      let score = 0;
+      QUESTIONS.forEach(q => {
+        const selected = form.querySelector(`input[name="${q.id}"]:checked`)?.value;
+        if (selected === q.answer) score += 1;
+      });
+
+      renderQuestions();
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `
+        <strong>${auto ? "Time Up! Auto-Submitted" : "Quiz Submitted"}</strong><br />
+        Score: <strong>${score} / ${QUESTIONS.length}</strong><br />
+        Final Stack (Top → Bottom): L (37), I (23), H (93), K (35), J (56)
+      `;
+    }
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "en" ? "hi" : "en";
+      document.getElementById("enBlock").classList.toggle("active", lang === "en");
+      document.getElementById("hiBlock").classList.toggle("active", lang === "hi");
+      renderQuestions();
+    });
+
+    document.getElementById("submitBtn").addEventListener("click", () => submitQuiz(false));
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      submitted = false;
+      secondsLeft = 180;
+      resultBox.style.display = "none";
+      updateTimerDisplay();
+      renderQuestions();
+      startTimer();
+    });
+
+    updateTimerDisplay();
+    renderQuestions();
+    startTimer();
+  </script>
+</body>
+</html>
