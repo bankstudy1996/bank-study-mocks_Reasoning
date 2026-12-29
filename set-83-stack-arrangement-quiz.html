@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Set 83 Quiz — Stack Arrangement | BANK STUDY</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z07JPBJPYV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z07JPBJPYV');
+  </script>
+
   <style>
     :root {
       --bg: #0f172a;
@@ -476,6 +486,16 @@
         const selected = form.querySelector(`input[name="${q.id}"]:checked`)?.value;
         if (selected === q.answer) score += 1;
       });
+
+      if (typeof gtag === "function") {
+        gtag("event", "quiz_submitted", {
+          quiz_set: "set-83",
+          score: score,
+          total_questions: QUESTIONS.length,
+          auto_submitted: auto,
+          language: lang
+        });
+      }
 
       renderQuestions();
       resultBox.style.display = "block";
