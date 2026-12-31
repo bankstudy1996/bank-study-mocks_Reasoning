@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Set 84 Quiz — Month &amp; Date Puzzle | BANK STUDY</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z07JPBJPYV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z07JPBJPYV');
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      line-height: 1.55;
+    }
+
+    /* Stopper / Intro Screen */
+    .stopper {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+      background: radial-gradient(circle at top, #1e293b 0%, #0b1220 75%);
+    }
+    .stopper-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .stopper-card h1 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+    }
+    .stopper-sub {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .info-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .info-box strong { display: block; font-size: 0.98rem; color: var(--accent-2); }
+    .info-box span { font-size: 0.75rem; color: var(--muted); }
+    .lang-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .lang-picker {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .lang-choice {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-choice.active {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+    }
+    .rules {
+      margin: 0 0 18px;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+    }
+    .rules li { margin-bottom: 6px; }
+    .start-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Quiz Screen */
+    .quiz-shell { display: none; }
+    .quiz-shell.active { display: block; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 18, 32, 0.97);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #172554;
+      border: 1px solid var(--accent-2);
+      color: #e0f2fe;
+      text-align: center;
+    }
+    .timer.warn {
+      background: #450a0a;
+      border-color: var(--bad);
+      color: #fecaca;
+    }
+    button.tool-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    button.tool-btn.primary {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      border-color: var(--accent);
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 12px auto 32px;
+      padding: 0 12px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+    .lang-block { display: none; font-size: 0.94rem; }
+    .lang-block.active { display: block; }
+    .lang-block p { margin: 0; }
+    .q-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .q-card:last-child { margin-bottom: 0; }
+    .q-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 10px; }
+    .opts { display: grid; gap: 8px; }
+    .opt {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .opt input {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+    .opt.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.16); }
+    .opt.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.16); }
+    .result-box {
+      display: none;
+      padding: 14px;
+      border-radius: 12px;
+      background: #052e16;
+      border: 1px solid var(--ok);
+      font-size: 0.92rem;
+    }
+    @media (min-width: 640px) {
+      .topbar-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .controls { display: flex; gap: 8px; }
+      .panel { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Stopper / Pre-Test Screen -->
+  <section class="stopper" id="stopperScreen">
+    <div class="stopper-card">
+      <div class="badge">BANK STUDY • SET-84/500</div>
+      <h1>Month &amp; Date Based Puzzle</h1>
+      <p class="stopper-sub" id="stopperSub">
+        Choose your language and read the instructions before starting.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box"><strong>04:00</strong><span>Time Limit</span></div>
+        <div class="info-box"><strong>3 Qs</strong><span>Easy Check</span></div>
+        <div class="info-box"><strong>5 Opts</strong><span>A to E</span></div>
+      </div>
+
+      <span class="lang-label" id="langLabel">Select Language / भाषा चुनें</span>
+      <div class="lang-picker">
+        <button type="button" class="lang-choice" id="pickHi">हिंदी</button>
+        <button type="button" class="lang-choice active" id="pickEn">English</button>
+      </div>
+
+      <ul class="rules" id="rulesList">
+        <li>Timer starts only after you click <strong>I am ready to begin</strong>.</li>
+        <li>At 00:00, the quiz auto-submits.</li>
+        <li>8 persons &amp; 8 themes across April, July, October, November (7 &amp; 18).</li>
+      </ul>
+
+      <button type="button" class="start-btn" id="readyBtn">I am ready to begin</button>
+    </div>
+  </section>
+
+  <!-- Active Quiz Shell -->
+  <div class="quiz-shell" id="quizShell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">BANK STUDY • SET-84/500</div>
+        <div class="controls">
+          <button type="button" class="tool-btn" id="backIntroBtn">Intro</button>
+          <div class="timer" id="timer">04:00</div>
+          <button type="button" class="tool-btn primary" id="submitBtn">Submit</button>
+          <button type="button" class="tool-btn" id="resetBtn">Reset</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="panel">
+        <div class="meta">4 Min Timer • 3 Easy Qs • 5 Options</div>
+        <div class="lang-block active" id="enBlock">
+          <p>
+            Eight persons organize different theme party in different months of a year. The months are April, July, October and November. The dates would be 7 and 18 in each month. Only one person organizes the party on a date in a month. The persons are A, B, G, H, M, R, V, T and the themes are Fiesta, BBQ, Rainbow, Beach, Game Night, Pirate, All white, Wine Tasting (but not necessarily in the same order as given).<br />
+            Note: If given A's party and XYZ party in the same month which means both parties organize on different dates.<br />
+            T organizes Pirate party. G organizes party two parties before Fiesta party. H's party and Wine Tasting party are in same month but not after A's party. Three persons organize party between R and the Game Night party. R's party is on even date and in the month having odd number of days. G and R neither organize party in same month nor on same date. Number of parties before R is two more than the number of parties after Beach party. V's party is organized just before Rainbow party and in the same month of 30 days. Two months gap between B's party and BBQ party, and both are on same date.
+          </p>
+        </div>
+        <div class="lang-block" id="hiBlock">
+          <p>
+            आठ व्यक्ति एक वर्ष के अलग-अलग महीनों में अलग-अलग थीम पार्टी आयोजित करते हैं। महीने अप्रैल, जुलाई, अक्टूबर और नवंबर हैं। प्रत्येक महीने में तारीखें 7 और 18 होंगी। केवल एक व्यक्ति एक महीने में एक ही तारीख को पार्टी आयोजित करता है। व्यक्ति A, B, G, H, M, R, V, T हैं और थीम फिएस्टा, BBQ, रेनबो, बीच, गेम नाइट, पायरेट, ऑल व्हाइट, वाइन टेस्टिंग हैं (लेकिन जरूरी नहीं कि इसी क्रम में हो)।<br />
+            नोट: यदि एक ही महीने में A की पार्टी और XYZ पार्टी दी गई है, जिसका अर्थ है कि दोनों पार्टियां अलग-अलग तारीखों पर आयोजित होती हैं।<br />
+            T पायरेट पार्टी आयोजित करता है। G, फिएस्टा पार्टी से दो पार्टी पहले पार्टी आयोजित करता है। H की पार्टी और वाइन टेस्टिंग पार्टी एक ही महीने में हैं, लेकिन A की पार्टी के बाद नहीं। R और गेम नाइट पार्टी के बीच तीन व्यक्ति पार्टी आयोजित करते हैं। R की पार्टी सम तारीख पर है और उस महीने में जिसमें दिनों की संख्या विषम है। G और R न तो एक ही महीने में पार्टी आयोजित करते हैं और न ही एक ही तारीख पर। R से पहले की पार्टियों की संख्या, बीच पार्टी के बाद की पार्टियों की संख्या से दो अधिक है। V की पार्टी रेनबो पार्टी से ठीक पहले और 30 दिनों वाले महीने में आयोजित की जाती है। B की पार्टी और BBQ पार्टी के बीच दो महीने का अंतर है, और दोनों एक ही तारीख पर हैं।
+          </p>
+        </div>
+      </section>
+
+      <form id="quizForm" class="panel"></form>
+      <div class="result-box" id="resultBox"></div>
+    </main>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: "q1",
+        en: "1. Which theme party is organized on October 18?",
+        hi: "1. 18 अक्टूबर को कौन-सी थीम पार्टी आयोजित की जाती है?",
+        options: ["BBQ", "Beach", "Wine Tasting", "All white", "Fiesta"],
+        answer: "Wine Tasting"
+      },
+      {
+        id: "q2",
+        en: "2. Who organizes the party on July 7?",
+        hi: "2. 7 जुलाई को पार्टी कौन आयोजित करता है?",
+        options: ["G", "M", "B", "T", "H"],
+        answer: "B"
+      },
+      {
+        id: "q3",
+        en: "3. On which date is the Rainbow party organized?",
+        hi: "3. रेनबो पार्टी किस तारीख को आयोजित की जाती है?",
+        options: ["April 7", "July 18", "October 7", "November 7", "November 18"],
+        answer: "November 18"
+      }
+    ];
+
+    let lang = "en";
+    let secondsLeft = 240;
+    let submitted = false;
+    let timerId = null;
+
+    const stopperScreen = document.getElementById("stopperScreen");
+    const quizShell = document.getElementById("quizShell");
+    const pickHi = document.getElementById("pickHi");
+    const pickEn = document.getElementById("pickEn");
+    const readyBtn = document.getElementById("readyBtn");
+    const stopperSub = document.getElementById("stopperSub");
+    const rulesList = document.getElementById("rulesList");
+    const form = document.getElementById("quizForm");
+    const timerEl = document.getElementById("timer");
+    const resultBox = document.getElementById("resultBox");
+
+    function applyLanguageUI() {
+      const isHi = lang === "hi";
+      pickHi.classList.toggle("active", isHi);
+      pickEn.classList.toggle("active", !isHi);
+      document.getElementById("enBlock").classList.toggle("active", !isHi);
+      document.getElementById("hiBlock").classList.toggle("active", isHi);
+
+      stopperSub.textContent = isHi
+        ? "शुरू करने से पहले अपनी भाषा चुनें और निर्देश पढ़ें।"
+        : "Choose your language and read the instructions before starting.";
+
+      rulesList.innerHTML = isHi
+        ? `<li><strong>I am ready to begin</strong> दबाने के बाद ही 4 मिनट का टाइमर शुरू होगा।</li>
+           <li>समय समाप्त होने पर टेस्ट अपने आप सबमिट हो जाएगा।</li>
+           <li>अप्रैल, जुलाई, अक्टूबर और नवंबर (7 व 18 तारीख) के लिए रफ़ शीट तैयार रखें।</li>`
+        : `<li>Timer starts only after you click <strong>I am ready to begin</strong>.</li>
+           <li>At 00:00, the quiz auto-submits.</li>
+           <li>8 persons &amp; 8 themes across April, July, October, November (7 &amp; 18).</li>`;
+
+      readyBtn.textContent = isHi ? "I am ready to begin (शुरू करें)" : "I am ready to begin";
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const saved = {};
+      QUESTIONS.forEach(q => {
+        const checked = form.querySelector(`input[name="${q.id}"]:checked`);
+        if (checked) saved[q.id] = checked.value;
+      });
+
+      form.innerHTML = QUESTIONS.map(q => `
+        <div class="q-card" data-qid="${q.id}">
+          <div class="q-title">${lang === "en" ? q.en : q.hi}</div>
+          <div class="opts">
+            ${q.options.map((opt, idx) => {
+              const letter = String.fromCharCode(65 + idx);
+              const checkedAttr = saved[q.id] === opt ? "checked" : "";
+              return `
+                <label class="opt" data-val="${opt}">
+                  <input type="radio" name="${q.id}" value="${opt}" ${checkedAttr} ${submitted ? "disabled" : ""} />
+                  <span><strong>${letter}.</strong> ${opt}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      if (submitted) paintAnswers();
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const s = String(secondsLeft % 60).padStart(2, "0");
+      timerEl.textContent = `${m}:${s}`;
+      timerEl.classList.toggle("warn", secondsLeft <= 30);
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (submitted) return clearInterval(timerId);
+        if (secondsLeft > 0) {
+          secondsLeft -= 1;
+          updateTimerDisplay();
+        } else {
+          submitQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function paintAnswers() {
+      QUESTIONS.forEach(q => {
+        const card = form.querySelector(`[data-qid="${q.id}"]`);
+        const selected = form.querySelector(`input[name="${q.id}"]:checked`)?.value;
+        card.querySelectorAll(".opt").forEach(label => {
+          const val = label.dataset.val;
+          label.classList.remove("correct", "wrong");
+          if (val === q.answer) label.classList.add("correct");
+          else if (val === selected) label.classList.add("wrong");
+        });
+      });
+    }
+
+    function submitQuiz(auto = false) {
+      if (submitted) return;
+      submitted = true;
+      clearInterval(timerId);
+
+      let score = 0;
+      QUESTIONS.forEach(q => {
+        const selected = form.querySelector(`input[name="${q.id}"]:checked`)?.value;
+        if (selected === q.answer) score += 1;
+      });
+
+      if (typeof gtag === "function") {
+        gtag("event", "quiz_submitted", {
+          quiz_set: "set-84",
+          score: score,
+          total_questions: QUESTIONS.length,
+          auto_submitted: auto,
+          language: lang
+        });
+      }
+
+      renderQuestions();
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `
+        <strong>${auto ? "Time Up! Auto-Submitted" : "Quiz Submitted"}</strong><br />
+        Score: <strong>${score} / ${QUESTIONS.length}</strong><br />
+        Order: Apr 7 G (BBQ), Apr 18 M (Game Night), Jul 7 B (Fiesta), Jul 18 T (Pirate), Oct 7 H (Beach), Oct 18 R (Wine Tasting), Nov 7 V (All white), Nov 18 A (Rainbow)<br /><br />
+        <a href="https://t.me/BANKSTUDY_TARGET2026" target="_blank" rel="noopener noreferrer"
+           style="display:inline-block;padding:10px 14px;background:#229ED9;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:700;">
+          Join Telegram for Daily Quizzes
+        </a>
+      `;
+    }
+
+    function resetQuiz() {
+      submitted = false;
+      secondsLeft = 240;
+      resultBox.style.display = "none";
+      updateTimerDisplay();
+      renderQuestions();
+    }
+
+    pickHi.addEventListener("click", () => { lang = "hi"; applyLanguageUI(); });
+    pickEn.addEventListener("click", () => { lang = "en"; applyLanguageUI(); });
+
+    readyBtn.addEventListener("click", () => {
+      stopperScreen.style.display = "none";
+      quizShell.classList.add("active");
+      updateTimerDisplay();
+      renderQuestions();
+      if (!submitted) startTimer();
+    });
+
+    document.getElementById("backIntroBtn").addEventListener("click", () => {
+      clearInterval(timerId);
+      quizShell.classList.remove("active");
+      stopperScreen.style.display = "flex";
+    });
+
+    document.getElementById("submitBtn").addEventListener("click", () => submitQuiz(false));
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      resetQuiz();
+      startTimer();
+    });
+
+    updateTimerDisplay();
+    applyLanguageUI();
+  </script>
+</body>
+</html>
