@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Set 85 Quiz — Square Table Seating Arrangement | BANK STUDY</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z07JPBJPYV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z07JPBJPYV');
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      line-height: 1.55;
+    }
+
+    /* Stopper / Intro Screen */
+    .stopper {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+      background: radial-gradient(circle at top, #1e293b 0%, #0b1220 75%);
+    }
+    .stopper-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .stopper-card h1 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+    }
+    .stopper-sub {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .info-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .info-box strong { display: block; font-size: 0.98rem; color: var(--accent-2); }
+    .info-box span { font-size: 0.75rem; color: var(--muted); }
+    .lang-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .lang-picker {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .lang-choice {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-choice.active {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+    }
+    .rules {
+      margin: 0 0 18px;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+    }
+    .rules li { margin-bottom: 6px; }
+    .start-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Quiz Screen */
+    .quiz-shell { display: none; }
+    .quiz-shell.active { display: block; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 18, 32, 0.97);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #172554;
+      border: 1px solid var(--accent-2);
+      color: #e0f2fe;
+      text-align: center;
+    }
+    .timer.warn {
+      background: #450a0a;
+      border-color: var(--bad);
+      color: #fecaca;
+    }
+    button.tool-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    button.tool-btn.primary {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      border-color: var(--accent);
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 12px auto 32px;
+      padding: 0 12px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+    .lang-block { display: none; font-size: 0.94rem; }
+    .lang-block.active { display: block; }
+    .lang-block p { margin: 0; }
+    .q-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .q-card:last-child { margin-bottom: 0; }
+    .q-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 10px; }
+    .opts { display: grid; gap: 8px; }
+    .opt {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .opt input {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+    .opt.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.16); }
+    .opt.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.16); }
+    .result-box {
+      display: none;
+      padding: 14px;
+      border-radius: 12px;
+      background: #052e16;
+      border: 1px solid var(--ok);
+      font-size: 0.92rem;
+    }
+    @media (min-width: 640px) {
+      .topbar-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .controls { display: flex; gap: 8px; }
+      .panel { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Stopper / Pre-Test Screen -->
+  <section class="stopper" id="stopperScreen">
+    <div class="stopper-card">
+      <div class="badge">BANK STUDY • SET-85/500</div>
+      <h1>Square Table Seating Arrangement</h1>
+      <p class="stopper-sub" id="stopperSub">
+        Choose your language and read the instructions before starting.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box"><strong>02:20</strong><span>Time Limit</span></div>
+        <div class="info-box"><strong>3 Qs</strong><span>Easy Check</span></div>
+        <div class="info-box"><strong>5 Opts</strong><span>A to E</span></div>
+      </div>
+
+      <span class="lang-label" id="langLabel">Select Language / भाषा चुनें</span>
+      <div class="lang-picker">
+        <button type="button" class="lang-choice" id="pickHi">हिंदी</button>
+        <button type="button" class="lang-choice active" id="pickEn">English</button>
+      </div>
+
+      <ul class="rules" id="rulesList">
+        <li>Timer (140 seconds) starts only after you click <strong>I am ready to begin</strong>.</li>
+        <li>At 00:00, the quiz auto-submits.</li>
+        <li>4 corners face away from centre &amp; 4 sides face towards centre.</li>
+      </ul>
+
+      <button type="button" class="start-btn" id="readyBtn">I am ready to begin</button>
+    </div>
+  </section>
+
+  <!-- Active Quiz Shell -->
+  <div class="quiz-shell" id="quizShell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">BANK STUDY • SET-85/500</div>
+        <div class="controls">
+          <button type="button" class="tool-btn" id="backIntroBtn">Intro</button>
+          <div class="timer" id="timer">02:20</div>
+          <button type="button" class="tool-btn primary" id="submitBtn">Submit</button>
+          <button type="button" class="tool-btn" id="resetBtn">Reset</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="panel">
+        <div class="meta">140 Sec Timer (02:20) • 3 Easy Qs • 5 Options</div>
+        <div class="lang-block active" id="enBlock">
+          <p>
+            Eight persons – P, Q, R, S, T, U, V and W sit around a square table (not necessarily in given order) in such a way that four of them sit at the corners and face away from the Centre while the remaining four sit in the middle of the sides and face towards the Centre.<br />
+            Only one person sits between P and S who sits at the side of the table. R sits third to the right of P. T sits opposite to Q. V sits to the immediate left of T. The number of persons sits between R and Q when count from the right of R is one more than the number of persons sits between V and W when count from the right of V. Q doesn't sit adjacent to U.
+          </p>
+        </div>
+        <div class="lang-block" id="hiBlock">
+          <p>
+            आठ व्यक्ति - P, Q, R, S, T, U, V और W एक वर्गाकार मेज के चारों ओर (जरूरी नहीं कि इसी क्रम में) इस तरह बैठे हैं कि उनमें से चार व्यक्ति कोनों पर बैठे हैं और केंद्र से बाहर की ओर उन्मुख हैं, जबकि शेष चार व्यक्ति भुजाओं के बीच में बैठे हैं और केंद्र की ओर उन्मुख हैं।<br />
+            P और S के बीच केवल एक व्यक्ति बैठा है तथा S मेज की भुजा पर बैठा है। R, P के दाएं से तीसरे स्थान पर बैठा है। T, Q के विपरीत बैठा है। V, T के ठीक बाएं बैठा है। R के दाएं से गिनने पर R और Q के बीच बैठे व्यक्तियों की संख्या, V के दाएं से गिनने पर V और W के बीच बैठे व्यक्तियों की संख्या से एक अधिक है। Q, U के आसन्न नहीं बैठा है।
+          </p>
+        </div>
+      </section>
+
+      <form id="quizForm" class="panel"></form>
+      <div class="result-box" id="resultBox"></div>
+    </main>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: "q1",
+        en: "1. Who sits opposite to V?",
+        hi: "1. V के विपरीत कौन बैठा है?",
+        options: ["P", "U", "S", "W", "Q"],
+        answer: "S"
+      },
+      {
+        id: "q2",
+        en: "2. Who sits to the immediate left of P?",
+        hi: "2. P के ठीक बाएं कौन बैठा है?",
+        options: ["Q", "S", "W", "V", "T"],
+        answer: "W"
+      },
+      {
+        id: "q3",
+        en: "3. Which of the following sits at a corner facing away from the centre?",
+        hi: "3. निम्नलिखित में से कौन कोने पर केंद्र से बाहर की ओर उन्मुख होकर बैठा है?",
+        options: ["P", "S", "U", "V", "T"],
+        answer: "T"
+      }
+    ];
+
+    let lang = "en";
+    let secondsLeft = 140;
+    let submitted = false;
+    let timerId = null;
+
+    const stopperScreen = document.getElementById("stopperScreen");
+    const quizShell = document.getElementById("quizShell");
+    const pickHi = document.getElementById("pickHi");
+    const pickEn = document.getElementById("pickEn");
+    const readyBtn = document.getElementById("readyBtn");
+    const stopperSub = document.getElementById("stopperSub");
+    const rulesList = document.getElementById("rulesList");
+    const form = document.getElementById("quizForm");
+    const timerEl = document.getElementById("timer");
+    const resultBox = document.getElementById("resultBox");
+
+    function applyLanguageUI() {
+      const isHi = lang === "hi";
+      pickHi.classList.toggle("active", isHi);
+      pickEn.classList.toggle("active", !isHi);
+      document.getElementById("enBlock").classList.toggle("active", !isHi);
+      document.getElementById("hiBlock").classList.toggle("active", isHi);
+
+      stopperSub.textContent = isHi
+        ? "शुरू करने से पहले अपनी भाषा चुनें और निर्देश पढ़ें।"
+        : "Choose your language and read the instructions before starting.";
+
+      rulesList.innerHTML = isHi
+        ? `<li><strong>I am ready to begin</strong> दबाने के बाद ही 140 सेकंड (02:20) का टाइमर शुरू होगा।</li>
+           <li>समय समाप्त होने पर टेस्ट अपने आप सबमिट हो जाएगा।</li>
+           <li>4 व्यक्ति कोनों पर (केंद्र से बाहर) और 4 भुजाओं के बीच (केंद्र की ओर) बैठे हैं।</li>`
+        : `<li>Timer (140 seconds) starts only after you click <strong>I am ready to begin</strong>.</li>
+           <li>At 00:00, the quiz auto-submits.</li>
+           <li>4 corners face away from centre &amp; 4 sides face towards centre.</li>`;
+
+      readyBtn.textContent = isHi ? "I am ready to begin (शुरू करें)" : "I am ready to begin";
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const saved = {};
+      QUESTIONS.forEach(q => {
+        const checked = form.querySelector(`input[name="${q.id}"]:checked`);
+        if (checked) saved[q.id] = checked.value;
+      });
+
+      form.innerHTML = QUESTIONS.map(q => `
+        <div class="q-card" data-qid="${q.id}">
+          <div class="q-title">${lang === "en" ? q.en : q.hi}</div>
+          <div class="opts">
+            ${q.options.map((opt, idx) => {
+              const letter = String.fromCharCode(65 + idx);
+              const checkedAttr = saved[q.id] === opt ? "checked" : "";
+              return `
+                <label class="opt" data-val="${opt}">
+                  <input type="radio" name="${q.id}" value="${opt}" ${checkedAttr} ${submitted ? "disabled" : ""} />
+                  <span><strong>${letter}.</strong> ${opt}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      if (submitted) paintAnswers();
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const s = String(secondsLeft % 60).padStart(2, "0");
+      timerEl.textContent = `${m}:${s}`;
+      timerEl.classList.toggle("warn", secondsLeft <= 30);
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (submitted) return clearInterval(timerId);
+        if (secondsLeft > 0) {
+          secondsLeft -= 1;
+          updateTimerDisplay();
+        } else {
+          submitQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function paintAnswers() {
+      QUESTIONS.forEach(q => {
+        const card = form.querySelector(`[data-qid="${q.id}"]`);
+        const selected = form.querySelector(`input[name="${q.id}"]:checked`)?.value;
+        card.querySelectorAll(".opt").forEach(label => {
+          const val = label.dataset.val;
+          label.classList.remove("correct", "wrong");
+          if (val === q.answer) label.classList.add("correct");
+          else if (val === selected) label.classList.add("wrong");
+        });
+      });
+    }
+
+    function submitQuiz(auto = false) {
+      if (submitted) return;
+      submitted = true;
+      clearInterval(timerId);
+
+      let score = 0;
+      QUESTIONS.forEach(q => {
+        const selected = form.querySelector(`input[name="${q.id}"]:checked`)?.value;
+        if (selected === q.answer) score += 1;
+      });
+
+      if (typeof gtag === "function") {
+        gtag("event", "quiz_submitted", {
+          quiz_set: "set-85",
+          score: score,
+          total_questions: QUESTIONS.length,
+          auto_submitted: auto,
+          language: lang
+        });
+      }
+
+      renderQuestions();
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `
+        <strong>${auto ? "Time Up! Auto-Submitted" : "Quiz Submitted"}</strong><br />
+        Score: <strong>${score} / ${QUESTIONS.length}</strong><br />
+        <strong>Arrangement:</strong> Corners (Outside): W, T, R, Q | Sides (Inside): V, U, S, P<br />
+        <strong>Clockwise Order:</strong> W → V → T → U → R → S → Q → P<br /><br />
+        <a href="https://t.me/BANKSTUDY_TARGET2026" target="_blank" rel="noopener noreferrer"
+           style="display:inline-block;padding:10px 14px;background:#229ED9;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:700;">
+          Join Telegram for Daily Quizzes
+        </a>
+      `;
+    }
+
+    function resetQuiz() {
+      submitted = false;
+      secondsLeft = 140;
+      resultBox.style.display = "none";
+      updateTimerDisplay();
+      renderQuestions();
+    }
+
+    pickHi.addEventListener("click", () => { lang = "hi"; applyLanguageUI(); });
+    pickEn.addEventListener("click", () => { lang = "en"; applyLanguageUI(); });
+
+    readyBtn.addEventListener("click", () => {
+      stopperScreen.style.display = "none";
+      quizShell.classList.add("active");
+      updateTimerDisplay();
+      renderQuestions();
+      if (!submitted) startTimer();
+    });
+
+    document.getElementById("backIntroBtn").addEventListener("click", () => {
+      clearInterval(timerId);
+      quizShell.classList.remove("active");
+      stopperScreen.style.display = "flex";
+    });
+
+    document.getElementById("submitBtn").addEventListener("click", () => submitQuiz(false));
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      resetQuiz();
+      startTimer();
+    });
+
+    updateTimerDisplay();
+    applyLanguageUI();
+  </script>
+</body>
+</html>
